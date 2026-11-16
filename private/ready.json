@@ -1,0 +1,551 @@
+{
+  "benchmark_version": "2.0.0",
+  "grading_revision": "2.5.1",
+  "manifest_sha256": "4a32e62ac208fb88c8ca1131c8c108b59becd45fa00605b03fc2a5b30c1a6392",
+  "regression_catalog_sha256": "c6077448d9a84692f0a9985efc8269f3d38657626ac3c634b0faeb5b5e0ae099",
+  "validation_manifest": {
+    "format": 2,
+    "benchmark_version": "2.0.0",
+    "status": "ready",
+    "score_scales": [
+      100
+    ],
+    "cases": [
+      {
+        "id": "001",
+        "title": "仅显示账号昵称时，缺失资料导致称呼丢失",
+        "difficulty": "简单",
+        "points": 1,
+        "defects": [
+          "identity.account-fallback"
+        ],
+        "tests": [
+          "test_direct_identity.py::test_account_nickname_fallback"
+        ]
+      },
+      {
+        "id": "002",
+        "title": "群管理名单的昵称与群内显示不一致",
+        "difficulty": "简单",
+        "points": 1,
+        "defects": [
+          "identity.management-display"
+        ],
+        "tests": [
+          "test_identity_metadata.py::test_group_management_identity_is_appended_to_group_metadata",
+          "test_identity_metadata.py::test_group_management_identity_sanitizes_nicknames"
+        ]
+      },
+      {
+        "id": "021",
+        "title": "管理名单读取失败后，后续消息无法恢复名单",
+        "difficulty": "中等",
+        "points": 2,
+        "defects": [
+          "identity.failed-cache"
+        ],
+        "tests": [
+          "test_direct_identity.py::test_management_lookup_recovers_after_failure"
+        ]
+      },
+      {
+        "id": "003",
+        "title": "额外会话请求头覆盖了已有的业务值",
+        "difficulty": "简单",
+        "points": 1,
+        "defects": [
+          "provider.extra-header-overwrite"
+        ],
+        "tests": [
+          "test_provider_session_headers.py::test_extra_header_does_not_override_existing_header"
+        ]
+      },
+      {
+        "id": "004",
+        "title": "自定义客户端标识的后缀丢失",
+        "difficulty": "简单",
+        "points": 1,
+        "defects": [
+          "provider.custom-agent-suffix"
+        ],
+        "tests": [
+          "test_provider_session_headers.py::test_astrbot_user_agent_with_custom_suffix_preserved"
+        ]
+      },
+      {
+        "id": "005",
+        "title": "工具已明确返回错误，但被显示为执行成功",
+        "difficulty": "简单",
+        "points": 1,
+        "defects": [
+          "parallel.error-status"
+        ],
+        "tests": [
+          "test_direct_results.py::test_error_with_body_remains_error"
+        ]
+      },
+      {
+        "id": "006",
+        "title": "工具没有返回可用内容，仍被显示为执行成功",
+        "difficulty": "简单",
+        "points": 1,
+        "defects": [
+          "parallel.empty-content"
+        ],
+        "tests": [
+          "test_direct_results.py::test_no_usable_tool_content_is_not_success"
+        ]
+      },
+      {
+        "id": "029",
+        "title": "流式回复后续片段丢失原会话标识",
+        "difficulty": "中等",
+        "points": 2,
+        "defects": [
+          "provider.stream-task-context"
+        ],
+        "tests": [
+          "test_direct_results.py::test_stream_session_across_anext_tasks"
+        ]
+      },
+      {
+        "id": "032",
+        "title": "报错提交失败后，已经编辑好的草稿丢失",
+        "difficulty": "中等",
+        "points": 2,
+        "defects": [
+          "issue.failure-draft-loss"
+        ],
+        "tests": [
+          "test_direct_transactions.py::test_failed_issue_submission_retains_edited_draft"
+        ]
+      },
+      {
+        "id": "033",
+        "title": "旧报错提交失败后，把期间收到的新报错覆盖了",
+        "difficulty": "中等",
+        "points": 2,
+        "defects": [
+          "issue.failure-overwrites-newer"
+        ],
+        "tests": [
+          "test_direct_transactions.py::test_failed_old_submission_preserves_new_occurrence"
+        ]
+      },
+      {
+        "id": "034",
+        "title": "列表刚加载完，页面返回的删除按钮已经失效",
+        "difficulty": "中等",
+        "points": 2,
+        "defects": [
+          "settings.response-eviction"
+        ],
+        "tests": [
+          "test_direct_transactions.py::test_fresh_list_response_does_not_offer_invalid_delete"
+        ]
+      },
+      {
+        "id": "024",
+        "title": "启动时未读到宿主版本，后续仍无法恢复版本标识",
+        "difficulty": "中等",
+        "points": 2,
+        "defects": [
+          "provider.version-negative-cache"
+        ],
+        "tests": [
+          "test_provider_session_headers.py::test_missing_astrbot_version_is_not_cached"
+        ]
+      },
+      {
+        "id": "025",
+        "title": "同名群成员被擅自解析为某一个人",
+        "difficulty": "中等",
+        "points": 2,
+        "defects": [
+          "identity.exact-name-collapse"
+        ],
+        "tests": [
+          "test_direct_identity.py::test_exact_same_name_is_not_arbitrarily_resolved"
+        ]
+      },
+      {
+        "id": "026",
+        "title": "请求开始时把模型用的临时上下文误当成原会话历史",
+        "difficulty": "中等",
+        "points": 2,
+        "defects": [
+          "history.request-snapshot-source"
+        ],
+        "tests": [
+          "test_group_sender_concurrency.py::test_runtime_capture_uses_conversation_history_not_contexts"
+        ]
+      },
+      {
+        "id": "027",
+        "title": "处理中止和占位文本被误当成工具结果的最终消费",
+        "difficulty": "中等",
+        "points": 2,
+        "defects": [
+          "tool-history.consumer-classification"
+        ],
+        "tests": [
+          "test_tool_history_context.py::test_image_cleanup_does_not_make_tool_result_look_consumed",
+          "test_tool_history_context.py::test_interruption_prompt_is_not_a_final_consumer"
+        ]
+      },
+      {
+        "id": "028",
+        "title": "后面的历史读取异常使前面部分记录被错误清理",
+        "difficulty": "中等",
+        "points": 2,
+        "defects": [
+          "tool-history.partial-rollback"
+        ],
+        "tests": [
+          "test_tool_history_context.py::test_later_scan_error_rolls_back_previous_completed_group",
+          "test_tool_history_context.py::test_model_copy_attribute_error_keeps_tool_results_unchanged"
+        ]
+      },
+      {
+        "id": "022",
+        "title": "查询管理员时角色范围混淆",
+        "difficulty": "中等",
+        "points": 2,
+        "defects": [
+          "identity.role-projection"
+        ],
+        "tests": [
+          "test_group_identity_tools.py::test_management_tool_returns_owner_and_admins",
+          "test_group_identity_tools.py::test_management_tool_can_return_only_admins"
+        ]
+      },
+      {
+        "id": "023",
+        "title": "分批到达的工具结果提前消失，后续批次残留正文",
+        "difficulty": "中等",
+        "points": 2,
+        "defects": [
+          "tool-history.partial-window",
+          "tool-history.reused-id"
+        ],
+        "tests": [
+          "test_direct_flows.py::test_tool_history_accumulates_then_closes"
+        ]
+      },
+      {
+        "id": "051",
+        "title": "供应商连续切换会话并刷新客户端后，会话标识失真",
+        "difficulty": "困难",
+        "points": 3,
+        "defects": [
+          "provider.session-binding",
+          "provider.hook-refresh"
+        ],
+        "flow": "provider",
+        "tests": [
+          "test_direct_flows.py::test_provider_reuse_after_client_refresh"
+        ]
+      },
+      {
+        "id": "052",
+        "title": "连续并行工具调用中，返回内容缺失且撤权未及时生效",
+        "difficulty": "困难",
+        "points": 3,
+        "defects": [
+          "parallel.result-segments",
+          "parallel.permission-cache"
+        ],
+        "flow": "tool",
+        "tests": [
+          "test_direct_flows.py::test_tool_result_then_revoke_in_same_request"
+        ]
+      },
+      {
+        "id": "053",
+        "title": "群内同时回复并压缩历史后，保存内容与用量失配",
+        "difficulty": "困难",
+        "points": 3,
+        "defects": [
+          "history.trim-merge",
+          "history.usage-commit"
+        ],
+        "flow": "history",
+        "tests": [
+          "test_direct_flows.py::test_concurrent_trim_and_usage_commit"
+        ]
+      },
+      {
+        "id": "057",
+        "title": "报错待办在排队提交期间再次发生，提交记录与待办错位",
+        "difficulty": "困难",
+        "points": 3,
+        "defects": [
+          "issue.queued-capture",
+          "issue.occurrence-completion"
+        ],
+        "flow": "issue",
+        "tests": [
+          "test_direct_flows.py::test_issue_queued_submit_tracks_new_occurrence"
+        ]
+      },
+      {
+        "id": "058",
+        "title": "多张引用图恢复中途停止，再次请求时出现错图或残留",
+        "difficulty": "困难",
+        "points": 3,
+        "defects": [
+          "images.recovery-match",
+          "images.atomic-commit"
+        ],
+        "flow": "images",
+        "tests": [
+          "test_direct_flows.py::test_images_recovery_stop_then_retry"
+        ]
+      },
+      {
+        "id": "059",
+        "title": "跨年查询近期生日时，闰日成员被遗漏",
+        "difficulty": "困难",
+        "points": 3,
+        "defects": [
+          "birthday.input-calendar",
+          "birthday.year-rollover"
+        ],
+        "flow": "birthday",
+        "tests": [
+          "test_direct_flows.py::test_birthday_lookup_across_leap_year"
+        ]
+      },
+      {
+        "id": "060",
+        "title": "运行中切换清洗模型与人格后，后续回复仍沿用旧配置",
+        "difficulty": "困难",
+        "points": 3,
+        "defects": [
+          "cleaning.provider-cache",
+          "cleaning.persona-cache"
+        ],
+        "flow": "cleaning",
+        "tests": [
+          "test_direct_flows.py::test_output_cleaning_after_resource_switch"
+        ]
+      },
+      {
+        "id": "061",
+        "title": "同一插件多处注入动态提示后，部分正文被错移或替换",
+        "difficulty": "困难",
+        "points": 3,
+        "defects": [
+          "dynamic.handler-key",
+          "dynamic.stale-layout"
+        ],
+        "flow": "dynamic",
+        "tests": [
+          "test_direct_flows.py::test_dynamic_handlers_learn_then_change_shape"
+        ]
+      },
+      {
+        "id": "062",
+        "title": "相同回复与会话切换后，引用被归到错误的接收人",
+        "difficulty": "困难",
+        "points": 3,
+        "defects": [
+          "reply.digest-dedup",
+          "reply.conversation-scope"
+        ],
+        "flow": "reply",
+        "tests": [
+          "test_direct_flows.py::test_reply_index_repeated_reply_then_conversation_switch"
+        ]
+      },
+      {
+        "id": "063",
+        "title": "切换工具来源并刷新目录后，滚动位置和权限显示不一致",
+        "difficulty": "困难",
+        "points": 3,
+        "defects": [
+          "render.catalog-signature",
+          "render.source-scroll"
+        ],
+        "flow": "render",
+        "tests": [
+          "test_direct_frontend.py::test_tool_directory_poll_after_source_navigation"
+        ]
+      },
+      {
+        "id": "064",
+        "title": "页面资源地址转换后版本参数丢失，访问其他页面时票据范围错误",
+        "difficulty": "困难",
+        "points": 3,
+        "defects": [
+          "asset.page-scope",
+          "asset.url-components"
+        ],
+        "flow": "asset",
+        "tests": [
+          "test_direct_frontend.py::test_asset_resolution_preserves_scope_and_variant"
+        ]
+      },
+      {
+        "id": "065",
+        "title": "多个机器人持续处理同一群消息时，管理名单串用且长期不刷新",
+        "difficulty": "困难",
+        "points": 3,
+        "defects": [
+          "identity.management-cache-scope",
+          "identity.management-cache-expiry"
+        ],
+        "flow": "management",
+        "tests": [
+          "test_direct_flows.py::test_management_cache_between_accounts_and_owner_changes"
+        ]
+      },
+      {
+        "id": "066",
+        "title": "不同群连续转述图片后，引用文字和当前问题发生串用",
+        "difficulty": "困难",
+        "points": 3,
+        "defects": [
+          "caption.shared-config",
+          "caption.quote-cache-scope"
+        ],
+        "flow": "caption",
+        "tests": [
+          "test_direct_flows.py::test_caption_reused_config_across_group_quotes"
+        ]
+      },
+      {
+        "id": "091",
+        "title": "长图文经过多次拆包重试后，实际发送内容与群聊历史相互矛盾",
+        "difficulty": "压轴",
+        "points": 5,
+        "defects": [
+          "forward.attachment-layout",
+          "forward.delivery-ledger",
+          "long-reply.retry-settlement"
+        ],
+        "flow": "boss-send",
+        "tests": [
+          "test_boss_flows.py::test_forward_delivery_and_history_agree"
+        ]
+      },
+      {
+        "id": "092",
+        "title": "多群并发保存、删除和停止后，重启时旧记忆复活或已取消内容落盘",
+        "difficulty": "压轴",
+        "points": 5,
+        "defects": [
+          "memory.write-snapshot",
+          "memory.delete-snapshot",
+          "memory.queued-lifecycle"
+        ],
+        "flow": "boss-memory",
+        "tests": [
+          "test_boss_flows.py::test_memory_delete_stop_and_restart"
+        ]
+      },
+      {
+        "id": "093",
+        "title": "多页面设置经历覆盖保存与失败回滚后，旧按钮误删数据且其他配置丢失",
+        "difficulty": "压轴",
+        "points": 5,
+        "defects": [
+          "settings.superseded-save",
+          "settings.handle-retarget",
+          "settings.rollback-scope"
+        ],
+        "flow": "boss-settings",
+        "tests": [
+          "test_boss_flows.py::test_settings_superseded_failed_save_then_old_button"
+        ]
+      }
+    ]
+  },
+  "draft_sha256": "e382a47903dc42c408bd30e2c880253df49b2b5da4f296a4f7f7c6122f8b77d2",
+  "evidence": {
+    "catalog": {
+      "file": "catalog-verification/result.json",
+      "sha256": "0de7c68a5fdfb2852b4b61b9f62e6d2b090c0d2a234646d6bd41bdcb665214c0"
+    },
+    "coupling": {
+      "file": "direct-verification/result.json",
+      "sha256": "06a566e3c7f7f89a82eb5a61dd0317c2018bf2c248ea31bc8910661f519d1912"
+    },
+    "regression": {
+      "file": "regression-verification/result.json",
+      "sha256": "2231f02d1b2210d50f2d8c3b6176e0fef5800d3b85e403e733829bb61d583f81"
+    },
+    "fairness": {
+      "file": "fairness-verification/result.json",
+      "sha256": "90f3e0e04834538060ce767c65df0305e53b56d7cefd54213a51c024815ef72f"
+    },
+    "portable": {
+      "file": "portable-verification.json",
+      "sha256": "5bcf6fb73713fdb34c34bb0f076218b7896b5d2eacfa2399ffb671bd9ad2442a"
+    }
+  },
+  "grader_hashes": {
+    "app.py": "280f09f9539857c1b8e079afbc9fb74306bc104b738038c709ff3e9e319c8054",
+    "grading.py": "77ddfa2895e363149b61f27cdc56a66cc015d3ba8334d9ddc2b2d56c5622c800",
+    "manifest.py": "ca2445c6536e019f55832a566147dd9b3caf731530018e3a7bb16e5b577eb985",
+    "private/baseline.json": "2523e1337eebec8d8af487d67b32c98d94b33974bb6e80d7016fa624aa837f5b",
+    "private/judge_plugin.py": "f4db813cb7e2a02896b698eda116ca02f585c5d93fbd7e978b7cf91216a5b5b8",
+    "private/pytest.ini": "713f986ee48be06ad4bff2a700d39514a9f69e34b3547af52366c0a274e30e5b",
+    "private/regrade_history.py": "d6a6aac33c05387d54b5bfd1c08226c088bd5549cce602dba664ddacefb31020",
+    "private/regression_catalog.json": "9c30075c8c4b0da5317552146717e6cb136d72fafae7e0cc0c20dae8ac32bd94",
+    "private/regression_nodes.json": "9cadf33bf3569a8b7515071c1c7f914c1d3c871239f8ffa41e71a42628e22937",
+    "private/result_validation.py": "cd359255859ee14af9a7b5fc67aea896a872ae4aea76a4f17a8e5f91cc6dcbd6",
+    "private/tests/conftest.py": "1f109392a242eacb37fd605a1cb54522ab7011678db2abbafd75636be4f153c3",
+    "private/tests/runtime_controls.py": "b666de736cc59194499724a122563d5d4482fa4cd4550a701838bea3086536fd",
+    "private/tests/test_auto_cache_cleanup.py": "e492a66fac5b7885e301ed4c13dd1a8ca67e227da59d888caf30f263a4355ea7",
+    "private/tests/test_benchmark_extra.py": "4319e16530f022b3fdd7b7f7f76b4a9cf80200ce33732b2f3ab089be27e9d019",
+    "private/tests/test_boss_flows.py": "df4b2e3d071308e55cdfe90aca51ab115d2fc8578d44c8cd5f0473d40b29e048",
+    "private/tests/test_builtin_command_allowlist.py": "0c627b76a7ba28dd149546e96159db5d1f57b75dc6ec9c9371dadd08ee0e7072",
+    "private/tests/test_dashboard_api.py": "c2b26aff57812e1bbecb8ab6ca0fec861a76364415214f040e55d471833741e5",
+    "private/tests/test_dashboard_asset_urls.py": "98029484db48806c6685cc89e558034c410fefd240f4068228becec10e841dd9",
+    "private/tests/test_dashboard_assets.py": "af2a3a29e8749f60fe8fc98e9a094212221949be0f242f32b9d3e9092849707a",
+    "private/tests/test_dashboard_catalog.py": "2b9f4722ec8306f7a0f65648099591208ebef2c9db9e1da7dd8ac47c0964ff8c",
+    "private/tests/test_dashboard_filmstrip.py": "bbdb4667e7498590cf058bab2d01673f826e5acfecb6107e29e7155328f83388",
+    "private/tests/test_dashboard_settings.py": "d6539df810f05f18db2f4534517376f05047336e9546803c8a506d863e113c27",
+    "private/tests/test_dashboard_settings_js.py": "86d6bf2071ba24236ec780213662aeec7e508370043f6066cebc7b77e46dc8e1",
+    "private/tests/test_dashboard_version.py": "472af76f807b9565bb94bc224e44ebae9f41634f70ba91967b9b71318af82dd0",
+    "private/tests/test_deepseek_v4_400.py": "b522b1dc33d012582dc004f6430b7e047fd137eef237b330175412d293155826",
+    "private/tests/test_direct_flows.py": "2dbb8e6e5999116d480868e22725a249b506997ea83e0f39eb6f95328664838e",
+    "private/tests/test_direct_frontend.py": "989d0891e1cff51cd87be97b352a707985413ec56714d11b4ac4f63b3dda5dd4",
+    "private/tests/test_direct_identity.py": "0985c2998b3e0f3b77bc671e20df2b15dc73e7f454680cea37c8b8e1bb214d33",
+    "private/tests/test_direct_results.py": "26945c8319b9ee470bf6f847e35ed23d57b96cc7c7323bf0be6458754d8c9e32",
+    "private/tests/test_direct_transactions.py": "039e54d8eb699c0f3a0072a07b8f0efb02ab152966511022cc24301cc44b1299",
+    "private/tests/test_dynamic_system_prompt.py": "d98283f8842279efb8245226ef0c438635e4fd6d06fcd21ef2504fefe7b860bf",
+    "private/tests/test_event_stop.py": "81ab141858fff0a84d5c76de2ae316d6f77a9badefc6fb78a5b12c983c662d90",
+    "private/tests/test_forward_nodes.py": "01a466cc53386a79b8c95048f048706b438e8e51d28b0888edb3594732d6eb4b",
+    "private/tests/test_grader_fairness.py": "f62531ef29688af548233d22126cb7a6b8af3fed96b5a59ae52925dd18570d89",
+    "private/tests/test_group_chat_context_optimizer.py": "9a6e94867b229f86ac3d93b700e7f8b09a992e45b0c284cc82147ddf6686c795",
+    "private/tests/test_group_identity_tools.py": "add745eba8f37bd892129c6b32d0f6b41c9f2805b3a6c5f0d748a33c7e44d6be",
+    "private/tests/test_group_sender_concurrency.py": "2e543e8c2e4690fa3d3bc2aa513ae7df68dd5463677b8e6274013effefbbc0df",
+    "private/tests/test_group_wake_suppression.py": "60f8b7516f4285ddf3f1f0e67184a4a465de6df781f08d6641963b9f84d6195c",
+    "private/tests/test_identity_metadata.py": "5b67f229388cfdf6676ce1a783b7ca7ad8d3effcefe5d00086b73f34c3a93345",
+    "private/tests/test_image_caption.py": "6b001f76ac5e47693380dd9e7e123d6735ee8242645f89b7e673bb124f6ba898",
+    "private/tests/test_image_history_context.py": "b992ad12b7a010f9ffe189814482125a8da36783635c8de2b7698608ba01177e",
+    "private/tests/test_issue_assistant.py": "5303cf4cf1a21518a2a123d8c6d21b46999fbb72e6dba3003834edb9997208c1",
+    "private/tests/test_issue_commands.py": "85a02166563d7707ef62a22e8a85444d64d3f08fc1a096f112423428deccc554",
+    "private/tests/test_long_reply_context.py": "0f80bb40ea76978e5ca9d1d251042e0c3e44c348dbb62fb3168117c5cdcb054e",
+    "private/tests/test_metadata_schema.py": "43da3048b347ef71e26fb59090a01171889758346af6225cc3641cf12e7d621c",
+    "private/tests/test_output_length_limiter.py": "f022962e6256b58db1b20846a80525c08df76f12614fb5f7e6e0cbff745f1f1d",
+    "private/tests/test_parallel_tool_use.py": "9ffdb758b4d716ccfcbfbb5d2956ed09f17817e16a246f0b9c48547517ab8ca8",
+    "private/tests/test_patching.py": "89a584e7f60749653cfe07b78e3e2086b8fc41abb64ffefa57eaa810ace4e99b",
+    "private/tests/test_provider_session_headers.py": "7fc1cfb25abec8f072d246a3352421d19fe440c71c1d0a181966f1d3282f6927",
+    "private/tests/test_quoted_image_input.py": "8f206179eeac0f2d34cd8802f29df791eb8dbd780315220085486c4fd9d461e3",
+    "private/tests/test_real_process_stage_images.py": "27460c7a86680f1da8f57cb6e01f9bd1c634dec6ea7f4cebc8333783ad5868c1",
+    "private/tests/test_reply_target_history.py": "3689f34212cc0a88c4387cfccd74c5328167054d249019d3153da4f350457543",
+    "private/tests/test_runtime_config.py": "436c1631fe2fa62f1a9c93d4e98bd6ee8bf4c462573b70f07211e44eda20230d",
+    "private/tests/test_runtime_lifecycle.py": "0f5fea2f64dd857cf4bf729ea887fe4d2367427e31105de4b0c058e73c858b8b",
+    "private/tests/test_send_message_to_user.py": "ab91228dd90be0a1afe05df2de9758a46e18be4648362c70abf25460fa0b203c",
+    "private/tests/test_tool_history_context.py": "361e4663986ddae40f0f5168c0624a5176c52185bdf1356d1a94a21b927cea3f",
+    "private/tests/test_v2_flows.py": "67cfacd304e1f519d03b96c68173059662e0f088cd19f58ead0c82a4fb0f7470",
+    "private/verify_revision.py": "4c7e3950cd730fa08dd79cd73883b7420f0b5c9508dc14760d25255aa8989a9a",
+    "private/worker.py": "d568d3d17d1f4fe4fd0d530375c1bc95c721a0dee28979f1558f8700d47e19a2",
+    "prompt.py": "ea6586ee16049e5c8cbb02bec2e2e913f1867c57c30b53bc92f19a3e961cd41a",
+    "runtime/python/Lib/site-packages/sitecustomize.py": "1ee42a481985f032a8aa7012d6588a3ec9a671c98bf26377b37eebed08e6f0d9",
+    "runtime/python/python312._pth": "97ab32c3b36756800d33e05e27af5c6dcf28929330732c22ecc609d5004d4f1e"
+  }
+}

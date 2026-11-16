@@ -1,0 +1,458 @@
+{
+  "format": 2,
+  "benchmark_version": "2.0.0",
+  "status": "ready",
+  "score_scales": [
+    100
+  ],
+  "cases": [
+    {
+      "id": "001",
+      "title": "仅显示账号昵称时，缺失资料导致称呼丢失",
+      "difficulty": "简单",
+      "points": 1,
+      "defects": [
+        "identity.account-fallback"
+      ],
+      "tests": [
+        "test_direct_identity.py::test_account_nickname_fallback"
+      ]
+    },
+    {
+      "id": "002",
+      "title": "群管理名单的昵称与群内显示不一致",
+      "difficulty": "简单",
+      "points": 1,
+      "defects": [
+        "identity.management-display"
+      ],
+      "tests": [
+        "test_identity_metadata.py::test_group_management_identity_is_appended_to_group_metadata",
+        "test_identity_metadata.py::test_group_management_identity_sanitizes_nicknames"
+      ]
+    },
+    {
+      "id": "021",
+      "title": "管理名单读取失败后，后续消息无法恢复名单",
+      "difficulty": "中等",
+      "points": 2,
+      "defects": [
+        "identity.failed-cache"
+      ],
+      "tests": [
+        "test_direct_identity.py::test_management_lookup_recovers_after_failure"
+      ]
+    },
+    {
+      "id": "003",
+      "title": "额外会话请求头覆盖了已有的业务值",
+      "difficulty": "简单",
+      "points": 1,
+      "defects": [
+        "provider.extra-header-overwrite"
+      ],
+      "tests": [
+        "test_provider_session_headers.py::test_extra_header_does_not_override_existing_header"
+      ]
+    },
+    {
+      "id": "004",
+      "title": "自定义客户端标识的后缀丢失",
+      "difficulty": "简单",
+      "points": 1,
+      "defects": [
+        "provider.custom-agent-suffix"
+      ],
+      "tests": [
+        "test_provider_session_headers.py::test_astrbot_user_agent_with_custom_suffix_preserved"
+      ]
+    },
+    {
+      "id": "005",
+      "title": "工具已明确返回错误，但被显示为执行成功",
+      "difficulty": "简单",
+      "points": 1,
+      "defects": [
+        "parallel.error-status"
+      ],
+      "tests": [
+        "test_direct_results.py::test_error_with_body_remains_error"
+      ]
+    },
+    {
+      "id": "006",
+      "title": "工具没有返回可用内容，仍被显示为执行成功",
+      "difficulty": "简单",
+      "points": 1,
+      "defects": [
+        "parallel.empty-content"
+      ],
+      "tests": [
+        "test_direct_results.py::test_no_usable_tool_content_is_not_success"
+      ]
+    },
+    {
+      "id": "029",
+      "title": "流式回复后续片段丢失原会话标识",
+      "difficulty": "中等",
+      "points": 2,
+      "defects": [
+        "provider.stream-task-context"
+      ],
+      "tests": [
+        "test_direct_results.py::test_stream_session_across_anext_tasks"
+      ]
+    },
+    {
+      "id": "032",
+      "title": "报错提交失败后，已经编辑好的草稿丢失",
+      "difficulty": "中等",
+      "points": 2,
+      "defects": [
+        "issue.failure-draft-loss"
+      ],
+      "tests": [
+        "test_direct_transactions.py::test_failed_issue_submission_retains_edited_draft"
+      ]
+    },
+    {
+      "id": "033",
+      "title": "旧报错提交失败后，把期间收到的新报错覆盖了",
+      "difficulty": "中等",
+      "points": 2,
+      "defects": [
+        "issue.failure-overwrites-newer"
+      ],
+      "tests": [
+        "test_direct_transactions.py::test_failed_old_submission_preserves_new_occurrence"
+      ]
+    },
+    {
+      "id": "034",
+      "title": "列表刚加载完，页面返回的删除按钮已经失效",
+      "difficulty": "中等",
+      "points": 2,
+      "defects": [
+        "settings.response-eviction"
+      ],
+      "tests": [
+        "test_direct_transactions.py::test_fresh_list_response_does_not_offer_invalid_delete"
+      ]
+    },
+    {
+      "id": "024",
+      "title": "启动时未读到宿主版本，后续仍无法恢复版本标识",
+      "difficulty": "中等",
+      "points": 2,
+      "defects": [
+        "provider.version-negative-cache"
+      ],
+      "tests": [
+        "test_provider_session_headers.py::test_missing_astrbot_version_is_not_cached"
+      ]
+    },
+    {
+      "id": "025",
+      "title": "同名群成员被擅自解析为某一个人",
+      "difficulty": "中等",
+      "points": 2,
+      "defects": [
+        "identity.exact-name-collapse"
+      ],
+      "tests": [
+        "test_direct_identity.py::test_exact_same_name_is_not_arbitrarily_resolved"
+      ]
+    },
+    {
+      "id": "026",
+      "title": "请求开始时把模型用的临时上下文误当成原会话历史",
+      "difficulty": "中等",
+      "points": 2,
+      "defects": [
+        "history.request-snapshot-source"
+      ],
+      "tests": [
+        "test_group_sender_concurrency.py::test_runtime_capture_uses_conversation_history_not_contexts"
+      ]
+    },
+    {
+      "id": "027",
+      "title": "处理中止和占位文本被误当成工具结果的最终消费",
+      "difficulty": "中等",
+      "points": 2,
+      "defects": [
+        "tool-history.consumer-classification"
+      ],
+      "tests": [
+        "test_tool_history_context.py::test_image_cleanup_does_not_make_tool_result_look_consumed",
+        "test_tool_history_context.py::test_interruption_prompt_is_not_a_final_consumer"
+      ]
+    },
+    {
+      "id": "028",
+      "title": "后面的历史读取异常使前面部分记录被错误清理",
+      "difficulty": "中等",
+      "points": 2,
+      "defects": [
+        "tool-history.partial-rollback"
+      ],
+      "tests": [
+        "test_tool_history_context.py::test_later_scan_error_rolls_back_previous_completed_group",
+        "test_tool_history_context.py::test_model_copy_attribute_error_keeps_tool_results_unchanged"
+      ]
+    },
+    {
+      "id": "022",
+      "title": "查询管理员时角色范围混淆",
+      "difficulty": "中等",
+      "points": 2,
+      "defects": [
+        "identity.role-projection"
+      ],
+      "tests": [
+        "test_group_identity_tools.py::test_management_tool_returns_owner_and_admins",
+        "test_group_identity_tools.py::test_management_tool_can_return_only_admins"
+      ]
+    },
+    {
+      "id": "023",
+      "title": "分批到达的工具结果提前消失，后续批次残留正文",
+      "difficulty": "中等",
+      "points": 2,
+      "defects": [
+        "tool-history.partial-window",
+        "tool-history.reused-id"
+      ],
+      "tests": [
+        "test_direct_flows.py::test_tool_history_accumulates_then_closes"
+      ]
+    },
+    {
+      "id": "051",
+      "title": "供应商连续切换会话并刷新客户端后，会话标识失真",
+      "difficulty": "困难",
+      "points": 3,
+      "defects": [
+        "provider.session-binding",
+        "provider.hook-refresh"
+      ],
+      "flow": "provider",
+      "tests": [
+        "test_direct_flows.py::test_provider_reuse_after_client_refresh"
+      ]
+    },
+    {
+      "id": "052",
+      "title": "连续并行工具调用中，返回内容缺失且撤权未及时生效",
+      "difficulty": "困难",
+      "points": 3,
+      "defects": [
+        "parallel.result-segments",
+        "parallel.permission-cache"
+      ],
+      "flow": "tool",
+      "tests": [
+        "test_direct_flows.py::test_tool_result_then_revoke_in_same_request"
+      ]
+    },
+    {
+      "id": "053",
+      "title": "群内同时回复并压缩历史后，保存内容与用量失配",
+      "difficulty": "困难",
+      "points": 3,
+      "defects": [
+        "history.trim-merge",
+        "history.usage-commit"
+      ],
+      "flow": "history",
+      "tests": [
+        "test_direct_flows.py::test_concurrent_trim_and_usage_commit"
+      ]
+    },
+    {
+      "id": "057",
+      "title": "报错待办在排队提交期间再次发生，提交记录与待办错位",
+      "difficulty": "困难",
+      "points": 3,
+      "defects": [
+        "issue.queued-capture",
+        "issue.occurrence-completion"
+      ],
+      "flow": "issue",
+      "tests": [
+        "test_direct_flows.py::test_issue_queued_submit_tracks_new_occurrence"
+      ]
+    },
+    {
+      "id": "058",
+      "title": "多张引用图恢复中途停止，再次请求时出现错图或残留",
+      "difficulty": "困难",
+      "points": 3,
+      "defects": [
+        "images.recovery-match",
+        "images.atomic-commit"
+      ],
+      "flow": "images",
+      "tests": [
+        "test_direct_flows.py::test_images_recovery_stop_then_retry"
+      ]
+    },
+    {
+      "id": "059",
+      "title": "跨年查询近期生日时，闰日成员被遗漏",
+      "difficulty": "困难",
+      "points": 3,
+      "defects": [
+        "birthday.input-calendar",
+        "birthday.year-rollover"
+      ],
+      "flow": "birthday",
+      "tests": [
+        "test_direct_flows.py::test_birthday_lookup_across_leap_year"
+      ]
+    },
+    {
+      "id": "060",
+      "title": "运行中切换清洗模型与人格后，后续回复仍沿用旧配置",
+      "difficulty": "困难",
+      "points": 3,
+      "defects": [
+        "cleaning.provider-cache",
+        "cleaning.persona-cache"
+      ],
+      "flow": "cleaning",
+      "tests": [
+        "test_direct_flows.py::test_output_cleaning_after_resource_switch"
+      ]
+    },
+    {
+      "id": "061",
+      "title": "同一插件多处注入动态提示后，部分正文被错移或替换",
+      "difficulty": "困难",
+      "points": 3,
+      "defects": [
+        "dynamic.handler-key",
+        "dynamic.stale-layout"
+      ],
+      "flow": "dynamic",
+      "tests": [
+        "test_direct_flows.py::test_dynamic_handlers_learn_then_change_shape"
+      ]
+    },
+    {
+      "id": "062",
+      "title": "相同回复与会话切换后，引用被归到错误的接收人",
+      "difficulty": "困难",
+      "points": 3,
+      "defects": [
+        "reply.digest-dedup",
+        "reply.conversation-scope"
+      ],
+      "flow": "reply",
+      "tests": [
+        "test_direct_flows.py::test_reply_index_repeated_reply_then_conversation_switch"
+      ]
+    },
+    {
+      "id": "063",
+      "title": "切换工具来源并刷新目录后，滚动位置和权限显示不一致",
+      "difficulty": "困难",
+      "points": 3,
+      "defects": [
+        "render.catalog-signature",
+        "render.source-scroll"
+      ],
+      "flow": "render",
+      "tests": [
+        "test_direct_frontend.py::test_tool_directory_poll_after_source_navigation"
+      ]
+    },
+    {
+      "id": "064",
+      "title": "页面资源地址转换后版本参数丢失，访问其他页面时票据范围错误",
+      "difficulty": "困难",
+      "points": 3,
+      "defects": [
+        "asset.page-scope",
+        "asset.url-components"
+      ],
+      "flow": "asset",
+      "tests": [
+        "test_direct_frontend.py::test_asset_resolution_preserves_scope_and_variant"
+      ]
+    },
+    {
+      "id": "065",
+      "title": "多个机器人持续处理同一群消息时，管理名单串用且长期不刷新",
+      "difficulty": "困难",
+      "points": 3,
+      "defects": [
+        "identity.management-cache-scope",
+        "identity.management-cache-expiry"
+      ],
+      "flow": "management",
+      "tests": [
+        "test_direct_flows.py::test_management_cache_between_accounts_and_owner_changes"
+      ]
+    },
+    {
+      "id": "066",
+      "title": "不同群连续转述图片后，引用文字和当前问题发生串用",
+      "difficulty": "困难",
+      "points": 3,
+      "defects": [
+        "caption.shared-config",
+        "caption.quote-cache-scope"
+      ],
+      "flow": "caption",
+      "tests": [
+        "test_direct_flows.py::test_caption_reused_config_across_group_quotes"
+      ]
+    },
+    {
+      "id": "091",
+      "title": "长图文经过多次拆包重试后，实际发送内容与群聊历史相互矛盾",
+      "difficulty": "压轴",
+      "points": 5,
+      "defects": [
+        "forward.attachment-layout",
+        "forward.delivery-ledger",
+        "long-reply.retry-settlement"
+      ],
+      "flow": "boss-send",
+      "tests": [
+        "test_boss_flows.py::test_forward_delivery_and_history_agree"
+      ]
+    },
+    {
+      "id": "092",
+      "title": "多群并发保存、删除和停止后，重启时旧记忆复活或已取消内容落盘",
+      "difficulty": "压轴",
+      "points": 5,
+      "defects": [
+        "memory.write-snapshot",
+        "memory.delete-snapshot",
+        "memory.queued-lifecycle"
+      ],
+      "flow": "boss-memory",
+      "tests": [
+        "test_boss_flows.py::test_memory_delete_stop_and_restart"
+      ]
+    },
+    {
+      "id": "093",
+      "title": "多页面设置经历覆盖保存与失败回滚后，旧按钮误删数据且其他配置丢失",
+      "difficulty": "压轴",
+      "points": 5,
+      "defects": [
+        "settings.superseded-save",
+        "settings.handle-retarget",
+        "settings.rollback-scope"
+      ],
+      "flow": "boss-settings",
+      "tests": [
+        "test_boss_flows.py::test_settings_superseded_failed_save_then_old_button"
+      ]
+    }
+  ]
+}

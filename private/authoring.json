@@ -1,0 +1,8 @@
+{
+  "benchmark_version": "2.0.0",
+  "mode": "manual-source-refactor",
+  "grading_ready": true,
+  "exam_directory": "屎山基准v2",
+  "note": "本版阅卷规则已通过正反基线、耦合组合、正常回归、公平性反例与 Windows 迁移验证。",
+  "grading_revision": "2.5.1"
+}

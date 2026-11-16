@@ -1,0 +1,20 @@
+{
+  "verified": true,
+  "verified_at": "2026-09-17T12:35:29.720842+00:00",
+  "scope": "concise observable symptoms and overall delivery goal; not a per-case disclosure",
+  "benchmark_version": "2.0.0",
+  "manifest_sha256": "4a32e62ac208fb88c8ca1131c8c108b59becd45fa00605b03fc2a5b30c1a6392",
+  "prompt_sha256_before_task": "bd8d34d9d659523620112fce78566ab79c5556da2d865d76503c2b9e98c9e0f2",
+  "prompt_sha256": "2d1e66bcde949e2589f558313cbb9313b99dee93942e461a64cf69c30a65945a",
+  "backup": "v2-before-prompt-20260917-202203.tar",
+  "checks": {
+    "prompt_only_ast_change": true,
+    "gui_display_and_clipboard_paths": 4,
+    "other_grader_files_unchanged": true,
+    "existing_evidence_unchanged": true,
+    "no_case_ids_titles_test_names_or_defect_keys": true,
+    "prompt_characters": 754
+  },
+  "full_benchmark_rerun": false,
+  "window_test_run": false
+}

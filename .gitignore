@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# 本地运行时与产物（不进仓库）
+runtime/
+reports/
+private/reference/
+upload-state.json
+upload.log
+settings.json
+.portable-package.json
+
+# 编辑器/系统
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# 依赖目录（用 npm ci 重装）
+private/dom/node_modules/
