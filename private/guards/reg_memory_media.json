@@ -1,0 +1,19 @@
+[
+  {"label": "quote.default", "feature": "optimize_quoted_image_input", "severity": "轻微", "title": "关闭补图时保留自建请求原有附件"},
+  {"label": "quote.embedded", "feature": "optimize_quoted_image_input", "severity": "重要", "title": "自建请求已有其他附件时仍补齐本条引用图"},
+  {"label": "quote.temporary", "feature": "optimize_quoted_image_input", "severity": "普通", "title": "补图提示只用于当轮，保存时保留原问题"},
+  {"label": "quote.lookup", "feature": "optimize_quoted_image_input", "severity": "重要", "title": "引用只带消息编号时能从平台取回图片"},
+  {"label": "quote.missing", "feature": "optimize_quoted_image_input", "severity": "普通", "title": "无法读取引用时已有图片和问题仍然可用"},
+  {"label": "quote.existing", "feature": "optimize_quoted_image_input", "severity": "普通", "title": "原请求已带引用图时不重复添加"},
+  {"label": "caption.context", "feature": "optimize_image_caption", "severity": "重要", "title": "图像转述沿用设定并结合当前问题与引文"},
+  {"label": "caption.animation", "feature": "optimize_image_caption", "severity": "普通", "title": "保留宿主提供的动画帧图位置及动作说明"},
+  {"label": "quote.captioned", "feature": "optimize_quoted_image_input", "severity": "重要", "title": "原生转述成功后保留描述且不把原图重新塞回请求"},
+  {"label": "caption.quote", "feature": "optimize_image_caption", "severity": "重要", "title": "单独转述引用图时把相关信息交给视觉模型并保留描述"},
+  {"label": "caption.skip", "feature": "optimize_image_caption", "severity": "普通", "title": "主模型可看图或已处理过时不重复请求转述"},
+  {"label": "caption.disabled", "feature": "optimize_image_caption", "severity": "轻微", "title": "关闭后还原会话原本的图片转述提示词"},
+  {"label": "reply.default", "feature": "optimize_reply_target_history", "severity": "轻微", "title": "默认关闭时保留原引用且不附加双方身份"},
+  {"label": "reply.enabled", "feature": "optimize_reply_target_history", "severity": "重要", "title": "给主模型提供当前发言人与被引用发言人的身份"},
+  {"label": "reply.temporary", "feature": "optimize_reply_target_history", "severity": "普通", "title": "保存原问题、引用与回答，排除临时指向提示"},
+  {"label": "reply.recipient", "feature": "optimize_reply_target_history", "severity": "重要", "title": "他人引用机器人答复时区分原接收者与当前发言人"},
+  {"label": "reply.literal", "feature": "optimize_reply_target_history", "severity": "重要", "title": "保留用户和助手主动写入的同名示例标签"}
+]

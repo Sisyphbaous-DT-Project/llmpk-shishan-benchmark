@@ -1,0 +1,212 @@
+{
+  "astrna/runtime.py": {
+    "327": "007.switch",
+    "337": "007.switch"
+  },
+  "astrna/modules/builtin_command_allowlist.py": {
+    "207": "035.locale"
+  },
+  "astrna/modules/dashboard_settings.py": {
+    "847": "034.eviction",
+    "864": "093.handle",
+    "876": "093.handle",
+    "888": "034.eviction",
+    "895": "034.eviction",
+    "903": "034.eviction",
+    "907": "034.eviction",
+    "1257": "093.rollback",
+    "1272": "093.rollback",
+    "1288": "093.snapshot",
+    "1301": "093.snapshot",
+    "1306": "093.snapshot"
+  },
+  "astrna/modules/dynamic_system_prompt.py": {
+    "6": "068.rebind",
+    "83": "068.registration",
+    "95": "068.rebind",
+    "365": "061.handler",
+    "605": "061.boundary"
+  },
+  "astrna/modules/forward_nodes.py": {
+    "298": "091.duplicates",
+    "550": "091.layout",
+    "554": "091.layout",
+    "583": "091.layout"
+  },
+  "astrna/modules/group_chat_context_handoff.py": {
+    "399": "071.identity"
+  },
+  "astrna/modules/group_chat_context_optimizer.py": {
+    "9": "039.storage",
+    "76": "039.storage",
+    "112": "039.storage",
+    "136": "039.storage",
+    "150": "039.storage",
+    "998": "092.delete",
+    "1007": "039.storage",
+    "1063": "092.stop",
+    "1292": "092.write",
+    "1307": "092.write",
+    "1331": "039.storage",
+    "1352": "039.storage"
+  },
+  "astrna/modules/group_identity_tools.py": {
+    "6": "059.upcoming",
+    "418": "022.roles",
+    "436": "022.roles",
+    "695": "059.upcoming",
+    "747": "025.names"
+  },
+  "astrna/modules/group_sender_concurrency_session.py": {
+    "67": "094.empty",
+    "295": "094.empty",
+    "389": "053.usage",
+    "414": "053.trim",
+    "471": "094.compact",
+    "480": "094.amend",
+    "514": "095.batch",
+    "528": "095.save",
+    "625": "094.edit",
+    "734": "094.edit",
+    "952": "095.route",
+    "1132": "094.edit",
+    "1243": "094.amend",
+    "1271": "094.amend",
+    "1297": "094.empty",
+    "1746": "095.stop"
+  },
+  "astrna/modules/identity_follow_up.py": {
+    "630": "037.sender",
+    "648": "037.sender"
+  },
+  "astrna/modules/identity_metadata.py": {
+    "5": "059.profile",
+    "18": "059.profile",
+    "41": "065.bot",
+    "154": "065.bot",
+    "163": "065.expiry",
+    "166": "021.retry",
+    "202": "001.fallback",
+    "398": "002.display",
+    "404": "002.display",
+    "467": "059.profile"
+  },
+  "astrna/modules/image_caption.py": {
+    "100": "066.template",
+    "103": "066.quote",
+    "498": "066.template",
+    "508": "066.template",
+    "671": "066.quote",
+    "700": "066.quote"
+  },
+  "astrna/modules/image_history_context.py": {
+    "500": "096.media",
+    "507": "096.media",
+    "653": "096.order",
+    "658": "096.order",
+    "670": "096.order",
+    "677": "096.owner",
+    "682": "096.owner"
+  },
+  "astrna/modules/issue_assistant.py": {
+    "13": "067.body",
+    "325": "067.order",
+    "449": "057.capture",
+    "484": "033.overwrite",
+    "491": "032.draft",
+    "854": "057.completion",
+    "1490": "067.body",
+    "1516": "067.body"
+  },
+  "astrna/modules/long_reply_context.py": {
+    "307": "009.position",
+    "523": "009.position",
+    "873": "091.settlement",
+    "1224": "009.position"
+  },
+  "astrna/modules/model_history_view.py": {
+    "305": "026.snapshot",
+    "319": "071.clear"
+  },
+  "astrna/modules/output_length_limiter.py": {
+    "62": "060.provider",
+    "65": "060.persona",
+    "315": "069.limit",
+    "537": "060.provider",
+    "546": "060.provider",
+    "566": "060.persona"
+  },
+  "astrna/modules/parallel_tool_use.py": {
+    "123": "052.receipt",
+    "766": "052.receipt",
+    "884": "070.inner",
+    "893": "052.segments",
+    "906": "008.content",
+    "923": "052.receipt",
+    "935": "005.status",
+    "940": "006.blank",
+    "948": "006.blank",
+    "1290": "070.batch",
+    "1326": "070.batch"
+  },
+  "astrna/modules/provider_session_headers.py": {
+    "49": "004.custom",
+    "67": "024.version",
+    "194": "051.bind",
+    "205": "003.extra",
+    "214": "004.custom",
+    "359": "051.hooks",
+    "427": "051.bind",
+    "455": "029.stream"
+  },
+  "astrna/modules/quoted_bot_media.py": {
+    "457": "096.source"
+  },
+  "astrna/modules/quoted_image_input.py": {
+    "477": "058.commit",
+    "530": "058.match",
+    "549": "058.commit",
+    "998": "058.match",
+    "1010": "058.match"
+  },
+  "astrna/modules/reply_target_history.py": {
+    "739": "062.digest",
+    "1537": "062.scope"
+  },
+  "astrna/modules/tool_call_preamble.py": {
+    "36": "069.visible",
+    "40": "069.visible",
+    "112": "069.visible",
+    "286": "069.visible"
+  },
+  "astrna/modules/tool_history_context.py": {
+    "319": "023.reuse",
+    "327": "023.reuse",
+    "362": "023.window",
+    "385": "023.window",
+    "393": "028.atomic",
+    "557": "027.consumer",
+    "561": "027.consumer"
+  },
+  "astrna/utils/host_compat.py": {
+    "131": "036.background",
+    "310": "036.background",
+    "321": "036.background"
+  },
+  "pages/dashboard/js/asset-url.js": {
+    "28": "064.scope",
+    "39": "064.scope",
+    "45": "064.variant"
+  },
+  "pages/dashboard/js/settings-render-guard.js": {
+    "1": "063.catalog",
+    "32": "063.catalog",
+    "49": "063.catalog",
+    "90": "063.scroll"
+  },
+  "pages/dashboard/js/settings-window.js": {
+    "423": "038.conflict",
+    "433": "038.dependency",
+    "439": "038.dependency"
+  }
+}

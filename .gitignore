@@ -20,3 +20,7 @@ Thumbs.db
 
 # 依赖目录（用 npm ci 重装）
 private/dom/node_modules/
+
+# 随发行包提供的额外宿主依赖和本地列表缓存
+private/deps/
+model-catalog.json

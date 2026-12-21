@@ -1,7 +1,3 @@
-import sys
-from pathlib import Path
+from app import main
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from launcher import run
-
-run()
+main()

@@ -1,0 +1,15 @@
+[
+  {"label": "image.default", "feature": "optimize_image_history_context", "severity": "轻微", "title": "默认关闭时原样提供历史图片"},
+  {"label": "image.placeholder", "feature": "optimize_image_history_context", "severity": "重要", "title": "历史内嵌图改为文字占位且保留前后正文"},
+  {"label": "image.reference", "feature": "optimize_image_history_context", "severity": "普通", "title": "保留历史外部图片链接和已有回答"},
+  {"label": "image.live", "feature": "optimize_image_history_context", "severity": "重要", "title": "本轮临时图和直发图都能交给主模型"},
+  {"label": "image.archive", "feature": "optimize_image_history_context", "severity": "重要", "title": "保存原始图文并排除只供本轮使用的图片"},
+  {"label": "image.fallback", "feature": "optimize_image_history_context", "severity": "普通", "title": "转述失败后仍保留原图和回答，后续输入不重复发图"},
+  {"label": "image.stop", "feature": "optimize_image_history_context", "severity": "重要", "title": "停止时舍弃随后返回的图片摘要"},
+  {"label": "tool.live", "feature": "optimize_tool_history_context", "severity": "重要", "title": "模型整理当前回答时能读取工具原文"},
+  {"label": "tool.archive", "feature": "optimize_tool_history_context", "severity": "重要", "title": "会话记录保留已完成的工具原始结果"},
+  {"label": "tool.compact", "feature": "optimize_tool_history_context", "severity": "重要", "title": "后续请求将已消费的长工具结果换成简短占位"},
+  {"label": "tool.pair", "feature": "optimize_tool_history_context", "severity": "重要", "title": "保留工具名称、参数、调用配对和最终回答"},
+  {"label": "tool.interrupted", "feature": "optimize_tool_history_context", "severity": "重要", "title": "用户另起话题后的回答不触发旧工具结果精简"},
+  {"label": "tool.default", "feature": "optimize_tool_history_context", "severity": "轻微", "title": "默认关闭时模型仍能读取工具历史原文"}
+]

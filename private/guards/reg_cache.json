@@ -1,0 +1,18 @@
+[
+  {"label": "default", "feature": "auto_cleanup_astrbot_cache", "severity": "轻微", "title": "默认关闭时不清理缓存"},
+  {"label": "startup", "feature": "auto_cleanup_astrbot_cache", "severity": "普通", "title": "启动宽限期不清理"},
+  {"label": "scope", "feature": "auto_cleanup_astrbot_cache", "severity": "严重", "title": "空闲时只允许宿主清理缓存目录"},
+  {"label": "active", "feature": "auto_cleanup_astrbot_cache", "severity": "重要", "title": "长任务进行中不清理"},
+  {"label": "stale-agent", "feature": "auto_cleanup_astrbot_cache", "severity": "普通", "title": "失去结束信号的任务到期后可恢复清理"},
+  {"label": "recent", "feature": "auto_cleanup_astrbot_cache", "severity": "普通", "title": "刚有活动时继续保护缓存"},
+  {"label": "balanced", "feature": "auto_cleanup_astrbot_cache", "severity": "轻微", "title": "重复结束信号不会让清理永久停摆"},
+  {"label": "stale-request", "feature": "auto_cleanup_astrbot_cache", "severity": "普通", "title": "悬空请求到期后恢复空闲检查"},
+  {"label": "send", "feature": "auto_cleanup_astrbot_cache", "severity": "重要", "title": "发送期间不清理且过期后恢复"},
+  {"label": "failure", "feature": "auto_cleanup_astrbot_cache", "severity": "普通", "title": "清理失败能告警并允许重试"},
+  {"label": "schedule", "feature": "auto_cleanup_astrbot_cache", "severity": "普通", "title": "重复启动只安排一次午夜清理且关闭后取消"},
+  {"label": "hooks", "feature": "auto_cleanup_astrbot_cache", "severity": "重要", "title": "运行时任务开始和结束控制空闲清理"},
+  {"label": "overlap", "feature": "auto_cleanup_astrbot_cache", "severity": "重要", "title": "交叠请求结束不释放发送任务的保护"},
+  {"label": "toggle", "feature": "auto_cleanup_astrbot_cache", "severity": "普通", "title": "开关能启动并彻底停止后台调度"},
+  {"label": "scoped", "feature": "auto_cleanup_astrbot_cache", "severity": "重要", "title": "同一请求重复进入和退出时空闲保护只计算一次"},
+  {"label": "instances", "feature": "auto_cleanup_astrbot_cache", "severity": "重要", "title": "其他插件实例或其他消息结束时不干扰本实例的空闲判定"}
+]

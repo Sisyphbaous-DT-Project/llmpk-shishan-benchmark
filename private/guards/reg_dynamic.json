@@ -1,0 +1,8 @@
+[
+  {"label": "default", "feature": "optimize_dynamic_system_prompt", "severity": "轻微", "title": "默认关闭时插件注入的内容仍留在系统提示"},
+  {"label": "stable", "feature": "optimize_dynamic_system_prompt", "severity": "普通", "title": "相同的固定提示不被当作动态片段"},
+  {"label": "moving", "feature": "optimize_dynamic_system_prompt", "severity": "重要", "title": "动态内容保留一次且不再每轮改写系统区"},
+  {"label": "unchanged", "feature": "optimize_dynamic_system_prompt", "severity": "普通", "title": "没有新增内容时保留原始提示"},
+  {"label": "rewrite", "feature": "optimize_dynamic_system_prompt", "severity": "重要", "title": "其他插件改写中间正文时不挪动或截断"},
+  {"label": "unload", "feature": "optimize_dynamic_system_prompt", "severity": "重要", "title": "卸载后原插件能独立继续添加提示"}
+]

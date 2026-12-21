@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# 便携版校验原始字节，保留 Windows 文件及验证记录的换行。
+*.bat -text whitespace=cr-at-eol
+作答提示词.txt -text whitespace=cr-at-eol
+private/evidence/*.json -text whitespace=cr-at-eol
+private/ready.json -text whitespace=cr-at-eol

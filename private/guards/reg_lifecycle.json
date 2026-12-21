@@ -1,0 +1,8 @@
+[
+  {"label": "quote", "feature": "optimize_quoted_image_input", "severity": "重要", "title": "关闭插件后，迟到的引用图读取不会重新启用旧群规则"},
+  {"label": "issue", "feature": "issue_assistant_enabled", "severity": "重要", "title": "关闭插件后，迟到的待办读取不会恢复旧指令和群唤醒设置"},
+  {"label": "reload", "feature": "disable_group_at_bot_wake", "severity": "严重", "title": "旧请求在新插件启用后返回时仍按新群号和新指令名单分发"},
+  {"label": "draining", "feature": "issue_assistant_enabled", "severity": "重要", "title": "旧模型回收期间宿主指令已恢复，取消的分析不再发出通知"},
+  {"label": "foreign", "feature": "custom_builtin_commands_enabled", "severity": "重要", "title": "第三方消息监听在卸载和重装期间仍逐条生效且不重复"},
+  {"label": "parallel", "feature": "custom_builtin_commands_enabled", "severity": "重要", "title": "两个群交错调用指令时各自按名单分发并保留宿主停用设置"}
+]

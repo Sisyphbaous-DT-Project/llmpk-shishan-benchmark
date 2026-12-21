@@ -1,0 +1,13 @@
+[
+  {"label": "nav.target", "feature": "dashboard", "severity": "普通", "title": "上一帧未停稳时继续导航，最终停在目标卡片"},
+  {"label": "nav.gesture", "feature": "dashboard", "severity": "普通", "title": "惯性浏览不误开详情，返回后可继续浏览"},
+  {"label": "version.fallback", "feature": "dashboard", "severity": "轻微", "title": "无法连接时版本未知且目录只读"},
+  {"label": "version.preview", "feature": "dashboard", "severity": "轻微", "title": "本地预览不冒充已连接的正式版本"},
+  {"label": "version.connected", "feature": "dashboard", "severity": "轻微", "title": "原生页面桥传递宿主提供的版本"},
+  {"label": "screen.offline", "feature": "dashboard", "severity": "普通", "title": "服务断开后页面仍能显示完整只读目录"},
+  {"label": "screen.recover", "feature": "dashboard", "severity": "普通", "title": "连接恢复后控件重新可用并移除断线提示"},
+  {"label": "screen.version", "feature": "dashboard", "severity": "轻微", "title": "两个启动页面标签会跟随后端版本切换"},
+  {"label": "screen.save", "feature": "dashboard", "severity": "重要", "title": "点击主功能开关实际提交并显示保存结果"},
+  {"label": "screen.rollback", "feature": "dashboard", "severity": "重要", "title": "保存失败后恢复正确状态并能再次操作"},
+  {"label": "screen.cancel", "feature": "dashboard", "severity": "普通", "title": "取消实验功能确认时不发保存请求"}
+]

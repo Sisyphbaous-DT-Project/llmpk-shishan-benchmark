@@ -1,0 +1,675 @@
+{
+  "verified": true,
+  "phase": "regression",
+  "binding": {
+    "revision": "3.0.0",
+    "source": "1291efbc52e73a8e942606228be9cb4654e29b57a414f6d6078bf793158c4029",
+    "paper": "97020cd60f7172be54aab50be4d2d1c8ea727c79d2c3510cfd2ccdae33b35cd0",
+    "reference": "13ddb1b132baa807ee09b2b976784f8656a1711c5884a41a77664e2a1efbe041",
+    "host": "1a45a5a61de021a9ea6abe72a5f550ea9bbd5e8db791d086befe5ef2cb2ab90b",
+    "dependencies": "147048efb3a9c7c5b47623f94fea441b58040630cfceb113d096e44f9e43da21",
+    "regression": "8022e324e9244e5a3d9cb2398f40853e7e8a066874ba085a921c835fe18254b9"
+  },
+  "groups": [
+    {
+      "group": "reg_cache",
+      "reference": false,
+      "checks": 16
+    },
+    {
+      "group": "reg_cache",
+      "reference": true,
+      "checks": 16
+    },
+    {
+      "group": "reg_dashboard",
+      "reference": false,
+      "checks": 19
+    },
+    {
+      "group": "reg_dashboard",
+      "reference": true,
+      "checks": 19
+    },
+    {
+      "group": "reg_dashboard_issue",
+      "reference": false,
+      "checks": 17
+    },
+    {
+      "group": "reg_dashboard_issue",
+      "reference": true,
+      "checks": 17
+    },
+    {
+      "group": "reg_dashboard_wake",
+      "reference": false,
+      "checks": 22
+    },
+    {
+      "group": "reg_dashboard_wake",
+      "reference": true,
+      "checks": 22
+    },
+    {
+      "group": "reg_delivery",
+      "reference": false,
+      "checks": 25
+    },
+    {
+      "group": "reg_delivery",
+      "reference": true,
+      "checks": 25
+    },
+    {
+      "group": "reg_delivery_forward",
+      "reference": false,
+      "checks": 29
+    },
+    {
+      "group": "reg_delivery_forward",
+      "reference": true,
+      "checks": 29
+    },
+    {
+      "group": "reg_delivery_limit",
+      "reference": false,
+      "checks": 27
+    },
+    {
+      "group": "reg_delivery_limit",
+      "reference": true,
+      "checks": 27
+    },
+    {
+      "group": "reg_delivery_tools",
+      "reference": false,
+      "checks": 18
+    },
+    {
+      "group": "reg_delivery_tools",
+      "reference": true,
+      "checks": 18
+    },
+    {
+      "group": "reg_dynamic",
+      "reference": false,
+      "checks": 6
+    },
+    {
+      "group": "reg_dynamic",
+      "reference": true,
+      "checks": 6
+    },
+    {
+      "group": "reg_gemini",
+      "reference": false,
+      "checks": 6
+    },
+    {
+      "group": "reg_gemini",
+      "reference": true,
+      "checks": 6
+    },
+    {
+      "group": "reg_identity",
+      "reference": false,
+      "checks": 25
+    },
+    {
+      "group": "reg_identity",
+      "reference": true,
+      "checks": 25
+    },
+    {
+      "group": "reg_interop",
+      "reference": false,
+      "checks": 4
+    },
+    {
+      "group": "reg_interop",
+      "reference": true,
+      "checks": 4
+    },
+    {
+      "group": "reg_lifecycle",
+      "reference": false,
+      "checks": 6
+    },
+    {
+      "group": "reg_lifecycle",
+      "reference": true,
+      "checks": 6
+    },
+    {
+      "group": "reg_memory",
+      "reference": false,
+      "checks": 13
+    },
+    {
+      "group": "reg_memory",
+      "reference": true,
+      "checks": 13
+    },
+    {
+      "group": "reg_memory_group",
+      "reference": false,
+      "checks": 13
+    },
+    {
+      "group": "reg_memory_group",
+      "reference": true,
+      "checks": 13
+    },
+    {
+      "group": "reg_memory_media",
+      "reference": false,
+      "checks": 17
+    },
+    {
+      "group": "reg_memory_media",
+      "reference": true,
+      "checks": 17
+    },
+    {
+      "group": "reg_provider",
+      "reference": false,
+      "checks": 22
+    },
+    {
+      "group": "reg_provider",
+      "reference": true,
+      "checks": 22
+    },
+    {
+      "group": "reg_settings_extra",
+      "reference": false,
+      "checks": 4
+    },
+    {
+      "group": "reg_settings_extra",
+      "reference": true,
+      "checks": 4
+    },
+    {
+      "group": "reg_stop",
+      "reference": false,
+      "checks": 6
+    },
+    {
+      "group": "reg_stop",
+      "reference": true,
+      "checks": 6
+    },
+    {
+      "group": "reg_web",
+      "reference": false,
+      "checks": 11
+    },
+    {
+      "group": "reg_web",
+      "reference": true,
+      "checks": 11
+    }
+  ],
+  "weight": 991,
+  "omissions": [
+    {
+      "omitted": "auto_cleanup_astrbot_cache",
+      "group": "reg_cache",
+      "primary": true,
+      "failures": [
+        "hooks",
+        "instances",
+        "overlap",
+        "scoped",
+        "toggle"
+      ]
+    },
+    {
+      "omitted": "issue_assistant_enabled",
+      "group": "reg_dashboard_issue",
+      "primary": true,
+      "failures": [
+        "issue.admin",
+        "issue.cancel",
+        "issue.commands",
+        "issue.confirm",
+        "issue.devkit_result",
+        "issue.devkit_scope",
+        "issue.greedy",
+        "issue.ignore",
+        "issue.no_token",
+        "issue.redaction",
+        "issue.restricted",
+        "issue.submit",
+        "issue.target"
+      ]
+    },
+    {
+      "omitted": "custom_builtin_commands_enabled",
+      "group": "reg_dashboard_wake",
+      "primary": true,
+      "failures": [
+        "commands.disabled",
+        "commands.empty",
+        "commands.enabled",
+        "commands.group"
+      ]
+    },
+    {
+      "omitted": "disable_group_at_bot_wake",
+      "group": "reg_dashboard_wake",
+      "primary": true,
+      "failures": [
+        "at.all_groups",
+        "at.bare",
+        "at.scoped",
+        "reply.both"
+      ]
+    },
+    {
+      "omitted": "disable_group_reply_to_bot_wake",
+      "group": "reg_dashboard_wake",
+      "primary": true,
+      "failures": [
+        "reply.all_groups",
+        "reply.both",
+        "reply.legacy",
+        "reply.scoped"
+      ]
+    },
+    {
+      "omitted": "hide_tool_call_preamble",
+      "group": "reg_delivery",
+      "primary": true,
+      "failures": [
+        "pre.direct",
+        "pre.group",
+        "pre.switch"
+      ]
+    },
+    {
+      "omitted": "optimize_send_message_to_user",
+      "group": "reg_delivery",
+      "primary": true,
+      "failures": [
+        "send.current",
+        "send.lines",
+        "send.reenabled",
+        "send.short_session",
+        "send.streaming"
+      ]
+    },
+    {
+      "omitted": "optimize_forward_nodes",
+      "group": "reg_delivery_forward",
+      "primary": true,
+      "failures": [
+        "forward.bound",
+        "forward.break",
+        "forward.without_history"
+      ]
+    },
+    {
+      "omitted": "optimize_long_reply_context",
+      "group": "reg_delivery_forward",
+      "primary": true,
+      "failures": [
+        "history.grouped",
+        "history.nested",
+        "history.reasoning",
+        "history.rebuild",
+        "history.replace",
+        "history.reverse",
+        "history.without_split"
+      ]
+    },
+    {
+      "omitted": "output_length_limit_enabled",
+      "group": "reg_delivery_limit",
+      "primary": true,
+      "failures": [
+        "limit.allowlist",
+        "limit.blank",
+        "limit.chain",
+        "limit.compatible",
+        "limit.detach",
+        "limit.disabled",
+        "limit.error",
+        "limit.failure",
+        "limit.isolation",
+        "limit.legacy",
+        "limit.main_reorder",
+        "limit.missing",
+        "limit.order",
+        "limit.reorder",
+        "limit.rewrite",
+        "limit.source",
+        "limit.stop_before",
+        "limit.stop_during",
+        "limit.stop_same_time",
+        "limit.streaming"
+      ]
+    },
+    {
+      "omitted": "parallel_tool_use_enabled",
+      "group": "reg_delivery_tools",
+      "primary": true,
+      "failures": [
+        "batch.admin",
+        "batch.archive",
+        "batch.capacity",
+        "batch.clash",
+        "batch.failure",
+        "batch.other",
+        "batch.overlap",
+        "batch.oversize",
+        "batch.paused",
+        "batch.register",
+        "batch.removed",
+        "batch.repeat",
+        "batch.send_message_to_user",
+        "batch.stop",
+        "batch.toggle"
+      ]
+    },
+    {
+      "omitted": "optimize_dynamic_system_prompt",
+      "group": "reg_dynamic",
+      "primary": true,
+      "failures": [
+        "moving"
+      ]
+    },
+    {
+      "omitted": "provider_session_headers_enabled",
+      "group": "reg_gemini",
+      "primary": false,
+      "failures": [
+        "gemini.coexist"
+      ]
+    },
+    {
+      "omitted": "unlock_group_sender_concurrency",
+      "group": "reg_gemini",
+      "primary": false,
+      "failures": []
+    },
+    {
+      "omitted": "optimize_identity_metadata",
+      "group": "reg_identity",
+      "primary": true,
+      "failures": [
+        "id.birthday",
+        "id.display",
+        "id.legacy",
+        "id.member",
+        "id.offline",
+        "id.only",
+        "id.saved",
+        "id.single"
+      ]
+    },
+    {
+      "omitted": "provide_group_identity_tools",
+      "group": "reg_identity",
+      "primary": true,
+      "failures": [
+        "tools.birthday",
+        "tools.card",
+        "tools.failure",
+        "tools.invalid-date",
+        "tools.mention",
+        "tools.miss",
+        "tools.nickname",
+        "tools.owner",
+        "tools.private",
+        "tools.register",
+        "tools.self",
+        "tools.today"
+      ]
+    },
+    {
+      "omitted": "optimize_group_chat_context",
+      "group": "reg_interop",
+      "primary": false,
+      "failures": []
+    },
+    {
+      "omitted": "optimize_send_message_to_user",
+      "group": "reg_interop",
+      "primary": false,
+      "failures": [
+        "interop.send"
+      ]
+    },
+    {
+      "omitted": "output_length_limit_enabled",
+      "group": "reg_interop",
+      "primary": false,
+      "failures": [
+        "interop.send"
+      ]
+    },
+    {
+      "omitted": "custom_builtin_commands_enabled",
+      "group": "reg_lifecycle",
+      "primary": false,
+      "failures": [
+        "foreign",
+        "issue",
+        "parallel",
+        "quote",
+        "reload"
+      ]
+    },
+    {
+      "omitted": "disable_group_at_bot_wake",
+      "group": "reg_lifecycle",
+      "primary": false,
+      "failures": [
+        "foreign",
+        "issue",
+        "quote",
+        "reload"
+      ]
+    },
+    {
+      "omitted": "issue_assistant_enabled",
+      "group": "reg_lifecycle",
+      "primary": false,
+      "failures": [
+        "draining",
+        "issue"
+      ]
+    },
+    {
+      "omitted": "optimize_quoted_image_input",
+      "group": "reg_lifecycle",
+      "primary": false,
+      "failures": [
+        "quote",
+        "reload"
+      ]
+    },
+    {
+      "omitted": "optimize_image_history_context",
+      "group": "reg_memory",
+      "primary": true,
+      "failures": [
+        "image.fallback",
+        "image.placeholder",
+        "image.stop"
+      ]
+    },
+    {
+      "omitted": "optimize_tool_history_context",
+      "group": "reg_memory",
+      "primary": true,
+      "failures": [
+        "tool.compact"
+      ]
+    },
+    {
+      "omitted": "optimize_group_chat_context",
+      "group": "reg_memory_group",
+      "primary": true,
+      "failures": [
+        "group.bad",
+        "group.error",
+        "group.image",
+        "group.summary",
+        "group.temporary"
+      ]
+    },
+    {
+      "omitted": "unlock_group_sender_concurrency",
+      "group": "reg_memory_group",
+      "primary": true,
+      "failures": [
+        "sender.identical",
+        "sender.parallel"
+      ]
+    },
+    {
+      "omitted": "optimize_image_caption",
+      "group": "reg_memory_media",
+      "primary": true,
+      "failures": [
+        "caption.context",
+        "caption.quote"
+      ]
+    },
+    {
+      "omitted": "optimize_quoted_image_input",
+      "group": "reg_memory_media",
+      "primary": true,
+      "failures": [
+        "quote.embedded",
+        "quote.lookup"
+      ]
+    },
+    {
+      "omitted": "optimize_reply_target_history",
+      "group": "reg_memory_media",
+      "primary": true,
+      "failures": [
+        "reply.enabled",
+        "reply.recipient"
+      ]
+    },
+    {
+      "omitted": "fix_deepseek_v4_400",
+      "group": "reg_provider",
+      "primary": true,
+      "failures": [
+        "ds.empty",
+        "ds.field",
+        "ds.think",
+        "ds.valid"
+      ]
+    },
+    {
+      "omitted": "provider_session_headers_enabled",
+      "group": "reg_provider",
+      "primary": true,
+      "failures": [
+        "header.aux",
+        "header.stable",
+        "header.ua"
+      ]
+    },
+    {
+      "omitted": "optimize_group_chat_context",
+      "group": "reg_stop",
+      "primary": false,
+      "failures": [
+        "outer",
+        "simultaneous",
+        "stopped",
+        "unload"
+      ]
+    },
+    {
+      "omitted": "optimize_group_chat_context",
+      "group": "kv",
+      "primary": false,
+      "failures": [
+        "platform.live",
+        "session.live"
+      ]
+    },
+    {
+      "omitted": "issue_assistant_enabled",
+      "group": "notes",
+      "primary": false,
+      "failures": [
+        "fallback",
+        "omit",
+        "one",
+        "overlap",
+        "overlap-omit",
+        "partial",
+        "punctuation",
+        "serial"
+      ]
+    },
+    {
+      "omitted": "unlock_group_sender_concurrency",
+      "group": "merge",
+      "primary": false,
+      "failures": [
+        "amend",
+        "amend-then-compact",
+        "append",
+        "clear-after-compact",
+        "clear-empty",
+        "compact",
+        "replace"
+      ]
+    },
+    {
+      "omitted": "unlock_group_sender_concurrency",
+      "group": "delegated",
+      "primary": false,
+      "failures": [
+        "finished.answer",
+        "finished.executed",
+        "finished.owner",
+        "finished.states",
+        "running.answer",
+        "running.executed",
+        "running.owner",
+        "running.receipt",
+        "running.states"
+      ]
+    },
+    {
+      "omitted": "parallel_tool_use_enabled",
+      "group": "budget",
+      "primary": false,
+      "failures": [
+        "batch.executed",
+        "batch.results",
+        "reversed.batch.executed",
+        "reversed.batch.results"
+      ]
+    },
+    {
+      "omitted": "parallel_tool_use_enabled",
+      "group": "structured",
+      "primary": false,
+      "failures": [
+        "blank_map",
+        "bus",
+        "day",
+        "empty",
+        "executions",
+        "failed",
+        "order",
+        "schedule"
+      ]
+    }
+  ]
+}

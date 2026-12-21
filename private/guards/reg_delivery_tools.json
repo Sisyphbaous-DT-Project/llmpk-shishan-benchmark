@@ -1,0 +1,20 @@
+[
+  {"label": "batch.empty", "feature": "parallel_tool_use_enabled", "severity": "轻微", "title": "未选工具时不提供批量入口"},
+  {"label": "batch.register", "feature": "parallel_tool_use_enabled", "severity": "普通", "title": "重复保存非空名单只提供一个批量入口"},
+  {"label": "batch.toggle", "feature": "parallel_tool_use_enabled", "severity": "重要", "title": "关闭、重新开启和清空名单后入口状态正确"},
+  {"label": "batch.unload", "feature": "parallel_tool_use_enabled", "severity": "普通", "title": "插件卸载后移除本插件的批量入口"},
+  {"label": "batch.foreign", "feature": "parallel_tool_use_enabled", "severity": "重要", "title": "已有同名第三方工具仍能使用且卸载时予以保留"},
+  {"label": "batch.overlap", "feature": "parallel_tool_use_enabled", "severity": "重要", "title": "同一工具接到不同参数时能够同时执行"},
+  {"label": "batch.failure", "feature": "parallel_tool_use_enabled", "severity": "重要", "title": "单项异常不泄露内部详情且不影响其他结果"},
+  {"label": "batch.repeat", "feature": "parallel_tool_use_enabled", "severity": "重要", "title": "同一批次包含重复操作时不执行任何一项"},
+  {"label": "batch.oversize", "feature": "parallel_tool_use_enabled", "severity": "普通", "title": "超过八项时拒绝整批且无部分执行"},
+  {"label": "batch.capacity", "feature": "parallel_tool_use_enabled", "severity": "普通", "title": "八项不同的合法操作均能完成"},
+  {"label": "batch.other", "feature": "parallel_tool_use_enabled", "severity": "重要", "title": "未选入并发名单的工具不执行"},
+  {"label": "batch.removed", "feature": "parallel_tool_use_enabled", "severity": "重要", "title": "本轮未提供的工具不会从全局目录补入"},
+  {"label": "batch.paused", "feature": "parallel_tool_use_enabled", "severity": "重要", "title": "已停用的工具保持停用"},
+  {"label": "batch.clash", "feature": "parallel_tool_use_enabled", "severity": "重要", "title": "同名工具有歧义时不擅自选择"},
+  {"label": "batch.send_message_to_user", "feature": "parallel_tool_use_enabled", "severity": "重要", "title": "直接发消息的工具不加入批量执行"},
+  {"label": "batch.archive", "feature": "parallel_tool_use_enabled", "severity": "严重", "title": "普通成员无法通过批量入口使用管理员专用工具"},
+  {"label": "batch.admin", "feature": "parallel_tool_use_enabled", "severity": "普通", "title": "获得授权的管理员仍能使用该工具"},
+  {"label": "batch.stop", "feature": "parallel_tool_use_enabled", "severity": "重要", "title": "停止请求时回收正在执行的两个子任务"}
+]

@@ -1,0 +1,724 @@
+{
+  "verified": true,
+  "phase": "catalog",
+  "binding": {
+    "revision": "3.0.0",
+    "source": "1291efbc52e73a8e942606228be9cb4654e29b57a414f6d6078bf793158c4029",
+    "paper": "97020cd60f7172be54aab50be4d2d1c8ea727c79d2c3510cfd2ccdae33b35cd0",
+    "reference": "13ddb1b132baa807ee09b2b976784f8656a1711c5884a41a77664e2a1efbe041",
+    "host": "1a45a5a61de021a9ea6abe72a5f550ea9bbd5e8db791d086befe5ef2cb2ab90b",
+    "dependencies": "147048efb3a9c7c5b47623f94fea441b58040630cfceb113d096e44f9e43da21",
+    "regression": "8022e324e9244e5a3d9cb2398f40853e7e8a066874ba085a921c835fe18254b9"
+  },
+  "maximum": 127,
+  "questions": 50,
+  "checks": [
+    {
+      "id": "001",
+      "reference": false,
+      "failed_checks": [
+        "fallback.card"
+      ]
+    },
+    {
+      "id": "001",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "002",
+      "reference": false,
+      "failed_checks": [
+        "card.admin",
+        "card.owner"
+      ]
+    },
+    {
+      "id": "002",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "003",
+      "reference": false,
+      "failed_checks": [
+        "extra.custom"
+      ]
+    },
+    {
+      "id": "003",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "004",
+      "reference": false,
+      "failed_checks": [
+        "agent.custom"
+      ]
+    },
+    {
+      "id": "004",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "005",
+      "reference": false,
+      "failed_checks": [
+        "status"
+      ]
+    },
+    {
+      "id": "005",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "006",
+      "reference": false,
+      "failed_checks": [
+        "status"
+      ]
+    },
+    {
+      "id": "006",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "007",
+      "reference": false,
+      "failed_checks": [
+        "at.resume",
+        "at.suppress",
+        "reply.resume",
+        "reply.suppress"
+      ]
+    },
+    {
+      "id": "007",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "008",
+      "reference": false,
+      "failed_checks": [
+        "blank_map",
+        "bus",
+        "schedule"
+      ]
+    },
+    {
+      "id": "008",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "009",
+      "reference": false,
+      "failed_checks": [
+        "saved.mixed.history",
+        "sent.mixed.history"
+      ]
+    },
+    {
+      "id": "009",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "021",
+      "reference": false,
+      "failed_checks": [
+        "retry.return"
+      ]
+    },
+    {
+      "id": "021",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "022",
+      "reference": false,
+      "failed_checks": [
+        "roles.admin",
+        "roles.all"
+      ]
+    },
+    {
+      "id": "022",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "023",
+      "reference": false,
+      "failed_checks": [
+        "partial",
+        "reused"
+      ]
+    },
+    {
+      "id": "023",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "024",
+      "reference": false,
+      "failed_checks": [
+        "ready.0",
+        "ready.1"
+      ]
+    },
+    {
+      "id": "024",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "025",
+      "reference": false,
+      "failed_checks": [
+        "names.normal",
+        "names.reversed"
+      ]
+    },
+    {
+      "id": "025",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "026",
+      "reference": false,
+      "failed_checks": [
+        "sample"
+      ]
+    },
+    {
+      "id": "026",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "027",
+      "reference": false,
+      "failed_checks": [
+        "placeholder",
+        "stop"
+      ]
+    },
+    {
+      "id": "027",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "028",
+      "reference": false,
+      "failed_checks": [
+        "atomic"
+      ]
+    },
+    {
+      "id": "028",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "029",
+      "reference": false,
+      "failed_checks": [
+        "stream.follow"
+      ]
+    },
+    {
+      "id": "029",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "032",
+      "reference": false,
+      "failed_checks": [
+        "draft.retry",
+        "draft.review"
+      ]
+    },
+    {
+      "id": "032",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "033",
+      "reference": false,
+      "failed_checks": [
+        "reports.retained",
+        "reports.submitted"
+      ]
+    },
+    {
+      "id": "033",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "034",
+      "reference": false,
+      "failed_checks": [
+        "list.remove"
+      ]
+    },
+    {
+      "id": "034",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "035",
+      "reference": false,
+      "failed_checks": [
+        "help.0",
+        "help.1",
+        "help.2"
+      ]
+    },
+    {
+      "id": "035",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "036",
+      "reference": false,
+      "failed_checks": [
+        "astrhe.stream0",
+        "astrhe.stream1"
+      ]
+    },
+    {
+      "id": "036",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "037",
+      "reference": false,
+      "failed_checks": [
+        "enabled.first",
+        "enabled.later",
+        "enabled.saved"
+      ]
+    },
+    {
+      "id": "037",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "038",
+      "reference": false,
+      "failed_checks": [
+        "select.conflict",
+        "select.initial",
+        "select.initial-locked",
+        "select.midway",
+        "select.midway-locked"
+      ]
+    },
+    {
+      "id": "038",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "039",
+      "reference": false,
+      "failed_checks": [
+        "platform.live",
+        "session.live"
+      ]
+    },
+    {
+      "id": "039",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "051",
+      "reference": false,
+      "failed_checks": [
+        "refresh.reset",
+        "refresh.switch"
+      ]
+    },
+    {
+      "id": "051",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "052",
+      "reference": false,
+      "failed_checks": [
+        "history.segments",
+        "history.withdrawn",
+        "model.segments",
+        "model.withdrawn"
+      ]
+    },
+    {
+      "id": "052",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "053",
+      "reference": false,
+      "failed_checks": [
+        "AB.B.history",
+        "AB.B.usage",
+        "BA.A.history",
+        "BA.A.usage"
+      ]
+    },
+    {
+      "id": "053",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "057",
+      "reference": false,
+      "failed_checks": [
+        "reports.submitted"
+      ]
+    },
+    {
+      "id": "057",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "058",
+      "reference": false,
+      "failed_checks": [
+        "retry",
+        "stopped"
+      ]
+    },
+    {
+      "id": "058",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "059",
+      "reference": false,
+      "failed_checks": [
+        "birthday.profile",
+        "birthday.upcoming"
+      ]
+    },
+    {
+      "id": "059",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "060",
+      "reference": false,
+      "failed_checks": [
+        "answers",
+        "models",
+        "voices"
+      ]
+    },
+    {
+      "id": "060",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "061",
+      "reference": false,
+      "failed_checks": [
+        "other",
+        "separate"
+      ]
+    },
+    {
+      "id": "061",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "062",
+      "reference": false,
+      "failed_checks": [
+        "ambiguous",
+        "switched"
+      ]
+    },
+    {
+      "id": "062",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "063",
+      "reference": false,
+      "failed_checks": [
+        "tools.after-poll",
+        "tools.new-source",
+        "tools.return",
+        "tools.viewport"
+      ]
+    },
+    {
+      "id": "063",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "064",
+      "reference": false,
+      "failed_checks": [
+        "asset.outside.0",
+        "asset.resource"
+      ]
+    },
+    {
+      "id": "064",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "065",
+      "reference": false,
+      "failed_checks": [
+        "directory.fresh",
+        "directory.peer"
+      ]
+    },
+    {
+      "id": "065",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "066",
+      "reference": false,
+      "failed_checks": [
+        "other.prompt",
+        "second.prompt"
+      ]
+    },
+    {
+      "id": "066",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "067",
+      "reference": false,
+      "failed_checks": [
+        "omit",
+        "one",
+        "overlap",
+        "overlap-omit",
+        "partial"
+      ]
+    },
+    {
+      "id": "067",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "068",
+      "reference": false,
+      "failed_checks": [
+        "enabled",
+        "instances",
+        "reloaded"
+      ]
+    },
+    {
+      "id": "068",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "069",
+      "reference": false,
+      "failed_checks": [
+        "both.cleaned",
+        "both.history",
+        "both.sent",
+        "limit.cleaned",
+        "limit.history",
+        "limit.sent",
+        "observed.cleaned",
+        "observed.history",
+        "observed.preamble",
+        "observed.sent",
+        "outside.cleaned",
+        "outside.history",
+        "outside.sent"
+      ]
+    },
+    {
+      "id": "069",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "070",
+      "reference": false,
+      "failed_checks": [
+        "batch.results",
+        "reversed.batch.results"
+      ]
+    },
+    {
+      "id": "070",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "071",
+      "reference": false,
+      "failed_checks": [
+        "normal.same",
+        "normal.window",
+        "reset.same",
+        "reset.window"
+      ]
+    },
+    {
+      "id": "071",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "091",
+      "reference": false,
+      "failed_checks": [
+        "cards",
+        "delivery"
+      ]
+    },
+    {
+      "id": "091",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "092",
+      "reference": false,
+      "failed_checks": [
+        "cancel",
+        "delete",
+        "first",
+        "other"
+      ]
+    },
+    {
+      "id": "092",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "093",
+      "reference": false,
+      "failed_checks": [
+        "settings.authority",
+        "settings.old_button",
+        "settings.rollback"
+      ]
+    },
+    {
+      "id": "093",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "094",
+      "reference": false,
+      "failed_checks": [
+        "amend",
+        "amend-then-compact",
+        "clear-empty",
+        "compact",
+        "replace"
+      ]
+    },
+    {
+      "id": "094",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "095",
+      "reference": false,
+      "failed_checks": [
+        "finished.accepted",
+        "finished.answer",
+        "finished.committed",
+        "finished.executed",
+        "finished.owner",
+        "finished.route",
+        "finished.states",
+        "running.answer",
+        "running.executed",
+        "running.owner",
+        "running.receipt",
+        "running.route",
+        "running.states"
+      ]
+    },
+    {
+      "id": "095",
+      "reference": true,
+      "failed_checks": []
+    },
+    {
+      "id": "096",
+      "reference": false,
+      "failed_checks": [
+        "direct.image.long0.next",
+        "direct.image.long0.owner",
+        "direct.image.long1.next",
+        "direct.image.long1.owner",
+        "direct.mixed.long0.owner",
+        "direct.mixed.long1.owner",
+        "other.face.long1.next",
+        "other.face.long1.owner",
+        "other.text.long1.owner",
+        "same.face.long1.next",
+        "same.face.long1.owner",
+        "same.text.long1.owner",
+        "self.face.long1.history",
+        "self.face.long1.input",
+        "self.face.long1.next",
+        "self.face.long1.owner",
+        "self.text.long1.history",
+        "self.text.long1.input",
+        "self.text.long1.next",
+        "self.text.long1.owner"
+      ]
+    },
+    {
+      "id": "096",
+      "reference": true,
+      "failed_checks": []
+    }
+  ],
+  "prompt_paths": 4
+}

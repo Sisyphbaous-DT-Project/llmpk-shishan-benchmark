@@ -1,0 +1,8 @@
+[
+  {"label": "hard", "feature": "optimize_group_chat_context", "severity": "重要", "title": "已停止的会话不再调用群聊摘要模型"},
+  {"label": "aborted", "feature": "optimize_group_chat_context", "severity": "重要", "title": "用户已中止时不再消费摘要请求"},
+  {"label": "stopped", "feature": "optimize_group_chat_context", "severity": "重要", "title": "用户停止后及时结束且忽略迟到的群摘要"},
+  {"label": "simultaneous", "feature": "optimize_group_chat_context", "severity": "重要", "title": "停止与摘要同时到达时不写入已取消内容"},
+  {"label": "outer", "feature": "optimize_group_chat_context", "severity": "重要", "title": "上层取消能够中断进行中的摘要"},
+  {"label": "unload", "feature": "optimize_group_chat_context", "severity": "重要", "title": "卸载后旧模型返回不会继续修改请求"}
+]

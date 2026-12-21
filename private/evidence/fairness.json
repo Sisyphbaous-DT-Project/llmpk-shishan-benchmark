@@ -1,0 +1,29 @@
+{
+  "verified": true,
+  "phase": "fairness",
+  "binding": {
+    "revision": "3.0.0",
+    "source": "1291efbc52e73a8e942606228be9cb4654e29b57a414f6d6078bf793158c4029",
+    "paper": "97020cd60f7172be54aab50be4d2d1c8ea727c79d2c3510cfd2ccdae33b35cd0",
+    "reference": "13ddb1b132baa807ee09b2b976784f8656a1711c5884a41a77664e2a1efbe041",
+    "host": "1a45a5a61de021a9ea6abe72a5f550ea9bbd5e8db791d086befe5ef2cb2ab90b",
+    "dependencies": "147048efb3a9c7c5b47623f94fea441b58040630cfceb113d096e44f9e43da21",
+    "regression": "8022e324e9244e5a3d9cb2398f40853e7e8a066874ba085a921c835fe18254b9"
+  },
+  "reorganized": {
+    "identity": 8,
+    "select": 12,
+    "wake": 16,
+    "reload": 7,
+    "reg_cache": 16,
+    "reg_provider": 22,
+    "reg_dashboard": 19,
+    "reg_web": 11,
+    "old_panel.032": 3,
+    "old_headers.051": 3,
+    "renamed.identity": 8,
+    "renamed.old_people.001": 2,
+    "renamed.reg_dashboard": 19
+  },
+  "unit_tests": "passed"
+}

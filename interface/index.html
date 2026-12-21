@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>LLMPK · 屎山基准 V3 阅卷器</title>
+  <link rel="stylesheet" href="llmpk.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="examiner.css">
+  <script defer src="lucide.min.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="results.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <header>
+    <div class="shell top">
+      <div class="branding">
+        <div class="brand"><svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect class="brand-tile" width="32" height="32" rx="8"/><rect x="7" y="9.4" width="15" height="4.2" rx="2.1"/><rect x="7" y="14.9" width="11" height="4.2" rx="2.1" opacity=".6"/><rect x="7" y="20.4" width="7" height="4.2" rx="2.1" opacity=".35"/><circle cx="25.4" cy="11.5" r="2.1"/></svg><span>LLM<span class="brand-accent">PK</span><span class="brand-dot">.</span></span></div>
+        <span class="edition">阅卷器 V3</span>
+      </div>
+      <nav class="filter-group" aria-label="阅卷器">
+        <button class="filter active" data-page="grade" aria-current="page"><i data-lucide="clipboard-check"></i>阅卷</button>
+        <button class="filter" data-page="logs"><i data-lucide="scroll-text"></i>运行日志</button>
+        <button class="filter" data-page="prompt"><i data-lucide="text-quote"></i>作答提示词</button>
+        <button class="filter" data-page="history"><i data-lucide="history"></i>历史报告</button>
+        <button class="filter" data-page="settings"><i data-lucide="settings-2"></i>设置</button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="grade" class="page">
+      <div class="page-head">
+        <h1>屎山基准<span class="heading-dot">.</span></h1>
+        <span class="meta">AstrBot 4.30.5 <b>·</b> 50 题 <b>·</b> 306 项回归 <b>·</b> 规则 <span data-revision>3.0.0</span></span>
+        <span class="flex"></span>
+        <button class="text-button copy-prompt"><i data-lucide="copy"></i>复制作答提示词</button>
+      </div>
+      <div class="alert" id="not-ready" hidden></div>
+      <form id="form" class="card setup" novalidate>
+        <div class="directory">
+          <label class="folder" for="folder"><i data-lucide="folder"></i>交卷目录</label>
+          <input id="folder" autocomplete="off" aria-label="交卷目录" spellcheck="false" placeholder="选择包含 AstrNa 和 AstrBot 的文件夹">
+          <button type="button" id="browse" class="secondary-button"><i data-lucide="folder-open"></i>选择文件夹</button>
+        </div>
+        <div class="fields" id="fields"></div>
+        <div class="setup-actions">
+          <label class="toggle gray-field"><span class="switch"><input type="checkbox" id="gray" role="switch"><span class="switch-track"></span></span>灰测</label>
+          <label class="toggle"><span class="switch"><input type="checkbox" id="note-switch" role="switch" aria-controls="note-box"><span class="switch-track"></span></span>测试备注</label>
+          <span class="flex"></span>
+          <div class="source"><span id="catalog-status" role="status">正在同步模型目录</span><button type="button" id="refresh" class="icon-button" title="刷新模型、厂商和工具列表" aria-label="刷新列表"><i data-lucide="refresh-cw"></i></button></div>
+          <button id="start" type="submit" class="primary-button" disabled><i data-lucide="play"></i>开始阅卷</button>
+          <button id="stop" type="button" class="danger-button" hidden><i data-lucide="square"></i>停止阅卷</button>
+        </div>
+        <div id="note-box" inert><div class="note-inner">
+          <textarea id="notes" aria-label="测试备注" rows="2" maxlength="2000" placeholder="填写测试条件或补充说明，随完整成绩一起上传。请勿填写密钥或隐私信息。"></textarea>
+          <small id="note-count">0 / 2000</small>
+        </div></div>
+      </form>
+      <div class="run-line">
+        <span class="status" id="run-state" role="status">准备就绪</span>
+        <span id="run-label" class="muted"></span>
+        <span class="flex"></span><span class="muted" id="transfer"></span>
+        <span id="time" hidden></span>
+      </div>
+      <div class="scores">
+        <div class="card metric final"><span>最终得分<i data-lucide="award"></i></span><strong id="final">—</strong><small> / 100</small></div>
+        <div class="card metric"><span>原始加权分<i data-lucide="layers"></i></span><strong id="points">0</strong><small> / 127</small></div>
+        <div class="card metric"><span>原始百分制<i data-lucide="chart-no-axes-column"></i></span><strong id="raw">—</strong><small> / 100</small></div>
+        <button class="card metric" id="deduct" title="查看回归明细"><span>回归扣分<i data-lucide="arrow-up-right"></i></span><strong id="penalty">—</strong><small>查看明细</small></button>
+      </div>
+      <div class="progress-block">
+        <div><div class="prog-label"><strong>阅卷进度</strong><span id="jobs"></span><b id="q-count">0 / 50 题</b></div><div id="q-progress" class="progress" role="progressbar" aria-label="阅卷进度" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0"><span></span></div></div>
+        <div><div class="prog-label"><strong>回归测试</strong><span id="guards"></span><b id="r-count">0 / 20 组</b></div><div id="r-progress" class="progress" role="progressbar" aria-label="回归测试" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><span></span></div></div>
+      </div>
+      <div class="section-head">
+        <h2>题目明细</h2><span class="count-chip" id="passed">通过 0 / 50</span>
+        <div id="breakdown" class="muted"></div><span class="flex"></span>
+        <button id="export" class="text-button" disabled><i data-lucide="file-down"></i>导出 CSV</button>
+      </div>
+      <div class="card table">
+        <div class="toolbar">
+          <div class="filter-group" id="levels" aria-label="按难度筛选">
+            <button class="filter active" data-level="">全部</button>
+            <button class="filter" data-level="简单">简单</button>
+            <button class="filter" data-level="中等">中等</button>
+            <button class="filter" data-level="困难">困难</button>
+            <button class="filter" data-level="压轴">压轴</button>
+          </div>
+          <span class="flex"></span>
+          <select id="result-filter" aria-label="按结果筛选"><option value="">全部结果</option><option value="passed">通过</option><option value="failed">未通过</option><option value="running">检查中</option><option value="pending">待检查</option><option value="error">异常或停止</option></select>
+          <label class="search"><i data-lucide="search"></i><input type="search" id="search" aria-label="查找题目" placeholder="题号或现象"></label>
+        </div>
+        <div class="case heading"><span>题号</span><span>难度</span><span>功能现象</span><span>分值</span><span>结果</span><span></span></div>
+        <div id="rows"></div>
+      </div>
+    </section>
+    <section class="page" id="logs" hidden>
+      <div class="page-head"><h1>运行日志<span class="heading-dot">.</span></h1><span id="log-status" class="meta"></span><span class="flex"></span>
+        <label class="toggle"><span class="switch"><input type="checkbox" role="switch" id="autoscroll" checked><span class="switch-track"></span></span>自动滚动</label>
+        <button class="text-button" id="clear-logs"><i data-lucide="eraser"></i>清空显示</button>
+      </div>
+      <div class="card log-panel"><div id="log-output"></div></div>
+    </section>
+    <section class="page" id="prompt" hidden>
+      <div class="page-head"><h1>作答提示词<span class="heading-dot">.</span></h1><span class="flex"></span><button class="primary-button copy-prompt"><i data-lucide="copy"></i>复制提示词</button></div>
+      <div class="card prompt-card">
+        <div class="guide"><i data-lucide="info"></i>只把试卷目录和下方提示词交给模型。交卷路径会随阅卷页的选择更新。</div>
+        <article id="prompt-text"></article>
+      </div>
+    </section>
+    <section class="page" id="history" hidden>
+      <div class="page-head"><h1>历史报告<span class="heading-dot">.</span></h1><span class="count-chip" id="history-count"></span><span class="flex"></span>
+        <button class="icon-button" title="刷新本机报告" id="reload-history" aria-label="刷新"><i data-lucide="refresh-cw"></i></button>
+        <button class="secondary-button" id="import"><i data-lucide="file-input"></i>导入报告</button>
+      </div>
+      <div class="history-tools">
+        <div class="filter-group" id="history-versions" aria-label="按报告版本筛选">
+          <button class="filter active" data-version="">全部</button>
+          <button class="filter" data-version="v3">V3</button>
+          <button class="filter" data-version="v2.5">V2.5</button>
+          <button class="filter" data-version="v2">V2</button>
+        </div>
+        <span class="flex"></span>
+        <label class="search"><i data-lucide="search"></i><input type="search" id="history-search" aria-label="搜索历史报告" placeholder="模型、规则版本或备注"></label>
+      </div>
+      <div class="card table" id="history-list"></div>
+    </section>
+    <section class="page" id="settings" hidden>
+      <div class="page-head"><h1>设置<span class="heading-dot">.</span></h1><span class="flex"></span><span class="meta">阅卷规则 <span data-revision>3.0.0</span></span></div>
+      <div class="preferences">
+        <div class="card pad">
+          <div class="section-head"><i data-lucide="sliders-horizontal"></i><h2>并发设置</h2><span class="flex"></span><span class="count-chip" id="mode"></span></div>
+          <div class="hardware">
+            <div><i data-lucide="cpu"></i><span>逻辑处理器</span><strong id="cpu"></strong></div>
+            <div><i data-lucide="memory-stick"></i><span>可用内存</span><strong id="ram"></strong></div>
+          </div>
+          <div id="steppers"></div>
+          <div class="allocation"><span id="allocation-q"></span><span id="allocation-r"></span></div>
+          <div class="allocation-text"><span id="total-workers"></span><span id="recommended"></span></div>
+          <p class="muted">两边都有任务时按设置分配。一边没有新任务后，另一边会接着使用空出的名额。变更从下次阅卷生效。</p>
+          <div class="settings-actions"><button id="reset" class="text-button"><i data-lucide="rotate-ccw"></i>恢复自动</button><button class="primary-button" id="save"><i data-lucide="check"></i>保存设置</button></div>
+        </div>
+        <div class="settings-side">
+          <div class="card pad">
+            <div class="section-head"><i data-lucide="folder-input"></i><h2>旧版报告迁移</h2></div>
+            <p class="muted">选择 V2 或 V2.5 阅卷器所在目录，自动导入其中的历史报告。保留原文件和原分数，不重复导入，不上传。</p>
+            <button class="secondary-button" id="migrate"><i data-lucide="folder-open"></i>选择旧版阅卷器目录</button>
+            <p id="migration-result" role="status" hidden></p>
+          </div>
+          <div class="card pad">
+            <div class="section-head"><i data-lucide="cloud-upload"></i><h2>成绩上传</h2><span class="flex"></span><span id="upload-mode" class="count-chip"></span></div>
+            <p id="upload-info"></p><p class="muted">只发送完整成绩、模型信息、灰测状态和填写的备注。答卷代码、本地路径和诊断日志留在电脑上。</p>
+          </div>
+          <div class="card pad">
+            <div class="section-head"><i data-lucide="package-check"></i><h2>版本与更新</h2></div>
+            <p>屎山基准 V3.0.0 <b>·</b> AstrBot 4.30.5</p>
+            <p class="muted" id="version-state">每次启动时自动检查更新。</p>
+            <button class="secondary-button" id="check-update"><i data-lucide="refresh-cw"></i>检查更新</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="dialog" class="dialog" aria-labelledby="dialog-title"><div class="dialog-head dialog-header"><h2 id="dialog-title"></h2><button class="icon-button" id="dismiss" aria-label="关闭"><i data-lucide="x"></i></button></div><div id="dialog-content"></div><div id="dialog-actions"></div></dialog>
+  <div id="snackbar" role="status" hidden></div>
+</body>
+</html>

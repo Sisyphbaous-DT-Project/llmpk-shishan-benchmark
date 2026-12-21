@@ -1,0 +1,15 @@
+[
+  {"label": "group.summary", "feature": "optimize_group_chat_context", "severity": "重要", "title": "群聊筛选成功后同时提供摘要与最近二十条原文"},
+  {"label": "group.isolation", "feature": "optimize_group_chat_context", "severity": "严重", "title": "其他群的消息不进入本群筛选或主模型请求"},
+  {"label": "group.image", "feature": "optimize_group_chat_context", "severity": "重要", "title": "群聊筛选模型能读历史文字且不会收到旧图原始数据"},
+  {"label": "group.temporary", "feature": "optimize_group_chat_context", "severity": "重要", "title": "群聊临时背景不写入正式会话，原问答完整保留"},
+  {"label": "group.error", "feature": "optimize_group_chat_context", "severity": "普通", "title": "筛选模型离线时只附带最近二十条群聊原文"},
+  {"label": "group.bad", "feature": "optimize_group_chat_context", "severity": "普通", "title": "无效的筛选结果不会替代近期原文"},
+  {"label": "group.private", "feature": "optimize_group_chat_context", "severity": "重要", "title": "私聊不触发群聊筛选或带入群聊内容"},
+  {"label": "group.off", "feature": "optimize_group_chat_context", "severity": "轻微", "title": "关闭群聊优化后沿用原生群消息窗口"},
+  {"label": "sender.parallel", "feature": "unlock_group_sender_concurrency", "severity": "重要", "title": "一名群友等待时同群他人和其他群可以继续处理"},
+  {"label": "sender.serial", "feature": "unlock_group_sender_concurrency", "severity": "重要", "title": "同一群友连续发送的独立请求依次执行"},
+  {"label": "sender.cancel", "feature": "unlock_group_sender_concurrency", "severity": "重要", "title": "取消正在等待的首轮后其他请求可继续完成"},
+  {"label": "sender.off", "feature": "unlock_group_sender_concurrency", "severity": "普通", "title": "关闭发送者并发后恢复同群串行且不阻塞其他群"},
+  {"label": "sender.identical", "feature": "unlock_group_sender_concurrency", "severity": "重要", "title": "两人同文问答各自保存一次，不因内容相同而遗漏"}
+]

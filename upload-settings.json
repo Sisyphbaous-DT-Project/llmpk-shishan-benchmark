@@ -1,0 +1,6 @@
+{
+  "enabled": true,
+  "endpoint": "https://llmpk.shuzhipic.top/api/benchmark/reports",
+  "options_endpoint": "https://llmpk.shuzhipic.top/api/benchmark/options",
+  "update_endpoint": "https://llmpk.shuzhipic.top/api/benchmark/grader-latest"
+}

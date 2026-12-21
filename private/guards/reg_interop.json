@@ -1,0 +1,6 @@
+[
+  {"label": "interop.send", "feature": "optimize_send_message_to_user", "severity": "重要", "title": "先加载其他聊天插件后仍能转换普通发送并限制回复长度"},
+  {"label": "interop.keep", "feature": "output_length_limit_enabled", "severity": "普通", "title": "卸载并重新加载 AstrNa 后保留其他插件的请求标注和响应通知"},
+  {"label": "interop.binding", "feature": "optimize_group_chat_context", "severity": "重要", "title": "群上下文开启后外部插件仍能按宿主参数标注模型请求"},
+  {"label": "interop.unload", "feature": "optimize_group_chat_context", "severity": "重要", "title": "重新加载群上下文后不再通知已卸载的插件"}
+]

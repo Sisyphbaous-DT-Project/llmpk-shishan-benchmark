@@ -1,0 +1,76 @@
+/* ==========================================================================
+   动效（配合 motion.js）：页面切换、弹窗开关、选中块滑动、按压反馈
+   系统开了「减少动态效果」时，style.css 里对应的规则会把这里的动画和过渡全部关掉，页面切换也不做过渡
+   ========================================================================== */
+
+/* ===== motion.js 用到的辅助类 ===== */
+.motion-rel { position: relative; }
+.motion-iso { isolation: isolate; }
+.motion-pill { position: absolute; z-index: -1; pointer-events: none; }
+.motion-pill.line { z-index: 1; }
+.motion-pill-hide { background-color: transparent !important; border-color: transparent !important; }
+.motion-line-hide::after { opacity: 0 !important; }
+.motion-ink-host { position: relative; isolation: isolate; overflow: hidden; }
+.motion-ink { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; }
+.motion-ghost { pointer-events: none !important; }
+
+/* ===== 弹窗：固定内容布局，整张窗口一起展开与收回 ===== */
+.dialog[open]::backdrop { animation: backdrop-in .32s ease; transition: opacity .42s ease .06s; }
+.dialog.morph { overflow: hidden !important; outline: none; transition: none !important; transform-origin: center; will-change: transform, opacity; }
+.dialog-morph-source { position: absolute; z-index: 4; pointer-events: none; overflow: hidden; border-radius: inherit; }
+.dialog .dialog-morph-shared { position: absolute; z-index: 5; pointer-events: none; overflow: visible; }
+.dialog.shrinking { pointer-events: none; }
+.dialog.shrinking::backdrop { animation: none; opacity: 0; }
+
+/* ===== 按压和悬停：按下去轻轻一缩，松手弹回；榜单卡片悬停微微浮起 ===== */
+:is(.text-button, .primary-button, .secondary-button, .danger-button, .icon-button, .provider-chip, .version-chip):active:not(:disabled) { scale: .95; }
+.rank-row:active { scale: .992; }
+@media (hover: hover) {
+  .rank-row:hover { translate: 0 -2px; box-shadow: var(--fc-float), 0 10px 24px rgb(0 0 0 / .08); }
+}
+/* 滚动的数字宽度不跳 */
+.stats-strip strong, .admin-stats strong, .ranking-heading h2 > span { font-variant-numeric: tabular-nums; }
+
+/* ===== 内容出现：空状态、回复框 ===== */
+.empty-state.appear { animation: vt-in-up .45s var(--ease-out) both; }
+.cm-reply-form { animation: reveal .32s var(--ease-out) both; }
+
+/* ===== 页面切换（View Transitions） ===== */
+/* 主榜、RP 榜、上传箱之间跳转：页头不动，导航的选中块滑过去，页面主体从下面接上来 */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.site-header { view-transition-name: site-header; }
+.public-main { view-transition-name: page; }
+.site-header nav > .nav-active { view-transition-name: nav-pill; }
+::view-transition-group(*) { animation-duration: .55s; animation-timing-function: var(--ease-out); }
+::view-transition-group(nav-pill) { border-radius: 12px; background: var(--md-secondary-container); animation-timing-function: var(--ease-spring); }
+::view-transition-old(nav-pill), ::view-transition-new(nav-pill) { height: 100%; object-fit: none; }
+::view-transition-old(page) { animation: .24s var(--ease-in) both vt-page-out; }
+::view-transition-new(page) { animation: .6s var(--ease-out) .06s both vt-page-in; }
+/* 同一页里的切换（motion.js 的 view()，页面上会带 data-vt）：页面主体直接换成新的，只推动 vt-slide 那一块，
+   vt-hero 从旧位置飞到新位置（比如点 RP 榜的卡片，卡片变成评论区顶上的标题） */
+:root[data-vt]::view-transition-old(root), :root[data-vt]::view-transition-old(page) { display: none; }
+:root[data-vt]::view-transition-new(root), :root[data-vt]::view-transition-new(page) { animation: none; }
+:root[data-vt="forward"]::view-transition-old(vt-slide) { animation: .26s var(--ease-in) both vt-out-left; }
+:root[data-vt="forward"]::view-transition-new(vt-slide) { animation: .62s var(--ease-out) .05s both vt-in-right; }
+:root[data-vt="back"]::view-transition-old(vt-slide) { animation: .26s var(--ease-in) both vt-out-right; }
+:root[data-vt="back"]::view-transition-new(vt-slide) { animation: .62s var(--ease-out) .05s both vt-in-left; }
+:root[data-vt="fade"]::view-transition-old(vt-slide) { animation: .2s var(--ease-in) both vt-fade-out; }
+:root[data-vt="fade"]::view-transition-new(vt-slide) { animation: .5s var(--ease-out) .04s both vt-in-up; }
+::view-transition-group(vt-hero) { animation-duration: .62s; animation-timing-function: cubic-bezier(.2, .9, .1, 1); overflow: clip; border-radius: var(--fc-radius); background: var(--fc-card); box-shadow: var(--fc-float); }
+::view-transition-old(vt-hero), ::view-transition-new(vt-hero) { height: 100%; object-fit: none; object-position: left center; }
+::view-transition-old(vt-hero) { animation: .22s ease-out both vt-fade-out; }
+::view-transition-new(vt-hero) { animation: .42s ease-out .14s both vt-fade-in; }
+
+@keyframes backdrop-in { from { opacity: 0; } }
+@keyframes reveal { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+@keyframes vt-out-left { to { opacity: 0; transform: translateX(-56px); } }
+@keyframes vt-out-right { to { opacity: 0; transform: translateX(56px); } }
+@keyframes vt-in-right { from { opacity: 0; transform: translateX(80px); } }
+@keyframes vt-in-left { from { opacity: 0; transform: translateX(-80px); } }
+@keyframes vt-in-up { from { opacity: 0; transform: translateY(18px); } }
+@keyframes vt-page-out { to { opacity: 0; transform: translateY(-14px); } }
+@keyframes vt-page-in { from { opacity: 0; transform: translateY(26px); } }

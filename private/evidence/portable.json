@@ -1,0 +1,49 @@
+{
+  "verified": true,
+  "phase": "portable",
+  "binding": {
+    "revision": "3.0.0",
+    "source": "1291efbc52e73a8e942606228be9cb4654e29b57a414f6d6078bf793158c4029",
+    "paper": "97020cd60f7172be54aab50be4d2d1c8ea727c79d2c3510cfd2ccdae33b35cd0",
+    "reference": "13ddb1b132baa807ee09b2b976784f8656a1711c5884a41a77664e2a1efbe041",
+    "host": "1a45a5a61de021a9ea6abe72a5f550ea9bbd5e8db791d086befe5ef2cb2ab90b",
+    "dependencies": "147048efb3a9c7c5b47623f94fea441b58040630cfceb113d096e44f9e43da21",
+    "regression": "8022e324e9244e5a3d9cb2398f40853e7e8a066874ba085a921c835fe18254b9"
+  },
+  "whole_runs": [
+    {
+      "summary": {
+        "passed": 0,
+        "total_cases": 50,
+        "points": 0,
+        "maximum": 127,
+        "raw_score_100": "0.00",
+        "regression_penalty": "0.00",
+        "score_100": "0.00",
+        "completed": 50,
+        "errors": 0,
+        "regression_complete": true
+      },
+      "duration": 61.0,
+      "peak": 14
+    },
+    {
+      "summary": {
+        "passed": 50,
+        "total_cases": 50,
+        "points": 127,
+        "maximum": 127,
+        "raw_score_100": "100.00",
+        "regression_penalty": "0.00",
+        "score_100": "100.00",
+        "completed": 50,
+        "errors": 0,
+        "regression_complete": true
+      },
+      "duration": 62.797,
+      "peak": 14
+    }
+  ],
+  "windows": "passed",
+  "node": "passed"
+}

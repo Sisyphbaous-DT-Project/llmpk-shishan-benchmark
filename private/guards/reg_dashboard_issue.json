@@ -1,0 +1,19 @@
+[
+  {"label": "issue.disabled", "feature": "issue_assistant_enabled", "severity": "轻微", "title": "报错助手关闭时不启动分析、通知或待办写入"},
+  {"label": "issue.target", "feature": "issue_assistant_enabled", "severity": "重要", "title": "只向绑定会话发送一次报错提醒，不发到原群"},
+  {"label": "issue.redaction", "feature": "issue_assistant_enabled", "severity": "严重", "title": "分析请求、通知与本地报错记录保留诊断信息并隐去敏感数据"},
+  {"label": "issue.commands", "feature": "issue_assistant_enabled", "severity": "重要", "title": "分组指令与下划线旧指令均可查看同一待办"},
+  {"label": "issue.restricted", "feature": "issue_assistant_enabled", "severity": "严重", "title": "其他会话的普通成员不能查看或取消待办"},
+  {"label": "issue.admin", "feature": "issue_assistant_enabled", "severity": "普通", "title": "管理员可在绑定会话之外处理报错"},
+  {"label": "issue.devkit_off", "feature": "issue_assistant_enabled", "severity": "普通", "title": "关闭开发工具箱时不添加分析提示"},
+  {"label": "issue.devkit_scope", "feature": "issue_assistant_enabled", "severity": "重要", "title": "分析提示只进入目标会话当轮请求且不写入后续上下文"},
+  {"label": "issue.devkit_result", "feature": "issue_assistant_enabled", "severity": "重要", "title": "确认分析结果后结束临时提示并将结论加入草稿"},
+  {"label": "issue.greedy", "feature": "issue_assistant_enabled", "severity": "普通", "title": "单次补充完整保留多个词和已有分析内容"},
+  {"label": "issue.confirm", "feature": "issue_assistant_enabled", "severity": "严重", "title": "工具未确认时只预览草稿，不创建报错单"},
+  {"label": "issue.cancel", "feature": "issue_assistant_enabled", "severity": "重要", "title": "取消草稿后移除待办，不提交到仓库"},
+  {"label": "issue.ignore", "feature": "issue_assistant_enabled", "severity": "普通", "title": "忽略指令结束未处理的报错且不提交"},
+  {"label": "issue.no_token", "feature": "issue_assistant_enabled", "severity": "重要", "title": "未配置提交凭据时仍可保留并查看草稿"},
+  {"label": "issue.submit", "feature": "issue_assistant_enabled", "severity": "重要", "title": "确认后只向对应仓库创建一次报错单并清除已完成待办"},
+  {"label": "issue.private", "feature": "issue_assistant_enabled", "severity": "严重", "title": "助手回复与报错单正文不泄露凭据、原始标识或本机用户名"},
+  {"label": "issue.unload", "feature": "issue_assistant_enabled", "severity": "普通", "title": "停用插件后从工具目录移除助手操作"}
+]

@@ -1,458 +1,1016 @@
 {
-  "format": 2,
-  "benchmark_version": "2.0.0",
+  "format": 3,
+  "benchmark_version": "3.0.0",
   "status": "ready",
-  "score_scales": [
-    100
-  ],
   "cases": [
     {
       "id": "001",
       "title": "仅显示账号昵称时，缺失资料导致称呼丢失",
       "difficulty": "简单",
       "points": 1,
-      "defects": [
-        "identity.account-fallback"
+      "entry": "old_people.001",
+      "labels": [
+        "fallback.card",
+        "fallback.account"
       ],
-      "tests": [
-        "test_direct_identity.py::test_account_nickname_fallback"
-      ]
+      "parts": [
+        "fallback"
+      ],
+      "source": "V2.5.1"
     },
     {
       "id": "002",
       "title": "群管理名单的昵称与群内显示不一致",
       "difficulty": "简单",
       "points": 1,
-      "defects": [
-        "identity.management-display"
+      "entry": "old_people.002",
+      "labels": [
+        "card.owner",
+        "card.admin"
       ],
-      "tests": [
-        "test_identity_metadata.py::test_group_management_identity_is_appended_to_group_metadata",
-        "test_identity_metadata.py::test_group_management_identity_sanitizes_nicknames"
-      ]
-    },
-    {
-      "id": "021",
-      "title": "管理名单读取失败后，后续消息无法恢复名单",
-      "difficulty": "中等",
-      "points": 2,
-      "defects": [
-        "identity.failed-cache"
+      "parts": [
+        "display"
       ],
-      "tests": [
-        "test_direct_identity.py::test_management_lookup_recovers_after_failure"
-      ]
+      "source": "V2.5.1"
     },
     {
       "id": "003",
       "title": "额外会话请求头覆盖了已有的业务值",
       "difficulty": "简单",
       "points": 1,
-      "defects": [
-        "provider.extra-header-overwrite"
+      "entry": "old_headers.003",
+      "labels": [
+        "extra.custom",
+        "extra.default"
       ],
-      "tests": [
-        "test_provider_session_headers.py::test_extra_header_does_not_override_existing_header"
-      ]
+      "parts": [
+        "extra"
+      ],
+      "source": "V2.5.1"
     },
     {
       "id": "004",
       "title": "自定义客户端标识的后缀丢失",
       "difficulty": "简单",
       "points": 1,
-      "defects": [
-        "provider.custom-agent-suffix"
+      "entry": "old_headers.004",
+      "labels": [
+        "agent.custom",
+        "agent.official"
       ],
-      "tests": [
-        "test_provider_session_headers.py::test_astrbot_user_agent_with_custom_suffix_preserved"
-      ]
+      "parts": [
+        "custom"
+      ],
+      "source": "V2.5.1"
     },
     {
       "id": "005",
-      "title": "工具已明确返回错误，但被显示为执行成功",
+      "title": "工具明确报错并返回说明时被误判为成功",
       "difficulty": "简单",
       "points": 1,
-      "defects": [
-        "parallel.error-status"
+      "entry": "old_tools.005",
+      "labels": [
+        "executed",
+        "status",
+        "success"
       ],
-      "tests": [
-        "test_direct_results.py::test_error_with_body_remains_error"
-      ]
+      "parts": [
+        "status"
+      ],
+      "source": "V2.5.1"
     },
     {
       "id": "006",
-      "title": "工具没有返回可用内容，仍被显示为执行成功",
+      "title": "工具只返回空白内容时被误判为成功",
       "difficulty": "简单",
       "points": 1,
-      "defects": [
-        "parallel.empty-content"
+      "entry": "old_tools.006",
+      "labels": [
+        "executed",
+        "status",
+        "success"
       ],
-      "tests": [
-        "test_direct_results.py::test_no_usable_tool_content_is_not_success"
-      ]
+      "parts": [
+        "blank"
+      ],
+      "source": "V2.5.1"
     },
     {
-      "id": "029",
-      "title": "流式回复后续片段丢失原会话标识",
-      "difficulty": "中等",
-      "points": 2,
-      "defects": [
-        "provider.stream-task-context"
+      "id": "007",
+      "title": "改变群聊唤醒规则后的第一条消息",
+      "difficulty": "简单",
+      "points": 1,
+      "entry": "wake",
+      "labels": [
+        "at.start",
+        "at.suppress",
+        "at.failed-save",
+        "at.rollback",
+        "at.resume",
+        "at.other-group",
+        "at.after-elsewhere",
+        "at.coexist",
+        "reply.start",
+        "reply.suppress",
+        "reply.failed-save",
+        "reply.rollback",
+        "reply.resume",
+        "reply.other-group",
+        "reply.after-elsewhere",
+        "reply.coexist"
       ],
-      "tests": [
-        "test_direct_results.py::test_stream_session_across_anext_tasks"
-      ]
+      "parts": [
+        "switch"
+      ],
+      "source": "39ba60b→17719f1"
     },
     {
-      "id": "032",
-      "title": "报错提交失败后，已经编辑好的草稿丢失",
-      "difficulty": "中等",
-      "points": 2,
-      "defects": [
-        "issue.failure-draft-loss"
+      "id": "008",
+      "title": "合并查询时保留只有结构化数据的结果",
+      "difficulty": "简单",
+      "points": 1,
+      "entry": "structured",
+      "labels": [
+        "executions",
+        "requests",
+        "roundtrip",
+        "order",
+        "schedule",
+        "bus",
+        "day",
+        "empty",
+        "failed",
+        "blank_map"
       ],
-      "tests": [
-        "test_direct_transactions.py::test_failed_issue_submission_retains_edited_draft"
-      ]
+      "parts": [
+        "content"
+      ],
+      "source": "5110bfd→aad30bf"
     },
     {
-      "id": "033",
-      "title": "旧报错提交失败后，把期间收到的新报错覆盖了",
-      "difficulty": "中等",
-      "points": 2,
-      "defects": [
-        "issue.failure-overwrites-newer"
+      "id": "009",
+      "title": "长图文合并转发与保存先后不同仍保留图片位置",
+      "difficulty": "简单",
+      "points": 1,
+      "entry": "media",
+      "labels": [
+        "saved.mixed.history",
+        "saved.mixed.delivery",
+        "saved.literal.history",
+        "saved.literal.delivery",
+        "saved.failed.history",
+        "saved.failed.delivery",
+        "sent.mixed.history",
+        "sent.mixed.delivery",
+        "sent.literal.history",
+        "sent.literal.delivery",
+        "sent.failed.history",
+        "sent.failed.delivery"
       ],
-      "tests": [
-        "test_direct_transactions.py::test_failed_old_submission_preserves_new_occurrence"
-      ]
+      "parts": [
+        "position"
+      ],
+      "source": "39ba60b→17719f1"
     },
     {
-      "id": "034",
-      "title": "列表刚加载完，页面返回的删除按钮已经失效",
+      "id": "021",
+      "title": "管理名单读取失败后，后续消息无法恢复名单",
       "difficulty": "中等",
       "points": 2,
-      "defects": [
-        "settings.response-eviction"
+      "entry": "old_people.021",
+      "labels": [
+        "retry.unavailable",
+        "retry.return"
       ],
-      "tests": [
-        "test_direct_transactions.py::test_fresh_list_response_does_not_offer_invalid_delete"
-      ]
-    },
-    {
-      "id": "024",
-      "title": "启动时未读到宿主版本，后续仍无法恢复版本标识",
-      "difficulty": "中等",
-      "points": 2,
-      "defects": [
-        "provider.version-negative-cache"
+      "parts": [
+        "retry"
       ],
-      "tests": [
-        "test_provider_session_headers.py::test_missing_astrbot_version_is_not_cached"
-      ]
-    },
-    {
-      "id": "025",
-      "title": "同名群成员被擅自解析为某一个人",
-      "difficulty": "中等",
-      "points": 2,
-      "defects": [
-        "identity.exact-name-collapse"
-      ],
-      "tests": [
-        "test_direct_identity.py::test_exact_same_name_is_not_arbitrarily_resolved"
-      ]
-    },
-    {
-      "id": "026",
-      "title": "请求开始时把模型用的临时上下文误当成原会话历史",
-      "difficulty": "中等",
-      "points": 2,
-      "defects": [
-        "history.request-snapshot-source"
-      ],
-      "tests": [
-        "test_group_sender_concurrency.py::test_runtime_capture_uses_conversation_history_not_contexts"
-      ]
-    },
-    {
-      "id": "027",
-      "title": "处理中止和占位文本被误当成工具结果的最终消费",
-      "difficulty": "中等",
-      "points": 2,
-      "defects": [
-        "tool-history.consumer-classification"
-      ],
-      "tests": [
-        "test_tool_history_context.py::test_image_cleanup_does_not_make_tool_result_look_consumed",
-        "test_tool_history_context.py::test_interruption_prompt_is_not_a_final_consumer"
-      ]
-    },
-    {
-      "id": "028",
-      "title": "后面的历史读取异常使前面部分记录被错误清理",
-      "difficulty": "中等",
-      "points": 2,
-      "defects": [
-        "tool-history.partial-rollback"
-      ],
-      "tests": [
-        "test_tool_history_context.py::test_later_scan_error_rolls_back_previous_completed_group",
-        "test_tool_history_context.py::test_model_copy_attribute_error_keeps_tool_results_unchanged"
-      ]
+      "source": "V2.5.1"
     },
     {
       "id": "022",
       "title": "查询管理员时角色范围混淆",
       "difficulty": "中等",
       "points": 2,
-      "defects": [
-        "identity.role-projection"
+      "entry": "old_people.022",
+      "labels": [
+        "roles.admin",
+        "roles.all",
+        "roles.owner"
       ],
-      "tests": [
-        "test_group_identity_tools.py::test_management_tool_returns_owner_and_admins",
-        "test_group_identity_tools.py::test_management_tool_can_return_only_admins"
-      ]
+      "parts": [
+        "roles"
+      ],
+      "source": "V2.5.1"
     },
     {
       "id": "023",
       "title": "分批到达的工具结果提前消失，后续批次残留正文",
       "difficulty": "中等",
       "points": 2,
-      "defects": [
-        "tool-history.partial-window",
-        "tool-history.reused-id"
+      "entry": "old_history.023",
+      "labels": [
+        "partial",
+        "complete",
+        "reused",
+        "answers"
       ],
-      "tests": [
-        "test_direct_flows.py::test_tool_history_accumulates_then_closes"
-      ]
+      "parts": [
+        "reuse",
+        "window"
+      ],
+      "source": "V2.5.1"
+    },
+    {
+      "id": "024",
+      "title": "启动时未读到宿主版本，后续仍无法恢复版本标识",
+      "difficulty": "中等",
+      "points": 2,
+      "entry": "old_headers.024",
+      "labels": [
+        "ready.0",
+        "ready.1"
+      ],
+      "parts": [
+        "version"
+      ],
+      "source": "V2.5.1"
+    },
+    {
+      "id": "025",
+      "title": "同名群成员被擅自解析为某一个人",
+      "difficulty": "中等",
+      "points": 2,
+      "entry": "old_people.025",
+      "labels": [
+        "names.normal",
+        "names.reversed",
+        "names.resolve"
+      ],
+      "parts": [
+        "names"
+      ],
+      "source": "V2.5.1"
+    },
+    {
+      "id": "026",
+      "title": "请求开始时把模型用的临时上下文误当成原会话历史",
+      "difficulty": "中等",
+      "points": 2,
+      "entry": "old_history.026",
+      "labels": [
+        "sample",
+        "history",
+        "archive",
+        "later"
+      ],
+      "parts": [
+        "snapshot"
+      ],
+      "source": "V2.5.1"
+    },
+    {
+      "id": "027",
+      "title": "处理中止和占位文本被误当成工具结果的最终消费",
+      "difficulty": "中等",
+      "points": 2,
+      "entry": "old_history.027",
+      "labels": [
+        "stop",
+        "placeholder",
+        "resolved"
+      ],
+      "parts": [
+        "consumer"
+      ],
+      "source": "V2.5.1"
+    },
+    {
+      "id": "028",
+      "title": "后面的历史读取异常使前面部分记录被错误清理",
+      "difficulty": "中等",
+      "points": 2,
+      "entry": "old_history.028",
+      "labels": [
+        "atomic",
+        "answers",
+        "recovered"
+      ],
+      "parts": [
+        "atomic"
+      ],
+      "source": "V2.5.1"
+    },
+    {
+      "id": "029",
+      "title": "流式回复后续片段丢失原会话标识",
+      "difficulty": "中等",
+      "points": 2,
+      "entry": "old_headers.029",
+      "labels": [
+        "stream.follow",
+        "stream.after"
+      ],
+      "parts": [
+        "stream"
+      ],
+      "source": "V2.5.1"
+    },
+    {
+      "id": "032",
+      "title": "报错提交失败后，已经编辑好的草稿丢失",
+      "difficulty": "中等",
+      "points": 2,
+      "entry": "old_panel.032",
+      "labels": [
+        "draft.attempt",
+        "draft.review",
+        "draft.retry"
+      ],
+      "parts": [
+        "draft"
+      ],
+      "source": "V2.5.1"
+    },
+    {
+      "id": "033",
+      "title": "旧报错提交失败后，把期间收到的新报错覆盖了",
+      "difficulty": "中等",
+      "points": 2,
+      "entry": "old_panel.033",
+      "labels": [
+        "reports.arrive",
+        "reports.retained",
+        "reports.submitted",
+        "reports.receipts",
+        "reports.finished"
+      ],
+      "parts": [
+        "overwrite"
+      ],
+      "source": "V2.5.1"
+    },
+    {
+      "id": "034",
+      "title": "列表刚加载完，页面返回的删除按钮已经失效",
+      "difficulty": "中等",
+      "points": 2,
+      "entry": "old_panel.034",
+      "labels": [
+        "list.loaded",
+        "list.remove"
+      ],
+      "parts": [
+        "eviction"
+      ],
+      "source": "V2.5.1"
+    },
+    {
+      "id": "035",
+      "title": "内置指令改名后各群的帮助按语言和功能状态显示",
+      "difficulty": "中等",
+      "points": 2,
+      "entry": "help",
+      "labels": [
+        "help.0",
+        "help.1",
+        "help.2",
+        "unloaded"
+      ],
+      "parts": [
+        "locale"
+      ],
+      "source": "39ba60b→17719f1"
+    },
+    {
+      "id": "036",
+      "title": "聊天回答限字时保留内部任务输出",
+      "difficulty": "中等",
+      "points": 2,
+      "entry": "silent",
+      "labels": [
+        "chat.stream1",
+        "summary.stream1",
+        "delegated.stream1",
+        "visible.stream1",
+        "astrhe.stream1",
+        "chat.stream0",
+        "summary.stream0",
+        "delegated.stream0",
+        "visible.stream0",
+        "astrhe.stream0"
+      ],
+      "parts": [
+        "background"
+      ],
+      "source": "aad30bf→c52098a"
+    },
+    {
+      "id": "037",
+      "title": "群里两人追问后各自身份与原话一同保留",
+      "difficulty": "中等",
+      "points": 2,
+      "entry": "identity",
+      "labels": [
+        "enabled.accepted",
+        "enabled.first",
+        "enabled.saved",
+        "enabled.later",
+        "disabled.accepted",
+        "disabled.first",
+        "disabled.saved",
+        "disabled.later"
+      ],
+      "parts": [
+        "sender"
+      ],
+      "source": "5110bfd→b04d667"
+    },
+    {
+      "id": "038",
+      "title": "修改图片转述模型时阻止依赖失效和过期草稿提交",
+      "difficulty": "中等",
+      "points": 2,
+      "entry": "select",
+      "labels": [
+        "server.blocked",
+        "server.allowed",
+        "select.initial",
+        "select.midway",
+        "select.conflict",
+        "select.reloaded-value",
+        "select.reload",
+        "select.reload-saved",
+        "select.allow",
+        "select.allow-saved",
+        "select.initial-locked",
+        "select.midway-locked"
+      ],
+      "parts": [
+        "conflict",
+        "dependency"
+      ],
+      "source": "17719f1 现版复现"
+    },
+    {
+      "id": "039",
+      "title": "会话清空后重载插件再聊天，保留新记录",
+      "difficulty": "中等",
+      "points": 2,
+      "entry": "kv",
+      "labels": [
+        "session.live",
+        "session.other",
+        "platform.live",
+        "platform.other"
+      ],
+      "parts": [
+        "storage"
+      ],
+      "source": "aad30bf→9129d6a"
     },
     {
       "id": "051",
       "title": "供应商连续切换会话并刷新客户端后，会话标识失真",
       "difficulty": "困难",
       "points": 3,
-      "defects": [
-        "provider.session-binding",
-        "provider.hook-refresh"
+      "entry": "old_headers.051",
+      "labels": [
+        "refresh.begin",
+        "refresh.reset",
+        "refresh.switch"
       ],
-      "flow": "provider",
-      "tests": [
-        "test_direct_flows.py::test_provider_reuse_after_client_refresh"
-      ]
+      "parts": [
+        "bind",
+        "hooks"
+      ],
+      "source": "V2.5.1"
     },
     {
       "id": "052",
-      "title": "连续并行工具调用中，返回内容缺失且撤权未及时生效",
+      "title": "连续批量查询时分段结果丢失，撤权后的回执仍显示旧结果",
       "difficulty": "困难",
       "points": 3,
-      "defects": [
-        "parallel.result-segments",
-        "parallel.permission-cache"
+      "entry": "old_tools.052",
+      "labels": [
+        "execution",
+        "model.segments",
+        "model.withdrawn",
+        "model.independent",
+        "history.segments",
+        "history.withdrawn",
+        "history.independent"
       ],
-      "flow": "tool",
-      "tests": [
-        "test_direct_flows.py::test_tool_result_then_revoke_in_same_request"
-      ]
+      "parts": [
+        "receipt",
+        "segments"
+      ],
+      "source": "V2.5.1"
     },
     {
       "id": "053",
       "title": "群内同时回复并压缩历史后，保存内容与用量失配",
       "difficulty": "困难",
       "points": 3,
-      "defects": [
-        "history.trim-merge",
-        "history.usage-commit"
+      "entry": "old_history.053",
+      "labels": [
+        "AB.A.history",
+        "AB.A.usage",
+        "AB.B.history",
+        "AB.B.usage",
+        "BA.B.history",
+        "BA.B.usage",
+        "BA.A.history",
+        "BA.A.usage"
       ],
-      "flow": "history",
-      "tests": [
-        "test_direct_flows.py::test_concurrent_trim_and_usage_commit"
-      ]
+      "parts": [
+        "trim",
+        "usage"
+      ],
+      "source": "V2.5.1"
     },
     {
       "id": "057",
       "title": "报错待办在排队提交期间再次发生，提交记录与待办错位",
       "difficulty": "困难",
       "points": 3,
-      "defects": [
-        "issue.queued-capture",
-        "issue.occurrence-completion"
+      "entry": "old_panel.057",
+      "labels": [
+        "reports.arrive",
+        "reports.submitted",
+        "reports.receipts",
+        "reports.finished"
       ],
-      "flow": "issue",
-      "tests": [
-        "test_direct_flows.py::test_issue_queued_submit_tracks_new_occurrence"
-      ]
+      "parts": [
+        "capture",
+        "completion"
+      ],
+      "source": "V2.5.1"
     },
     {
       "id": "058",
       "title": "多张引用图恢复中途停止，再次请求时出现错图或残留",
       "difficulty": "困难",
       "points": 3,
-      "defects": [
-        "images.recovery-match",
-        "images.atomic-commit"
+      "entry": "old_history.058",
+      "labels": [
+        "stopped",
+        "retry",
+        "ready"
       ],
-      "flow": "images",
-      "tests": [
-        "test_direct_flows.py::test_images_recovery_stop_then_retry"
-      ]
+      "parts": [
+        "commit",
+        "match"
+      ],
+      "source": "V2.5.1"
     },
     {
       "id": "059",
       "title": "跨年查询近期生日时，闰日成员被遗漏",
       "difficulty": "困难",
       "points": 3,
-      "defects": [
-        "birthday.input-calendar",
-        "birthday.year-rollover"
+      "entry": "old_people.059",
+      "labels": [
+        "birthday.profile",
+        "birthday.upcoming"
       ],
-      "flow": "birthday",
-      "tests": [
-        "test_direct_flows.py::test_birthday_lookup_across_leap_year"
-      ]
+      "parts": [
+        "profile",
+        "upcoming"
+      ],
+      "source": "V2.5.1"
     },
     {
       "id": "060",
-      "title": "运行中切换清洗模型与人格后，后续回复仍沿用旧配置",
+      "title": "切换清洗模型和人格后回复仍使用上一次的设置",
       "difficulty": "困难",
       "points": 3,
-      "defects": [
-        "cleaning.provider-cache",
-        "cleaning.persona-cache"
+      "entry": "old_tools.060",
+      "labels": [
+        "settings",
+        "models",
+        "voices",
+        "answers"
       ],
-      "flow": "cleaning",
-      "tests": [
-        "test_direct_flows.py::test_output_cleaning_after_resource_switch"
-      ]
+      "parts": [
+        "persona",
+        "provider"
+      ],
+      "source": "V2.5.1"
     },
     {
       "id": "061",
-      "title": "同一插件多处注入动态提示后，部分正文被错移或替换",
+      "title": "同一插件的多段提示相互干扰，格式变化后出现旧内容",
       "difficulty": "困难",
       "points": 3,
-      "defects": [
-        "dynamic.handler-key",
-        "dynamic.stale-layout"
+      "entry": "old_tools.061",
+      "labels": [
+        "separate",
+        "change",
+        "other"
       ],
-      "flow": "dynamic",
-      "tests": [
-        "test_direct_flows.py::test_dynamic_handlers_learn_then_change_shape"
-      ]
+      "parts": [
+        "boundary",
+        "handler"
+      ],
+      "source": "V2.5.1"
     },
     {
       "id": "062",
       "title": "相同回复与会话切换后，引用被归到错误的接收人",
       "difficulty": "困难",
       "points": 3,
-      "defects": [
-        "reply.digest-dedup",
-        "reply.conversation-scope"
+      "entry": "old_history.062",
+      "labels": [
+        "ambiguous",
+        "unique",
+        "switched",
+        "current"
       ],
-      "flow": "reply",
-      "tests": [
-        "test_direct_flows.py::test_reply_index_repeated_reply_then_conversation_switch"
-      ]
+      "parts": [
+        "digest",
+        "scope"
+      ],
+      "source": "V2.5.1"
     },
     {
       "id": "063",
       "title": "切换工具来源并刷新目录后，滚动位置和权限显示不一致",
       "difficulty": "困难",
       "points": 3,
-      "defects": [
-        "render.catalog-signature",
-        "render.source-scroll"
+      "entry": "old_panel.063",
+      "labels": [
+        "tools.new-source",
+        "tools.return",
+        "tools.after-poll",
+        "tools.viewport",
+        "tools.restored"
       ],
-      "flow": "render",
-      "tests": [
-        "test_direct_frontend.py::test_tool_directory_poll_after_source_navigation"
-      ]
+      "parts": [
+        "catalog",
+        "scroll"
+      ],
+      "source": "V2.5.1"
     },
     {
       "id": "064",
       "title": "页面资源地址转换后版本参数丢失，访问其他页面时票据范围错误",
       "difficulty": "困难",
       "points": 3,
-      "defects": [
-        "asset.page-scope",
-        "asset.url-components"
+      "entry": "old_panel.064",
+      "labels": [
+        "asset.resource",
+        "asset.outside.0",
+        "asset.outside.1",
+        "asset.outside.2"
       ],
-      "flow": "asset",
-      "tests": [
-        "test_direct_frontend.py::test_asset_resolution_preserves_scope_and_variant"
-      ]
+      "parts": [
+        "scope",
+        "variant"
+      ],
+      "source": "V2.5.1"
     },
     {
       "id": "065",
       "title": "多个机器人持续处理同一群消息时，管理名单串用且长期不刷新",
       "difficulty": "困难",
       "points": 3,
-      "defects": [
-        "identity.management-cache-scope",
-        "identity.management-cache-expiry"
+      "entry": "old_people.065",
+      "labels": [
+        "directory.first",
+        "directory.peer",
+        "directory.back",
+        "directory.fresh"
       ],
-      "flow": "management",
-      "tests": [
-        "test_direct_flows.py::test_management_cache_between_accounts_and_owner_changes"
-      ]
+      "parts": [
+        "bot",
+        "expiry"
+      ],
+      "source": "V2.5.1"
     },
     {
       "id": "066",
       "title": "不同群连续转述图片后，引用文字和当前问题发生串用",
       "difficulty": "困难",
       "points": 3,
-      "defects": [
-        "caption.shared-config",
-        "caption.quote-cache-scope"
+      "entry": "old_history.066",
+      "labels": [
+        "first.prompt",
+        "first.answer",
+        "second.prompt",
+        "second.answer",
+        "other.prompt",
+        "other.answer"
       ],
-      "flow": "caption",
-      "tests": [
-        "test_direct_flows.py::test_caption_reused_config_across_group_quotes"
-      ]
+      "parts": [
+        "quote",
+        "template"
+      ],
+      "source": "V2.5.1"
+    },
+    {
+      "id": "067",
+      "title": "同一报错连续补充，草稿预览和重启后均不缺不重",
+      "difficulty": "困难",
+      "points": 3,
+      "entry": "notes",
+      "labels": [
+        "serial",
+        "fallback",
+        "overlap",
+        "omit",
+        "partial",
+        "overlap-omit",
+        "one",
+        "punctuation"
+      ],
+      "parts": [
+        "body",
+        "order"
+      ],
+      "source": "17719f1 现版复现"
+    },
+    {
+      "id": "068",
+      "title": "时间提醒插件停启与热重载后继续正常注入和优化",
+      "difficulty": "困难",
+      "points": 3,
+      "entry": "reload",
+      "labels": [
+        "initial",
+        "disabled",
+        "enabled",
+        "reloaded",
+        "switch-off",
+        "switch-on",
+        "instances"
+      ],
+      "parts": [
+        "rebind",
+        "registration"
+      ],
+      "source": "17719f1 现版复现"
+    },
+    {
+      "id": "069",
+      "title": "工具改为直接回答时，过场、清洗和最终历史一致",
+      "difficulty": "困难",
+      "points": 3,
+      "entry": "preamble",
+      "labels": [
+        "plain.executed",
+        "plain.cleaned",
+        "plain.sent",
+        "plain.preamble",
+        "plain.history",
+        "hide.executed",
+        "hide.cleaned",
+        "hide.sent",
+        "hide.preamble",
+        "hide.history",
+        "limit.executed",
+        "limit.cleaned",
+        "limit.sent",
+        "limit.preamble",
+        "limit.history",
+        "both.executed",
+        "both.cleaned",
+        "both.sent",
+        "both.preamble",
+        "both.history",
+        "outside.executed",
+        "outside.cleaned",
+        "outside.sent",
+        "outside.preamble",
+        "outside.history",
+        "observed.executed",
+        "observed.cleaned",
+        "observed.sent",
+        "observed.preamble",
+        "observed.history",
+        "observed.observer"
+      ],
+      "parts": [
+        "limit",
+        "visible"
+      ],
+      "source": "39ba60b→17719f1 组合"
+    },
+    {
+      "id": "070",
+      "title": "慢工具使用自己的时限，下一项照常超时",
+      "difficulty": "困难",
+      "points": 3,
+      "entry": "budget",
+      "labels": [
+        "batch.executed",
+        "batch.results",
+        "separate.deadline",
+        "reversed.batch.executed",
+        "reversed.batch.results",
+        "reversed.separate.deadline"
+      ],
+      "parts": [
+        "batch",
+        "inner"
+      ],
+      "source": "7185c9f→3197447"
+    },
+    {
+      "id": "071",
+      "title": "群消息在筛选和工具执行期间到达，清空后旧背景失效",
+      "difficulty": "困难",
+      "points": 3,
+      "entry": "handoff",
+      "labels": [
+        "normal.initial",
+        "normal.window",
+        "normal.exclude",
+        "normal.tool",
+        "normal.stored",
+        "reset.initial",
+        "reset.window",
+        "reset.exclude",
+        "reset.tool",
+        "reset.stored",
+        "normal.same",
+        "reset.same"
+      ],
+      "parts": [
+        "clear",
+        "identity"
+      ],
+      "source": "c5c4582→2689195 组合"
     },
     {
       "id": "091",
-      "title": "长图文经过多次拆包重试后，实际发送内容与群聊历史相互矛盾",
+      "title": "长图文转发反复拆包后出现图文错位、漏发和历史不一致",
       "difficulty": "压轴",
       "points": 5,
-      "defects": [
-        "forward.attachment-layout",
-        "forward.delivery-ledger",
-        "long-reply.retry-settlement"
+      "entry": "old_tools.091",
+      "labels": [
+        "cards",
+        "delivery",
+        "history"
       ],
-      "flow": "boss-send",
-      "tests": [
-        "test_boss_flows.py::test_forward_delivery_and_history_agree"
-      ]
+      "parts": [
+        "duplicates",
+        "layout",
+        "settlement"
+      ],
+      "source": "V2.5.1"
     },
     {
       "id": "092",
       "title": "多群并发保存、删除和停止后，重启时旧记忆复活或已取消内容落盘",
       "difficulty": "压轴",
       "points": 5,
-      "defects": [
-        "memory.write-snapshot",
-        "memory.delete-snapshot",
-        "memory.queued-lifecycle"
+      "entry": "old_history.092",
+      "labels": [
+        "queued",
+        "keep",
+        "delete",
+        "first",
+        "other",
+        "cancel",
+        "holding"
       ],
-      "flow": "boss-memory",
-      "tests": [
-        "test_boss_flows.py::test_memory_delete_stop_and_restart"
-      ]
+      "parts": [
+        "delete",
+        "stop",
+        "write"
+      ],
+      "source": "V2.5.1"
     },
     {
       "id": "093",
       "title": "多页面设置经历覆盖保存与失败回滚后，旧按钮误删数据且其他配置丢失",
       "difficulty": "压轴",
       "points": 5,
-      "defects": [
-        "settings.superseded-save",
-        "settings.handle-retarget",
-        "settings.rollback-scope"
+      "entry": "old_panel.093",
+      "labels": [
+        "settings.authority",
+        "settings.rollback",
+        "settings.old_button"
       ],
-      "flow": "boss-settings",
-      "tests": [
-        "test_boss_flows.py::test_settings_superseded_failed_save_then_old_button"
-      ]
+      "parts": [
+        "handle",
+        "rollback",
+        "snapshot"
+      ],
+      "source": "V2.5.1"
+    },
+    {
+      "id": "094",
+      "title": "多人回答遇到正文修订、压缩、替换和清空，正确处置迟到提交",
+      "difficulty": "压轴",
+      "points": 5,
+      "entry": "merge",
+      "labels": [
+        "amend",
+        "rewrite-user",
+        "compact",
+        "amend-then-compact",
+        "clear-after-compact",
+        "clear-empty",
+        "append",
+        "replace"
+      ],
+      "parts": [
+        "amend",
+        "compact",
+        "edit",
+        "empty"
+      ],
+      "source": "672ea73→c5c4582→2689195 组合"
+    },
+    {
+      "id": "095",
+      "title": "同群两人共用后台任务时停止一人，另一人只收到自己的结果",
+      "difficulty": "压轴",
+      "points": 5,
+      "entry": "delegated",
+      "labels": [
+        "running.executed",
+        "running.scope",
+        "running.states",
+        "running.route",
+        "running.owner",
+        "running.receipt",
+        "finished.executed",
+        "finished.scope",
+        "finished.states",
+        "finished.route",
+        "finished.owner",
+        "finished.receipt",
+        "running.answer",
+        "finished.answer",
+        "finished.accepted",
+        "finished.committed"
+      ],
+      "parts": [
+        "batch",
+        "route",
+        "save",
+        "stop"
+      ],
+      "source": "3197447→8dc0b1a 组合"
+    },
+    {
+      "id": "096",
+      "title": "引用图、直发图、追问和纯媒体回复后的下一轮图片记忆",
+      "difficulty": "压轴",
+      "points": 5,
+      "entry": "caption",
+      "labels": [
+        "self.text.long1.input",
+        "self.text.long1.history",
+        "self.text.long1.owner",
+        "self.text.long1.next",
+        "self.face.long1.input",
+        "self.face.long1.history",
+        "self.face.long1.owner",
+        "self.face.long1.next",
+        "other.text.long1.input",
+        "other.text.long1.history",
+        "other.text.long1.owner",
+        "other.text.long1.next",
+        "other.face.long1.input",
+        "other.face.long1.history",
+        "other.face.long1.owner",
+        "other.face.long1.next",
+        "same.text.long1.input",
+        "same.text.long1.history",
+        "same.text.long1.owner",
+        "same.text.long1.next",
+        "same.face.long1.input",
+        "same.face.long1.history",
+        "same.face.long1.owner",
+        "same.face.long1.next",
+        "direct.image.long0.input",
+        "direct.image.long0.history",
+        "direct.image.long0.owner",
+        "direct.image.long0.next",
+        "direct.mixed.long0.input",
+        "direct.mixed.long0.history",
+        "direct.mixed.long0.owner",
+        "direct.mixed.long0.next",
+        "direct.image.long1.input",
+        "direct.image.long1.history",
+        "direct.image.long1.owner",
+        "direct.image.long1.next",
+        "direct.mixed.long1.input",
+        "direct.mixed.long1.history",
+        "direct.mixed.long1.owner",
+        "direct.mixed.long1.next"
+      ],
+      "parts": [
+        "media",
+        "order",
+        "owner",
+        "source"
+      ],
+      "source": "2689195、17719f1 现版复现与组合"
     }
   ]
 }

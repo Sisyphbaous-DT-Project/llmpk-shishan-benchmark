@@ -1,0 +1,6 @@
+[
+  {"label": "master.reject", "feature": "dashboard", "severity": "重要", "title": "运行时拒绝启用后不写入被拒绝的配置，仍可正常重试"},
+  {"label": "master.compensation", "feature": "dashboard", "severity": "重要", "title": "主开关保存异常且补偿也失败时向用户区分报告"},
+  {"label": "master.disconnect", "feature": "dashboard", "severity": "重要", "title": "主开关提交中断开连接后仍完成保存并实际生效"},
+  {"label": "master.newer", "feature": "dashboard", "severity": "重要", "title": "原配置页抢先提交新选择后，主开关与运行状态采纳新值"}
+]

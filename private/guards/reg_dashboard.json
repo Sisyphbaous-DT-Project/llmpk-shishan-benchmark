@@ -1,0 +1,21 @@
+[
+  {"label": "dashboard.version", "feature": "dashboard", "severity": "轻微", "title": "控制台状态返回当前插件版本"},
+  {"label": "dashboard.switches", "feature": "dashboard", "severity": "轻微", "title": "控制台列出全部主开关且没有重复项"},
+  {"label": "dashboard.controls", "feature": "dashboard", "severity": "轻微", "title": "功能设置保留各项子配置及对应的编辑控件"},
+  {"label": "dashboard.defaults", "feature": "dashboard", "severity": "普通", "title": "全新配置的功能默认关闭"},
+  {"label": "dashboard.confirm", "feature": "dashboard", "severity": "普通", "title": "开启实验性功能前保留确认步骤"},
+  {"label": "dashboard.switch_save", "feature": "dashboard", "severity": "重要", "title": "逐个开关功能后响应、刷新与持久化结果一致"},
+  {"label": "dashboard.warnings", "feature": "dashboard", "severity": "普通", "title": "报错助手缺少通知目标时给出提醒，关闭后撤下提醒"},
+  {"label": "dashboard.setting_reply", "feature": "dashboard", "severity": "普通", "title": "编辑子配置后返回对应功能的最新状态"},
+  {"label": "dashboard.setting_save", "feature": "dashboard", "severity": "重要", "title": "预先设置的子配置写入宿主配置文件且互不覆盖"},
+  {"label": "dashboard.setting_read", "feature": "dashboard", "severity": "普通", "title": "主功能关闭时仍能回看已保存的各项子配置"},
+  {"label": "dashboard.list_remove", "feature": "dashboard", "severity": "普通", "title": "从匿名名单移除指定群后更新持久化数据"},
+  {"label": "dashboard.secret_clear", "feature": "dashboard", "severity": "重要", "title": "清除凭据后状态与实际保存结果均为空"},
+  {"label": "dashboard.resources", "feature": "dashboard", "severity": "普通", "title": "原配置页换模型、资源移除和恢复后可选项与状态同步"},
+  {"label": "dashboard.invalid", "feature": "dashboard", "severity": "普通", "title": "拒绝错误类型、越界值和无效选项且不写入配置"},
+  {"label": "dashboard.dependency", "feature": "dashboard", "severity": "普通", "title": "关闭昵称依赖后保留原设置，重新开启后可继续使用"},
+  {"label": "dashboard.rollback_master", "feature": "dashboard", "severity": "重要", "title": "主开关保存失败后恢复原状态并返回失败"},
+  {"label": "dashboard.rollback_child", "feature": "dashboard", "severity": "重要", "title": "子配置保存失败后恢复原值并返回失败"},
+  {"label": "dashboard.disconnect", "feature": "dashboard", "severity": "重要", "title": "用户断开连接后已开始的子配置保存仍能完成"},
+  {"label": "dashboard.private", "feature": "dashboard", "severity": "严重", "title": "读取与更新设置时不回显凭据、通知目标或匿名名单原值"}
+]

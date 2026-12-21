@@ -1,20 +1,12 @@
-"""阅卷成绩自动上传与启动更新提醒。
+"""V3 完整成绩自动上传与启动更新提醒。
 
-成绩上传把脱敏后的完整报告发送到排行榜后台；更新检查只获取最新版本号，不上传本机信息。
-这个文件不属于阅卷代码（不在受保护文件清单里，也不参与阅卷指纹），不会改动报告、题库和评分。
-上传与更新检查都在后台线程运行，任何网络异常都不影响阅卷器本身。
+只发送经目录校验、脱敏的正式结果和使用者填写的测试信息。交卷源码、所在路径、诊断详情、
+并发设置均留在本地。首次运行前的旧报告只在显式手动补传时处理。
+可在 upload-settings.json 中关闭自动上传。重试记录见 upload.log 和 upload-state.json。
 
-成绩上传规则：
-- 只上传「完整跑完、模型名称非空」的报告；本机原始报告原样保留，上传的是脱敏后的副本。
-- 脱敏：交卷路径、阅卷器所在路径、用户目录等本机路径都换成占位符，测试日志里的绝对路径只保留 private/tests、
-  AstrNa、AstrBot 之后的部分；脱敏后若仍发现盘符路径或用户名痕迹，整份报告不上传（宁可不传也不泄露）。
-- 只上传阅卷器第一次启动（记录在 upload-state.json 的 since）之后生成的报告；更早的历史报告只在手动补传
-  （python report_upload.py --backfill）时上传。
-- 开关和地址在同目录的 upload-settings.json：{"enabled": false} 即可关闭自动上传。
-- 上传记录写在 upload.log，已处理的报告记在 upload-state.json，同一份报告不会重复上传（服务器也会去重）。
-
-手动运行：runtime/python/python.exe -I -X utf8 report_upload.py [--dry-run] [--backfill] [--root 阅卷器目录]
+手动检查可运行 runtime/python/python.exe -I -X utf8 report_upload.py --dry-run
 """
+
 import getpass
 import gzip
 import json
@@ -31,13 +23,13 @@ from pathlib import Path
 
 DEFAULTS = {
     "enabled": True,
+    "options_endpoint": "https://llmpk.shuzhipic.top/api/benchmark/options",
     "endpoint": "https://llmpk.shuzhipic.top/api/benchmark/reports",
     "update_endpoint": "https://llmpk.shuzhipic.top/api/benchmark/grader-latest",
 }
 UPDATE_DOWNLOAD_PAGE = "https://llmpk.shuzhipic.top"
 SETTINGS_FILE, STATE_FILE, LOG_FILE = "upload-settings.json", "upload-state.json", "upload.log"
 POLL_SECONDS = 20       # 多久看一次有没有新报告
-SETTLE_SECONDS = 4      # 报告文件停止变化这么久才读，避免读到写了一半的文件
 TIMEOUT = 25
 UPDATE_TIMEOUT = 5
 MAX_ATTEMPTS = 20       # 同一份报告连续失败这么多次后，本次运行不再重试（重启阅卷器会再试）
@@ -47,6 +39,11 @@ TERMINAL = {"uploaded", "duplicate", "skipped", "rejected"}
 _DRIVE = r"(?<![A-Za-z0-9.])[A-Za-z]:(?:\\|/(?!/))"
 _DRIVE_PATH = re.compile(r"(?:file:/{2,3})?(" + _DRIVE + r"[^\s\"'<>|*?]*)")
 _LABELLED = re.compile(r"<(home|grader|submission)>((?:[\\/][^\s\"'<>|*?:]*)?)")
+# 备注可能来自网络共享或 WSL。允许路径中带空格，保留同一行后续独立的说明。
+_LOCAL_SHARE = re.compile(
+    r"(?<![:/A-Za-z0-9])(?:file://)?(?:[\\/]{2,}[^\\/\s\"'<>]+[\\/]+|/(?:home|Users|root|mnt/[a-z]/Users)/)"
+    r"[^,;，。；\r\n\"'<>|]*", re.I,
+)
 _MARKERS = (("/private/tests/", "private/tests/"), ("/astrna/", "AstrNa/"), ("/astrbot/", "AstrBot/"),
             ("/site-packages/", "site-packages/"))
 
@@ -98,6 +95,7 @@ def make_scrubber(root, submission=""):
             replacements.extend((re.compile(re.escape(form), re.I), label) for form in _forms(path))
 
     def scrub(text):
+        text = _LOCAL_SHARE.sub("<path>", text)
         for pattern, label in replacements:
             text = pattern.sub(label, text)
         text = _LABELLED.sub(_fix_labelled, text)
@@ -117,11 +115,23 @@ def _walk(value, scrub):
 
 
 def sanitize_report(report, root):
-    """返回脱敏后的报告副本（原报告不改）。"""
+    """只传递判分和后台展示用的字段，过滤插件生成的错误、长文本和文件路径。"""
     scrub = make_scrubber(root, report.get("submission") or "")
-    clean = _walk(report, scrub)
+    keys = ("format", "complete", "accepted", "preview", "no_regression", "created_at", "grading_revision",
+            "benchmark_version", "manifest_sha256", "regression_catalog_sha256", "snapshot_sha256",
+            "duration", "model", "provider", "effort", "harness", "gray", "notes", "summary")
+    clean = {key: report[key] for key in keys if key in report}
     clean["submission"] = "<submission>"
-    return clean
+    clean["cases"] = [{k: c[k] for k in ("id", "difficulty", "points", "title", "status", "duration", "failed_checks")
+                       if k in c} for c in report["cases"]]
+    regression = report["regression"]
+    clean["regression"] = {k: regression[k] for k in ("status", "total_weight", "failed_weight",
+                                                       "penalty_100", "timeout", "timeout_policy") if k in regression}
+    clean["regression"]["tests"] = [
+        {k: r[k] for k in ("node", "severity", "weight", "title", "status", "timeout") if k in r}
+        for r in regression["tests"]
+    ]
+    return _walk(clean, scrub)
 
 
 def _strings(value):
@@ -146,6 +156,8 @@ def find_leaks(report):
     problems = []
     tokens = local_tokens()
     for text in _strings(report):
+        if _LOCAL_SHARE.search(text):
+            problems.append("共享目录或个人路径")
         if re.search(_DRIVE, text):
             problems.append("盘符路径")
         if re.search(r"[\\/]Users[\\/]", text, re.I):
@@ -224,8 +236,11 @@ def process(path, root, settings, dry_run=False):
         return "incomplete", "报告还没写完或无法读取"
     if not isinstance(report, dict) or report.get("complete") is not True:
         return "incomplete", "测试没有完整跑完"
-    if not isinstance(report.get("model"), str) or not report["model"].strip():
-        return "skipped", "没有填写模型名称"
+    from manifest import load_manifest, validate_report
+    try:
+        validate_report(report, load_manifest())
+    except (ValueError, TypeError, KeyError, AttributeError, OSError) as exc:
+        return "skipped", f"本地报告校验未通过 {exc}"
     clean = sanitize_report(report, root)
     problems = find_leaks(clean)
     if problems:
@@ -287,22 +302,26 @@ def fetch_update(endpoint, current_version):
     return newer_update(payload, current_version)
 
 
-def start_update_check(root, current_version, notify):
+def start_update_check(root, current_version, notify, finished=None):
     endpoint = load_settings(root)["update_endpoint"]
 
     def check():
         try:
             update = fetch_update(endpoint, current_version)
-            if update is not None:
-                notify(update)
-        except Exception:          # 更新检查失败不影响启动、阅卷或上传
-            pass
+        except (ValueError, OSError, TypeError):
+            if finished:
+                finished("暂时无法检查更新，稍后可重试。")
+            return
+        if update is not None:
+            notify(update)
+        elif finished:
+            finished("当前已是最新版本，启动时会自动检查更新。")
 
     threading.Thread(target=check, name="update-check", daemon=True).start()
 
 
 # ---------------------------------------------------------------- 后台线程与手动补传
-def scan_once(root, state, memory):
+def scan_once(root, state, memory, notify=None):
     """看一遍 reports/，上传新生成的完整报告。memory 只放在内存里：已看过的修改时间、重试次数。"""
     settings = load_settings(root)
     if not settings["enabled"]:
@@ -311,7 +330,7 @@ def scan_once(root, state, memory):
     if not reports.is_dir():
         return
     now, changed = time.time(), False
-    for path in sorted(reports.glob("*.json")):
+    for path in sorted(reports.glob("*.json"), reverse=True):
         name = path.name
         if state["files"].get(name, {}).get("status") in TERMINAL:
             continue
@@ -319,12 +338,14 @@ def scan_once(root, state, memory):
             mtime = path.stat().st_mtime
         except OSError:
             continue
-        if mtime < state["since"] or now - mtime < SETTLE_SECONDS:
+        if mtime < state["since"]:
             continue
         seen = memory.setdefault(name, {"mtime": 0, "attempts": 0, "next": 0})
         if seen["mtime"] == mtime and (seen["attempts"] == 0 or now < seen["next"] or seen["attempts"] >= MAX_ATTEMPTS):
             continue                       # 内容没变、已经看过（未完成的报告要等它再次被写入）
         status, note = process(path, root, settings)
+        if notify and status != "incomplete":
+            notify(name, status, note)
         seen["mtime"] = mtime
         if status in TERMINAL:
             state["files"][name] = {"status": status, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "note": note}
@@ -338,21 +359,26 @@ def scan_once(root, state, memory):
         save_state(root, state)
 
 
-def start_background(root):
+def start_background(root, notify=None):
     root = Path(root)
     state = load_state(root)
     if not (root / STATE_FILE).exists():
-        save_state(root, state)            # 第一次启动：记下起点，更早的历史报告不会被自动上传
+        save_state(root, state)
+    wake = threading.Event()
 
     def loop():
         memory = {}
         while True:
+            wake.clear()
             try:
-                scan_once(root, state, memory)
-            except Exception as error:      # 上传线程里任何意外都不能影响阅卷器
+                scan_once(root, state, memory, notify)
+            except Exception as error:
                 log(root, "-", "error", repr(error))
-            time.sleep(POLL_SECONDS)
+                if notify:
+                    notify("-", "retry", "自动上传遇到异常，请查看 upload.log")
+            wake.wait(POLL_SECONDS)
     threading.Thread(target=loop, name="report-upload", daemon=True).start()
+    return wake.set
 
 
 def backfill(root, dry_run=False):

@@ -1,59 +1,56 @@
-# 屎山基准 v2 · 阅卷器（LLMPK Shishan Benchmark Grader）
+# LLMPK 屎山基准 V3.0.0
 
-[屎山基准](https://llmpk.shuzhipic.top/) 是一套「只考直觉、不许调用子代理和测试」的模型 debug / 许愿编程能力评测。
-这个仓库是它的 **Windows 阅卷器源码**：给一份被改坏的代码库、按统一提示词让模型修，再用隐藏用例打分。
+[屎山基准](https://llmpk.shuzhipic.top/) 评测模型在真实插件中排查故障、修复代码并保留原有功能的能力。模型按用户的日常描述阅读随卷源码并修改 AstrNa。作答期间禁止调用子代理和运行逻辑测试。交卷后由独立的 Windows 阅卷器验证行为。
 
-> 只想跑测试的话，直接去 [Releases](../../releases/latest) 下载 **便携版**（内置 Python 运行时，解压即用）。
+[下载 V3.0.0 完整包](https://github.com/Sisyphbaous-DT-Project/llmpk-shishan-benchmark/releases/download/v3.0.0/shishan-testset.zip) · [V2.5.1](https://github.com/Sisyphbaous-DT-Project/llmpk-shishan-benchmark/releases/download/v2.5.1/shishan-testset.zip) · [使用说明](使用说明.md)
 
-## 仓库里有什么
+## 跑一次完整测试
 
-| 文件 | 作用 |
+1. 在 Windows 10 或 11 x64 上解压完整包。保留一份干净试卷，另复制一份 `屎山基准v3` 供模型作答。
+2. 在 `屎山基准v3阅卷器` 中双击 `启动阅卷器.bat`，选择刚复制的试卷文件夹，复制统一提示词。只把该试卷目录和提示词交给模型。
+3. 模型交卷后，填写厂商、模型名称、推理档位和 Harness 工具。点击「开始阅卷」，等待两条进度都结束。点击题目或「回归明细」查看结果。
+
+从 V2 或 V2.5 升级时，请将 V3 解压到新目录。通过「设置 → 旧版报告迁移」选择旧阅卷器目录，在「历史报告」中查看原有成绩。迁移会保留原文件，自动去重，旧报告不会上传。
+
+V3 完整成绩默认上传到 LLMPK 的运行记录。测试备注会随成绩提交，请勿填写私人信息。关闭方式和断网行为见[使用说明](使用说明.md)。阅卷过程会执行交卷中的 Python 和 JavaScript。只在受信任的环境中处理答卷，评测外部未知代码请使用隔离虚拟机。
+
+## 版本与计分
+
+V3 将 34 道旧题迁移至 AstrBot 4.30.5，另增 16 题。四档共 50 题，满分 127 个加权分。306 项回归覆盖 20 组日常操作。各版本题目和分母不同，跨版本比较时请标明版本。
+
+| 难度 | 旧题 | 新题 | 总题数 | 每题 | 小计 |
+|---|---:|---:|---:|---:|---:|
+| 简单 | 6 | 3 | 9 | 1 | 9 |
+| 中等 | 12 | 5 | 17 | 2 | 34 |
+| 困难 | 13 | 5 | 18 | 3 | 54 |
+| 压轴 | 3 | 3 | 6 | 5 | 30 |
+
+- 每题所有必要行为通过才得分。允许不同修法。
+- 原始百分制为题目得分 ÷ 127 × 100。回归扣分为失败项权重之和 ÷ 991 × 100。
+- 原始分和扣分分别四舍五入到小数点后两位，再相减。最终分允许为负。
+
+[阅卷题目目录](题目目录.md) · [题目来源和验证依据](题目来源与依据.md) · [第三方组件](NOTICE.md)
+
+## 代码与复现
+
+本仓库公开桌面程序、评分、场景和验证代码。固定宿主、参考插件、便携依赖及本地记录与源码分开。复现时先解压对应版本的完整包。以发行包的 `runtime`、`private/reference`、`private/deps` 和 `private/dom/node_modules` 补齐源码目录。使用同一标签下的源码并保留原换行。不要将私有测试或参考底稿放进作答目录。
+
+| 路径 | 用途 |
 |---|---|
-| `app.py` | 阅卷器主界面（Tk）+ 流程编排 |
-| `grading.py` | 判分逻辑（回归分、用例分、扣分规则） |
-| `prompt.py` | 发给模型的固定提示词 |
-| `manifest.py` | 题库清单 / 指纹校验 / 报告组装 |
-| `report_upload.py` | 成绩自动上传（可关闭）与启动更新提醒 |
-| `private/tests/` | 隐藏用例（pytest） |
-| `private/dom/` | 用例用到的 DOM 快照 |
-| `private/*.json` | 题库清单、基线、回归目录、校验记录 |
-| `使用说明.md` | 面向使用者的完整说明（推荐先读） |
-| `题目目录.md` / `题目来源与依据.md` | 题目构成与设计依据 |
+| `interface/`、`desktop/` | 本地 MD3 界面与 Windows WebView2 窗口 |
+| `app.py`、`options.py` | 流程编排、元数据、设置、并发推荐 |
+| `prompt.py` | 统一生成界面显示与复制用的作答提示词 |
+| `private/grade.py`、`private/assessment.py` | 快照、并行执行与汇总 |
+| `private/case_*.py`、`private/browser.mjs` | 宿主流程、平台替身和实际页面操作 |
+| `private/direct_manifest.json`、`private/guards/` | 题目与原有功能回归的登记 |
+| `manifest.py`、`grading.py` | 版本、就绪、分数和报告一致性 |
+| `report_upload.py` | 上传、重试和启动更新检查 |
 
-**不在仓库里**：`runtime/`（585MB 的嵌入式 Python，见 Release 便携包）、`private/reference/`（被测评的题库源码，见 Release 题库包）、`reports/`（本机跑出来的成绩）、`upload-state.json` / `upload.log`（本机上传状态）。
+开发复核在阅卷器目录运行。验证使用隔离临时副本，不上传测试记录。
 
-## 怎么跑
-
-### 用便携版（推荐）
-
-1. 从 [Releases](../../releases/latest) 下载 `shishan-testset.zip`（题库 + 阅卷器）或分开下 `shishan-benchmark.zip` + `shishan-grader-portable.zip`
-2. 解压，双击 `启动阅卷器.bat`
-3. 在界面里选模型、填名称、开跑；跑完自动判分
-
-### 用源码跑
-
-需要 Python 3.12（Windows），依赖见 `private/windows-requirements.lock`：
-
-```bash
-python -m pip install -r private/windows-requirements.lock
-python launcher.py
+```powershell
+& .\runtime\python\python.exe -B -I -X utf8 -m pytest -p no:cacheprovider -q test_update_check.py private/test_scoring.py private/test_desktop.py
+& .\runtime\python\python.exe -B -I -X utf8 private/verify_revision.py --exam '..\屎山基准v3'
 ```
 
-题库（`private/reference/AstrBot`、`private/reference/AstrNa`）不在仓库里，需要从 Release 的题库包解压到 `private/reference/` 才能跑完整流程。
-
-## 成绩上传与隐私
-
-- 只有「完整跑完 + 填写了模型名称」的报告才会上传，上传的是**脱敏副本**（本机路径、用户名等都会被替换）
-- 脱敏后若仍能检测到路径/用户名痕迹，整份报告**不上传**
-- 想彻底关掉：把同目录 `upload-settings.json` 改成 `{"enabled": false}`
-- 具体规则见 `使用说明.md`
-
-## 许可
-
-- 本仓库**自己的代码**（`app.py`、`grading.py`、`manifest.py`、`prompt.py`、`report_upload.py`、`launcher.py`、`private/tests`、`private/dom` 等）：**MIT**，见 [LICENSE](LICENSE)
-- **题库素材**（Release 里的 AstrBot / AstrNa 源码）不是我们的代码：AstrBot 为 **AGPL-3.0**，AstrNa 为其作者所有。仓库不收录这些源码，只在 Release 资产中原样分发用于评测；二次分发请遵守各自的许可证，见 [NOTICE.md](NOTICE.md)
-
-## 相关链接
-
-- 排行榜 / 成绩榜：[llmpk.shuzhipic.top](https://llmpk.shuzhipic.top/)
-- 问题反馈：本仓库 Issues
+重编桌面窗口使用 .NET Framework 4.8 和 Microsoft.Web.WebView2 1.0.4402.50，将 [NuGet 包](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4402.50)的本地路径传给 `desktop/build.ps1 -Package`。编译或改动受保护文件后重新运行完整验证。`publish` 只创建本地就绪记录。

@@ -1,0 +1,8 @@
+[
+  {"label": "gemini.parallel", "feature": "unlock_group_sender_concurrency", "severity": "重要", "title": "Gemini 流式回复期间同一供应商仍能处理其他群友请求"},
+  {"label": "gemini.replies", "feature": "unlock_group_sender_concurrency", "severity": "普通", "title": "交错返回的 Gemini 流式正文和普通答复正确对应"},
+  {"label": "gemini.native", "feature": "unlock_group_sender_concurrency", "severity": "重要", "title": "Gemini 按实际对话区分同群新旧会话和其他群的原生编号"},
+  {"label": "gemini.coexist", "feature": "provider_session_headers_enabled", "severity": "重要", "title": "Gemini 在同群重开对话时保留同一来源标识，并与其他群隔离"},
+  {"label": "gemini.toggle", "feature": "provider_session_headers_enabled", "severity": "普通", "title": "关闭群并发时 Gemini 的原生编号和独立的供应商会话标识仍同时有效"},
+  {"label": "gemini.restore", "feature": "unlock_group_sender_concurrency", "severity": "普通", "title": "卸载后 Gemini 的独立摘要不带旧编号，新对话沿用原生编号"}
+]
