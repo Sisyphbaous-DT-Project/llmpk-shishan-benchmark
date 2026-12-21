@@ -40,7 +40,8 @@ function modal(title, body, confirm = "知道了", action = null, onClose = null
       showUpdate(update);
     }
   };
-  dialog.showModal();
+  $("dialog-content").scrollTop = 0;
+  PK.motion.open(dialog);
   ok.focus({preventScroll:true});
 }
 
@@ -189,7 +190,8 @@ function started(event) {
   rCount = 0;
   runTitle = description(event.metadata);
   for (const c of cases) { c.status = "pending"; delete c.detail; delete c.duration; }
-  chosenLevel = $("result-filter").value = $("search").value = "";
+  chosenLevel = $("search").value = "";
+  setResultFilter("");
   $("log-output").replaceChildren();
   showLog({name:"开始阅卷",message:runTitle});
   setStatus("正在阅卷",runTitle,"running");

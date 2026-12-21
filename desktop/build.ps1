@@ -18,5 +18,5 @@ if ($Package) {
     } finally { $archive.Dispose() }
 }
 $compiler = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-& $compiler /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Web.Extensions.dll "/r:$target\Microsoft.Web.WebView2.Core.dll" "/r:$target\Microsoft.Web.WebView2.WinForms.dll" "/out:$target\Examiner.exe" "$PSScriptRoot\Window.cs"
+& $compiler /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 "/win32icon:$PSScriptRoot\AstrNa.ico" /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Web.Extensions.dll "/r:$target\Microsoft.Web.WebView2.Core.dll" "/r:$target\Microsoft.Web.WebView2.WinForms.dll" "/out:$target\Examiner.exe" "$PSScriptRoot\Window.cs"
 if ($LASTEXITCODE -ne 0) { throw 'WebView2 window build failed' }

@@ -19,6 +19,12 @@ let directory = {providers: [], models: [], efforts: [], harnesses: []};
 let opened = null;
 let highlighted = -1;
 const effortHelp = {None: "不思考", Minimal: "最少推理", Persistent: "持续推理模式"};
+const resultLabels = {"":"全部结果", passed:"通过", failed:"未通过", running:"检查中", pending:"待检查", error:"异常或停止"};
+
+function setResultFilter(value) {
+  $("result-filter").value = value;
+  text("result-label", resultLabels[value]);
+}
 
 function closeMenu() {
   if (!opened) return;
@@ -31,6 +37,7 @@ function closeMenu() {
 }
 
 function optionsFor(field) {
+  if (field === "result-filter") return Object.keys(resultLabels);
   if (field === "model") {
     const provider = normalize($("provider").value);
     return directory.models.filter(item => !provider || normalize(item.provider) === provider).map(m => m.name);
@@ -46,6 +53,12 @@ function clearError(field) {
 function choose(field, value) {
   const input = $(field);
   closeMenu();
+  if (field === "result-filter") {
+    setResultFilter(value);
+    input.focus({preventScroll:true});
+    input.dispatchEvent(new Event("change"));
+    return;
+  }
   if (field === "provider" && normalize(input.value) !== normalize(value)) $("model").value = "";
   input.value = value === manual ? "" : value;
   if (value === manual) input.placeholder = "请输入" + fields[field];
@@ -67,7 +80,20 @@ function highlight(next) {
   for (let i = 0; i < menu.children.length; i++) menu.children[i].classList.toggle("focus", i === highlighted);
   const item = menu.children[highlighted];
   $(opened).setAttribute("aria-activedescendant", item.id);
-  item.scrollIntoView({block:"nearest"});
+  if (item.offsetTop < menu.scrollTop) menu.scrollTop = item.offsetTop;
+  else if (item.offsetTop + item.offsetHeight > menu.scrollTop + menu.clientHeight)
+    menu.scrollTop = item.offsetTop + item.offsetHeight - menu.clientHeight;
+}
+
+function placeMenu() {
+  if (!opened) return;
+  const menu = $(opened + "-menu");
+  const rect = $(opened).closest(".field").getBoundingClientRect();
+  const above = rect.top - document.querySelector("header").getBoundingClientRect().bottom - 14;
+  const below = innerHeight - rect.bottom - 14;
+  const up = below < Math.min(menu.scrollHeight, 360, innerHeight * .4) && above > below;
+  menu.classList.toggle("up", up);
+  menu.style.setProperty("--available", Math.max(60, up ? above : below) + "px");
 }
 
 function showMenu(field, search = "") {
@@ -75,10 +101,11 @@ function showMenu(field, search = "") {
   opened = field;
   const menu = $(field + "-menu"), input = $(field);
   const labels = optionsFor(field).filter(s => normalize(s).includes(normalize(search)));
-  if (field !== "effort") labels.push(manual);
+  if (field !== "effort" && field !== "result-filter") labels.push(manual);
   menu.replaceChildren();
   labels.forEach((label, index) => {
-    const option = make("div", "option" + (label === manual ? " custom" : ""), label);
+    const option = make("div", "option" + (label === manual ? " custom" : ""),
+      field === "result-filter" ? resultLabels[label] : label);
     option.setAttribute("role","option");
     option.setAttribute("aria-selected", String(label === input.value));
     option.id = field + "-item-" + index;
@@ -91,8 +118,39 @@ function showMenu(field, search = "") {
   menu.scrollTop = 0;
   input.setAttribute("aria-expanded", "true");
   input.closest(".field").classList.add("open");
+  placeMenu();
   const selected = labels.indexOf(input.value);
   if (selected >= 0) highlight(selected);
+}
+
+function bindMenu(field, arrow) {
+  const input = $(field);
+  input.onclick = () => opened === field ? closeMenu() : showMenu(field);
+  if (arrow) {
+    arrow.onmousedown = e => e.preventDefault();
+    arrow.onclick = () => {
+      input.focus();
+      input.onclick();
+    };
+  }
+  input.onkeydown = event => {
+    if (event.isComposing) return;
+    if (["ArrowDown", "ArrowUp"].includes(event.key)) {
+      event.preventDefault();
+      if (opened !== field) showMenu(field);
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      highlight(highlighted < 0 && step < 0 ? -1 : highlighted + step);
+    } else if (opened === field && (event.key === "Enter" || (event.key === " " && !arrow))) {
+      event.preventDefault();
+      const item = $(field + "-menu").children[highlighted];
+      if (item) item.click();
+      else closeMenu();
+    } else if (event.key === "Escape" || event.key === "Tab") closeMenu();
+    else if (event.key === " " && input.readOnly) {
+      event.preventDefault();
+      showMenu(field);
+    }
+  };
 }
 
 function buildFields() {
@@ -115,30 +173,11 @@ function buildFields() {
       }
       showMenu(field, input.value);
     });
-    input.onclick = () => opened === field ? closeMenu() : showMenu(field);
-    arrow.onmousedown = e => e.preventDefault();
-    arrow.onclick = () => {
-      input.focus();
-      opened === field ? closeMenu() : showMenu(field);
-    };
-    input.onkeydown = event => {
-      if (event.isComposing) return;
-      if (["ArrowDown", "ArrowUp"].includes(event.key)) {
-        event.preventDefault();
-        if (opened !== field) showMenu(field);
-        highlight(highlighted + (event.key === "ArrowDown" ? 1 : -1));
-      } else if (event.key === "Enter" && opened === field) {
-        event.preventDefault();
-        const item = $(field + "-menu").children[highlighted];
-        if (item) item.click();
-        else closeMenu();
-      } else if (event.key === "Escape" || event.key === "Tab") closeMenu();
-      else if (event.key === " " && input.readOnly) {
-        event.preventDefault();
-        showMenu(field);
-      }
-    };
+    bindMenu(field, arrow);
   }
+  bindMenu("result-filter");
+  window.addEventListener("resize", placeMenu);
+  window.addEventListener("scroll", placeMenu, {passive:true});
   document.addEventListener("pointerdown", ev => { if (!ev.target.closest(".field")) closeMenu(); });
   $("note-switch").onchange = () => {
     const show = $("note-switch").checked;
@@ -158,7 +197,7 @@ function applyOptions(data, source) {
   const count = directory.models.length;
   text("catalog-status", source === "server" ? "LLMPK · " + count + " 个模型" :
     count ? "本地目录 · " + count + " 个模型" : source === "loading" ? "正在同步模型目录" : "离线 · 支持手动输入");
-  if (opened) showMenu(opened);
+  if (opened && opened !== "result-filter") showMenu(opened);
 }
 
 function readFields() {

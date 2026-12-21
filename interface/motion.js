@@ -7,7 +7,7 @@
 //   PK.motion.view(更新函数, 选项)       页面级切换（页签、评论区换视图），用浏览器的 View Transitions 推镜头
 //   PK.motion.count(元素, 数值, 格式化)  数字滚动到新值
 //   PK.motion.close(弹窗)               关闭弹窗：从哪个按钮 / 卡片长出来的，就缩回哪里去
-//   弹窗打开时自动从刚点的按钮 / 卡片里长出来（挂在 showModal 上，调用处不用改）。
+//   PK.motion.open(弹窗)                从按钮或卡片位置展开详情，正文保持原有布局。
 PK.motion = (() => {
   const SPRING = "cubic-bezier(.34, 1.26, .64, 1)";    // 带一点回弹
   const OUT = "cubic-bezier(.16, 1, .3, 1)";            // 快起慢停
@@ -239,240 +239,116 @@ PK.motion = (() => {
     el.motionFrame = requestAnimationFrame(step);
   }
 
-  /* ===== 弹窗：从按钮 / 卡片里长出来，关的时候缩回去 ===== */
-  let trigger = null;      // 最近一次点到的按钮 / 卡片
-  document.addEventListener("click", event => {
-    const el = event.target.closest?.("button, a, label, [role='button'], .rank-row");
-    trigger = el ? { el, time: performance.now() } : null;
-  }, true);
+  /* ===== 弹窗：卡片外框伸展，文字保持各自的行高和换行 ===== */
   const dialogs = new WeakMap();
-  const boundDialogs = new WeakSet();
-  const onScreen = r => r && r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
-  const sourceTransform = (from, to) => `translate(${from.left + from.width / 2 - to.left - to.width / 2}px, ${from.top + from.height / 2 - to.top - to.height / 2}px) scale(${from.width / to.width}, ${from.height / to.height})`;
-  const transparentShadow = "0 0 0 rgb(0 0 0 / 0)";
-  function sourceRadius(source, from, rect) {
-    const style = getComputedStyle(source), sx = from.width / rect.width, sy = from.height / rect.height;
-    const horizontal = [], vertical = [];
-    for (const corner of ["TopLeft", "TopRight", "BottomRight", "BottomLeft"]) {
-      const values = style[`border${corner}Radius`].split(/\s+/);
-      const pixels = (value, size) => value.endsWith("%") ? parseFloat(value) * size / 100 : parseFloat(value) || 0;
-      horizontal.push(`${pixels(values[0], from.width) / sx}px`);
-      vertical.push(`${pixels(values[1] || values[0], from.height) / sy}px`);
-    }
-    return `${horizontal.join(" ")} / ${vertical.join(" ")}`;
-  }
-  const native = HTMLDialogElement.prototype.showModal;
-  const nativeClose = HTMLDialogElement.prototype.close;
-  function discardContent(state) {
-    if (!state?.content) return;
-    state.content.effects.forEach(effect => effect.cancel());
-    state.content.layer.remove();
-    state.content.shared.forEach(item => { item.visual.remove(); item.targetVisual.remove(); });
-    state.content = null;
-  }
-  function snapshot(element) {
-    const copy = element.cloneNode(true);
-    copy.removeAttribute("id");
-    copy.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
-    copy.classList.remove("entering", "motion-ghost");
-    copy.style.animation = "none";
-    copy.style.transition = "none";
-    copy.style.boxShadow = "none";
-    copy.style.outline = "none";
-    copy.setAttribute("aria-hidden", "true");
-    copy.inert = true;
-    return copy;
-  }
-  function createContent(dialog, source, from, rect) {
-    const children = [...dialog.children];
-    const layer = document.createElement("div");
-    layer.className = "dialog-morph-source";
-    Object.assign(layer.style, { top: `${dialog.scrollTop}px`, left: `${dialog.scrollLeft}px`,
-      width: `${rect.width}px`, height: `${rect.height}px` });
-    layer.setAttribute("aria-hidden", "true");
-    layer.inert = true;
-    const copy = snapshot(source), sx = rect.width / from.width, sy = rect.height / from.height;
-    Object.assign(copy.style, { position: "absolute", left: "0", top: "0", margin: "0", maxWidth: "none",
-      width: `${from.width}px`, height: `${from.height}px`, transformOrigin: "0 0", transform: `scale(${sx}, ${sy})` });
-    layer.append(copy);
-    const shared = [];
-    const pairs = [
-      [".model-name strong", "#detail-content h3"],
-      [".final-score", "#detail-content .detail-scores > div:last-child strong"],
-    ];
-    if (!source.querySelector(".model-name strong")) pairs.push(["span", ".dialog-head h2"]);
-    const lineBox = (element, box) => {
-      const height = parseFloat(getComputedStyle(element).lineHeight) || box.height;
-      return { left: box.left, top: box.top + (box.height - height) / 2, width: box.width, height };
-    };
-    const textVisual = (sample, box, text) => {
-      const visual = document.createElement("span"), style = getComputedStyle(sample);
-      visual.textContent = text;
-      visual.setAttribute("aria-hidden", "true");
-      visual.inert = true;
-      visual.className = "dialog-morph-shared";
-      for (const name of ["font-family", "font-size", "font-weight", "font-style", "line-height", "letter-spacing", "color", "text-align"])
-        visual.style.setProperty(name, style.getPropertyValue(name));
-      Object.assign(visual.style, { left: "0", top: "0", margin: "0", padding: "0", minWidth: "0", minHeight: "0",
-        width: `${box.width}px`, height: `${box.height}px`, whiteSpace: "nowrap", maxWidth: "none", transformOrigin: "0 0" });
-      return visual;
-    };
-    for (const [selector, destination] of pairs) {
-      const start = source.querySelector(selector), target = dialog.querySelector(destination), twin = copy.querySelector(selector);
-      if (!start || !target || !twin) continue;
-      const textBounds = element => {
-        const node = [...element.childNodes].find(item => item.nodeType === Node.TEXT_NODE && item.textContent.trim());
-        const range = document.createRange();
-        range.selectNodeContents(node || element);
-        return { rect: range.getBoundingClientRect(), text: (node || element).textContent.trim() };
-      };
-      const first = textBounds(start), last = textBounds(target);
-      const a = lineBox(start, first.rect), b = lineBox(target, last.rect);
-      if (!a.width || !a.height || !b.width || !b.height) continue;
-      const visual = textVisual(start, a, first.text), targetVisual = textVisual(target, b, last.text);
-      const fromTransform = `translate(${(a.left - from.left) * sx + dialog.scrollLeft}px, ${(a.top - from.top) * sy + dialog.scrollTop}px) scale(${sx}, ${sy})`;
-      const toTransform = `translate(${b.left - rect.left + dialog.scrollLeft}px, ${b.top - rect.top + dialog.scrollTop}px) scale(${b.width / a.width}, ${b.height / a.height})`;
-      const targetFromTransform = `translate(${(a.left - from.left) * sx + dialog.scrollLeft}px, ${(a.top - from.top) * sy + dialog.scrollTop}px) scale(${sx * a.width / b.width}, ${sy * a.height / b.height})`;
-      const targetToTransform = `translate(${b.left - rect.left + dialog.scrollLeft}px, ${b.top - rect.top + dialog.scrollTop}px) scale(1)`;
-      const twinText = [...twin.childNodes].find(item => item.nodeType === Node.TEXT_NODE && item.textContent.trim());
-      if (twinText) {
-        const hidden = document.createElement("span");
-        hidden.textContent = twinText.textContent;
-        hidden.style.visibility = "hidden";
-        twinText.replaceWith(hidden);
-      } else twin.style.visibility = "hidden";
-      shared.push({ visual, targetVisual, target, fromTransform, toTransform, targetFromTransform, targetToTransform,
-        fromColor: getComputedStyle(start).color, toColor: getComputedStyle(target).color });
-    }
-    dialog.append(layer, ...shared.flatMap(item => [item.visual, item.targetVisual]));
-    return { children, layer, shared, effects: [] };
-  }
-  function animateContent(state, closing, options) {
-    const content = state.content;
-    if (!content) return;
-    const previous = content.effects;
-    const opacity = element => getComputedStyle(element).opacity;
-    const initial = new Map();
-    if (closing && previous.length) {
-      for (const element of [...content.children, content.layer, ...content.shared.flatMap(item => [item.visual, item.targetVisual, item.target])])
-        initial.set(element, { opacity: opacity(element), transform: getComputedStyle(element).transform, color: getComputedStyle(element).color });
-    }
-    previous.forEach(effect => effect.cancel());
-    content.effects = [];
-    const animate = (element, frames) => content.effects.push(element.animate(frames, options));
-    const fade = (element, start, end, wait, finish) => animate(element, [
-      { opacity: start, offset: 0 }, { opacity: start, offset: wait },
-      { opacity: end, offset: finish }, { opacity: end, offset: 1 },
-    ]);
-    fade(content.layer, initial.get(content.layer)?.opacity ?? (closing ? 0 : 1), closing ? 1 : 0, .15, .65);
-    for (const child of content.children)
-      fade(child, initial.get(child)?.opacity ?? (closing ? 1 : 0), closing ? 0 : 1, .15, .65);
-    for (const item of content.shared) {
-      animate(item.visual, [
-        { transform: initial.get(item.visual)?.transform ?? (closing ? item.toTransform : item.fromTransform),
-          color: initial.get(item.visual)?.color ?? (closing ? item.toColor : item.fromColor) },
-        { transform: closing ? item.fromTransform : item.toTransform, color: closing ? item.fromColor : item.toColor },
-      ]);
-      animate(item.targetVisual, [
-        { transform: initial.get(item.targetVisual)?.transform ?? (closing ? item.targetToTransform : item.targetFromTransform),
-          color: initial.get(item.targetVisual)?.color ?? (closing ? item.toColor : item.fromColor) },
-        { transform: closing ? item.targetFromTransform : item.targetToTransform, color: closing ? item.fromColor : item.toColor },
-      ]);
-      fade(item.visual, initial.get(item.visual)?.opacity ?? (closing ? 0 : 1), closing ? 1 : 0, .15, .65);
-      fade(item.targetVisual, initial.get(item.targetVisual)?.opacity ?? (closing ? 1 : 0), closing ? 0 : 1, .15, .65);
-      if (closing) fade(item.target, initial.get(item.target)?.opacity ?? 0, 0, .15, .65);
-      else {
-        animate(item.targetVisual, [{ opacity: 0, offset: 0 }, { opacity: 0, offset: .15 },
-          { opacity: 1, offset: .65 }, { opacity: 1, offset: .85 }, { opacity: 0, offset: 1 }]);
-        animate(item.target, [{ opacity: 0, offset: 0 }, { opacity: 0, offset: .85 }, { opacity: 1, offset: 1 }]);
-      }
-    }
-  }
-  function clearDialog(dialog) {
-    const state = dialogs.get(dialog);
-    dialogs.delete(dialog);
-    state?.animation?.cancel();
-    discardContent(state);
+  const visible = rect => rect && rect.width && rect.height && rect.bottom > 0 &&
+    rect.top < innerHeight && rect.right > 0 && rect.left < innerWidth;
+
+  function clearFlight(dialog, state) {
+    for (const animation of state.effects) animation.cancel();
+    state.effects = [];
+    state.surface?.remove();
+    state.surface = null;
     dialog.classList.remove("morph", "shrinking");
-    dialog.motionFrom = null;
-  }
-  function bindDialog(dialog) {
-    if (boundDialogs.has(dialog)) return;
-    boundDialogs.add(dialog);
-    dialog.addEventListener("close", () => { if (!dialog.open) clearDialog(dialog); });
-    dialog.addEventListener("cancel", event => {
-      if (event.defaultPrevented) return;
-      event.preventDefault();
-      close(dialog);
-    });
-  }
-  HTMLDialogElement.prototype.showModal = function showModal() {
-    const recent = trigger && performance.now() - trigger.time < 1500 ? trigger.el : null;
-    trigger = null;
-    bindDialog(this);
-    if (this.open) return native.call(this);
-    clearDialog(this);
-    if (reduced()) return native.call(this);
-    const source = recent && recent.isConnected && !this.contains(recent) ? recent : null;
-    const from = source?.getBoundingClientRect();
-    this.classList.add("morph");
-    native.call(this);
-    const rect = this.getBoundingClientRect(), style = getComputedStyle(this);
-    const state = { source: onScreen(from) ? source : null, rect, closing: false, animation: null, content: null };
-    if (state.source) state.content = createContent(this, source, from, rect);
-    dialogs.set(this, state);
-    this.motionFrom = state.source;
-    const options = { duration: state.source ? 560 : 340, easing: OUT, fill: "both" };
-    animateContent(state, false, options);
-    state.animation = this.animate([
-      { transform: state.source ? sourceTransform(from, rect) : "translateY(16px) scale(.96)", opacity: state.source ? 1 : 0,
-        borderRadius: state.source ? sourceRadius(source, from, rect) : style.borderRadius,
-        boxShadow: state.source ? transparentShadow : style.boxShadow },
-      { transform: "none", opacity: 1, borderRadius: style.borderRadius, boxShadow: style.boxShadow },
-    ], options);
-    finished(state.animation, () => {
-      if (dialogs.get(this) !== state || state.closing) return;
-      state.animation.cancel();
-      state.animation = null;
-      discardContent(state);
-      this.classList.remove("morph");
-    });
-  };
-  function close(dialog) {
-    if (!dialog?.open) return;
-    const previous = dialogs.get(dialog);
-    if (previous?.closing) return;
-    if (reduced()) {
-      nativeClose.call(dialog);
-      clearDialog(dialog);
-      return;
-    }
-    const style = getComputedStyle(dialog);
-    const initial = { transform: style.transform, opacity: style.opacity,
-      borderRadius: style.borderRadius, boxShadow: style.boxShadow };
-    const rect = previous?.animation ? previous.rect : dialog.getBoundingClientRect();
-    const source = previous?.source;
-    const target = source?.isConnected ? source.getBoundingClientRect() : null;
-    const returning = onScreen(target);
-    const state = { source, rect, closing: true, animation: null, content: previous?.content ?? null };
-    if (returning && !state.content) state.content = createContent(dialog, source, target, rect);
-    const options = { duration: returning ? 420 : 200, delay: returning ? 60 : 0,
-      easing: returning ? "cubic-bezier(.45, 0, .15, 1)" : IN, fill: "both" };
-    animateContent(state, true, options);
-    dialogs.set(dialog, state);
-    previous?.animation?.cancel();
-    dialog.classList.add("morph", "shrinking");
-    state.animation = dialog.animate([
-      initial,
-      { transform: returning ? sourceTransform(target, rect) : "translateY(12px) scale(.96)", opacity: returning ? 1 : 0,
-        borderRadius: returning ? sourceRadius(source, target, rect) : style.borderRadius, boxShadow: transparentShadow },
-    ], options);
-    finished(state.animation, () => {
-      if (dialogs.get(dialog) !== state || !dialog.open) return;
-      nativeClose.call(dialog);
-      clearDialog(dialog);
-    });
   }
 
-  return { reduced, list, pill, ink, view, count, close, SPRING, OUT, IN };
+  function flight(dialog, state) {
+    const { source, closing } = state;
+    const from = source?.isConnected ? source.getBoundingClientRect() : null;
+    const anchored = visible(from);
+    const rect = dialog.getBoundingClientRect();
+    const timing = {
+      duration: anchored ? (closing ? 370 : 420) : (closing ? 170 : 240),
+      direction: closing ? "reverse" : "normal", fill: "both",
+      easing: closing ? "cubic-bezier(.72,0,.7,1)" : "cubic-bezier(.25,0,.25,1)"
+    };
+    const play = (element, frames) => state.effects.push(element.animate(frames, timing));
+    if (!anchored) {
+      play(dialog, [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }]);
+    } else {
+      // 只改变空白底板的边界。原始行、明细和标题不放进会变形的容器。
+      const style = getComputedStyle(dialog);
+      const surface = document.createElement("div");
+      surface.className = "dialog-surface";
+      surface.setAttribute("aria-hidden", "true");
+      surface.style.background = style.backgroundColor;
+      const frame = (r, radius, shadow) => ({
+        left: r.left + "px", top: r.top + "px", width: r.width + "px",
+        height: r.height + "px", borderRadius: radius, boxShadow: shadow
+      });
+      const start = frame(from, getComputedStyle(source).borderRadius, "0 0 0 rgb(0 0 0 / 0)");
+      const end = frame(rect, style.borderRadius, style.boxShadow);
+      const title = dialog.querySelector("#dialog-title");
+      const history = source.classList.contains("history-row");
+      const name = history && source.querySelector("strong");
+      const shared = name && title && name.textContent === title.textContent &&
+        name.getClientRects().length === 1 && title.offsetHeight < 1.8 * parseFloat(getComputedStyle(title).fontSize);
+      const content = shared ? [dialog.querySelector("#dismiss")] : [dialog.querySelector(".dialog-header")];
+      content.push(dialog.querySelector("#dialog-content"), dialog.querySelector("#dialog-actions"));
+      state.surface = surface;
+      dialog.prepend(surface);
+      dialog.classList.add("morph");
+      play(surface, [start, end]);
+      play(surface, [{ opacity: 0 }, { opacity: 1, offset: .26 }, { opacity: 1 }]);
+      // 行内说明、时间、分数在原位置显现，收尾无需切换到另一份文字。
+      if (history) {
+        for (const item of source.querySelectorAll(shared ? ":scope > span:not(.flex), .flex small" : ":scope > span")) {
+          play(item, [{ opacity: 1 }, { opacity: 0, offset: .14 },
+            { opacity: 0, offset: .52 }, { opacity: 1 }]);
+        }
+      }
+      if (shared) {
+        const a = name.getBoundingClientRect(), b = title.getBoundingClientRect();
+        const scale = parseFloat(getComputedStyle(name).fontSize) / parseFloat(getComputedStyle(title).fontSize);
+        const dx = a.left - b.left, dy = a.top + a.height / 2 - b.top - b.height / 2;
+        const atName = "translate(" + dx + "px," + dy + "px) scale(" + scale + ")";
+        play(name, [{ opacity: 1 }, { opacity: 0, offset: .06 },
+          { opacity: 0, offset: .62 }, { opacity: 1 }]);
+        play(title, [{ opacity: 0, transform: atName }, { opacity: 1, transform: atName, offset: .06 },
+          { opacity: 1, transform: "none" }]);
+      }
+      // 正文按原尺寸排版，在伸缩中的卡片边界内渐显，底部操作不会跑到卡片外。
+      for (const child of content) {
+        const box = child.getBoundingClientRect();
+        const clip = bounds => "inset(" + [bounds.top - box.top, box.right - bounds.right,
+          box.bottom - bounds.bottom, bounds.left - box.left].map(n => (n + 6) + "px").join(" ") + " round 16px)";
+        play(child, [{ clipPath: clip(from) }, { clipPath: clip(rect) }]);
+        play(child, [{ opacity: 0 }, { opacity: 0, offset: .56 }, { opacity: 1 }]);
+      }
+    }
+    state.effects[0].onfinish = () => {
+      if (dialogs.get(dialog) !== state) return;
+      clearFlight(dialog, state);
+      if (state.closing) dialog.close();
+    };
+  }
+
+  function open(dialog) {
+    const previous = dialogs.get(dialog);
+    if (previous) clearFlight(dialog, previous);
+    const source = document.activeElement?.closest("button, [role='button']");
+    const state = { source, closing: false, effects: [] };
+    dialogs.set(dialog, state);
+    dialog.oncancel = event => { event.preventDefault(); close(dialog); };
+    dialog.showModal();
+    if (!reduced()) flight(dialog, state);
+  }
+
+  function close(dialog) {
+    if (!dialog?.open) return;
+    const state = dialogs.get(dialog);
+    if (state?.closing) return;
+    if (reduced() || !state) {
+      if (state) clearFlight(dialog, state);
+      dialog.close();
+      return;
+    }
+    state.closing = true;
+    dialog.classList.add("shrinking");
+    // 用户在展开途中按返回，沿当前帧直接倒放，避免从完整尺寸重新起步。
+    if (state.effects.length) state.effects.forEach(animation => animation.reverse());
+    else flight(dialog, state);
+  }
+
+  return { reduced, list, pill, ink, view, count, open, close, SPRING, OUT, IN };
 })();

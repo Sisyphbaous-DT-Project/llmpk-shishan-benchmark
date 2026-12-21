@@ -90,7 +90,10 @@
             <button class="filter" data-level="压轴">压轴</button>
           </div>
           <span class="flex"></span>
-          <select id="result-filter" aria-label="按结果筛选"><option value="">全部结果</option><option value="passed">通过</option><option value="failed">未通过</option><option value="running">检查中</option><option value="pending">待检查</option><option value="error">异常或停止</option></select>
+          <div class="field result-field">
+            <button type="button" class="control" id="result-filter" role="combobox" aria-label="按结果筛选" aria-expanded="false" aria-controls="result-filter-menu"><span id="result-label">全部结果</span><i data-lucide="chevron-down"></i></button>
+            <div hidden class="menu" role="listbox" aria-label="按结果筛选" id="result-filter-menu"></div>
+          </div>
           <label class="search"><i data-lucide="search"></i><input type="search" id="search" aria-label="查找题目" placeholder="题号或现象"></label>
         </div>
         <div class="case heading"><span>题号</span><span>难度</span><span>功能现象</span><span>分值</span><span>结果</span><span></span></div>

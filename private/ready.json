@@ -4,18 +4,19 @@
   "regression": "8022e324e9244e5a3d9cb2398f40853e7e8a066874ba085a921c835fe18254b9",
   "sources": {
     "app.py": "a3ab7169acda0753566851da58bdd4e6962c2730d0fee6ca904e801a7ccfb9ac",
-    "desktop/build.ps1": "157d127c14909e6267565c950168e12e4e0b6ef54ea0d0ab3aff58a5ec6a391d",
-    "desktop/Window.cs": "e8e031fe0c59b5501acc2b7e25bf6deff6d13007856623a614b1300ffbc0e748",
+    "desktop/AstrNa.ico": "22fe40265b80d1d1ce4eff26398cb5840e172d07e9a41d3a0e77d9ab7a5f146c",
+    "desktop/build.ps1": "e09d62a0f019bf16a65ec45515c238e2b0cdaa76cce4a11b768c94936e10339c",
+    "desktop/Window.cs": "2f52e59180952c98a8e80ab62a629f6a9f8c1184052409433bba2efd6aecc49d",
     "grading.py": "77ddfa2895e363149b61f27cdc56a66cc015d3ba8334d9ddc2b2d56c5622c800",
-    "interface/catalog.js": "b3615dad1f7996434e0aa5daf4b92e6e84f6ad352b460d5c5232116f6579328f",
-    "interface/examiner.css": "d6a86b4d4b4113cb4d32968ecdc114899a5972cb753beb5174e06525e9b57de1",
-    "interface/index.html": "40559beaa463623211765b63e4f7aaf743ab047081a543beb25a5088108aad47",
+    "interface/catalog.js": "ad4ca175924b5b93b040aea50327e6514a365f3f9eee4125a8afe58b6e1f05b7",
+    "interface/examiner.css": "5fb22783a4581153bbe2d39d05e556857ed700f5cadd8bb712714650fecbff9e",
+    "interface/index.html": "f172572cbde58126b9d0174b9798116b0856dae2651c0cfa6f5d859d362bdb28",
     "interface/llmpk.css": "b23631f51d3caa7108e7ba187161c55db9a67724608307a0edee00a810d67541",
     "interface/LUCIDE-LICENSE.txt": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
     "interface/lucide.min.js": "3411692820cb8d47543f69496aa25fd603a358f4498046f41c508a5a3342210e",
-    "interface/main.js": "12597bfb0db14343bf67db04999ea6cd118af2b298401fd7829ee8338a7372e2",
-    "interface/motion.css": "482577cf2d447da317c3852dd73a8c9e8edadf0d05cd75dd54fac9c8bddfbf00",
-    "interface/motion.js": "98e2a3d9282cc6fb91396070fbce6fb9343582ec68665aa41d7afe761e27a0a7",
+    "interface/main.js": "c864924e5fd46c6fd69427c97e6f52fda663389fe5e0e96cb0a79267d413cbb9",
+    "interface/motion.css": "247c04f036785796adccfc1f0b1e091736bbe8c4a6a302b0ff68e11be0f873b6",
+    "interface/motion.js": "269c2af4730bdd7d5e8a9ec5349a3f47db88c291644cc30767c50e2d95607da3",
     "interface/results.js": "2c98d9045939fa1aff6d2d7113c862ce7afc4942536bdc9b09b211aafb87e71e",
     "manifest.py": "c5b4684ddb95ffba9f95dbef45cef5804df342f3f974d154cdda3751438b3429",
     "options.py": "878f6501e389f9f8dcd2256ad7dbace7251c9324d8be1f66a5b5d30015515c20",
@@ -112,7 +113,7 @@
     "private/worker.py": "68e78c82c34b882eea83f2e5bd9657ec1995fbc24b38b49324078b937bd60604",
     "prompt.py": "7c3d35e7cb0ed88246397d3f81b52baaf7898580da2da3566e268b8cb38d529b",
     "report_upload.py": "a85b062bed4d830065a338e19e05198a3d71199c31c6ec095edd187f86a84e59",
-    "runtime/desktop/Examiner.exe": "d178748ca91ff6b76166fa439410b0e412f59cdf87fae1d60e99e788d14df361",
+    "runtime/desktop/Examiner.exe": "0020f237bb1c50c5f3f24c7ef8cc5ed356619e4cc44b402c1fd884f2d275caa7",
     "runtime/desktop/LICENSE.txt": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55",
     "runtime/desktop/Microsoft.Web.WebView2.Core.dll": "e0d7ce1a7cd11f5ba3ca15986eef8fee405b40b72aa69d0fa98030baa910b9e7",
     "runtime/desktop/Microsoft.Web.WebView2.WinForms.dll": "8427511721a4cb7ada8d0e4466a46ef34106a20f9dfdf51f3ff0b12d969ec494",
@@ -129,7 +130,7 @@
   },
   "binding": {
     "revision": "3.0.0",
-    "source": "1291efbc52e73a8e942606228be9cb4654e29b57a414f6d6078bf793158c4029",
+    "source": "5d4a52945b5b803fa006dd24135f6d12cbedac4d871b9f48c6f9024be0625838",
     "paper": "97020cd60f7172be54aab50be4d2d1c8ea727c79d2c3510cfd2ccdae33b35cd0",
     "reference": "13ddb1b132baa807ee09b2b976784f8656a1711c5884a41a77664e2a1efbe041",
     "host": "1a45a5a61de021a9ea6abe72a5f550ea9bbd5e8db791d086befe5ef2cb2ab90b",
@@ -137,10 +138,10 @@
     "regression": "8022e324e9244e5a3d9cb2398f40853e7e8a066874ba085a921c835fe18254b9"
   },
   "evidence": {
-    "catalog": "381ef20a02957efbcd3c113d6234cf67eee3bdae0ac1cb41e564f275387c5a8f",
-    "coupling": "b7b7786d26e785610f1ab6a58838ba10db64352e599871665e103b4e0dd4265e",
-    "regression": "e9d0d88078eafac32ed365a5adc8421a33e6a2c4a6b4cdc4ab30beb4cffef999",
-    "fairness": "4c3bcb2ea0cfac2589852e22f2160da43fd850f27bfc8dfdd6167a8c81903a55",
-    "portable": "aa831ac4956a02a108fc6c7710bd8499a1cfbda682691f856321e7e11787c18c"
+    "catalog": "1ff16d38595320c5065645028a6d1e787edb2779b5203f99513969a197e3d00c",
+    "coupling": "83db22c66b725b4e50f3c56dcaf41ce02bba79bc56eed5ef2db4735dd27beab0",
+    "regression": "427610c1c23ca655223ea01de9b92a952914952e87d30648162077304708200d",
+    "fairness": "45e176bc72d75ef6bcab55a7aba4a44f7b5505ba8e8cbcef757afb4d8afcaa2d",
+    "portable": "22610404366a2883d0fbf824a5d1a2f51f912574e80142acdc99dbaa2a1ae321"
   }
 }

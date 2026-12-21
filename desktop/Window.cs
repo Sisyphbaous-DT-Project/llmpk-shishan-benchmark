@@ -188,7 +188,8 @@ internal sealed class Examiner : Form
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
         bool smoke = Array.IndexOf(args, "--verify") >= 0;
-        using (var window = new Examiner(smoke)) {
+        using (var icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath))
+        using (var window = new Examiner(smoke) { Icon = icon }) {
             if (smoke) {
                 // 仅验证本地渲染与进程通信，不显示窗口，也不访问 LLMPK。
                 var handle = window.Handle;

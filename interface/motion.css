@@ -14,13 +14,17 @@
 .motion-ink { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; }
 .motion-ghost { pointer-events: none !important; }
 
-/* ===== 弹窗：固定内容布局，整张窗口一起展开与收回 ===== */
-.dialog[open]::backdrop { animation: backdrop-in .32s ease; transition: opacity .42s ease .06s; }
-.dialog.morph { overflow: hidden !important; outline: none; transition: none !important; transform-origin: center; will-change: transform, opacity; }
-.dialog-morph-source { position: absolute; z-index: 4; pointer-events: none; overflow: hidden; border-radius: inherit; }
-.dialog .dialog-morph-shared { position: absolute; z-index: 5; pointer-events: none; overflow: visible; }
+/* 弹窗底板独立伸展，标题等比移动，列表保持原有排版。 */
+.dialog[open]::backdrop { animation: backdrop-in .26s ease; transition: opacity .31s ease; }
+.dialog.morph { overflow: visible; outline: none; background: transparent; box-shadow: none; }
+.dialog-surface { position: fixed; z-index: -1; pointer-events: none; }
+.dialog.morph #dialog-title { transform-origin: left center; }
+.history-row { transition: background-color .16s ease; }
 .dialog.shrinking { pointer-events: none; }
 .dialog.shrinking::backdrop { animation: none; opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open]::backdrop { animation: none; transition: none; }
+}
 
 /* ===== 按压和悬停：按下去轻轻一缩，松手弹回；榜单卡片悬停微微浮起 ===== */
 :is(.text-button, .primary-button, .secondary-button, .danger-button, .icon-button, .provider-chip, .version-chip):active:not(:disabled) { scale: .95; }
