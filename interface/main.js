@@ -188,8 +188,9 @@ function started(event) {
   reportName = event.name + ".json";
   archived = false;
   rCount = 0;
+  rTotal = 20;
   runTitle = description(event.metadata);
-  for (const c of cases) { c.status = "pending"; delete c.detail; delete c.duration; }
+  cases = currentCatalog.map(c => ({...c,status:"pending"}));
   chosenLevel = $("search").value = "";
   setResultFilter("");
   $("log-output").replaceChildren();
@@ -227,7 +228,8 @@ function receive(event) {
       $("start").disabled = !enabled;
       $("folder").value = promptFolder = event.folder;
       text("prompt-text",event.prompt);
-      cases = event.catalog.map(c => ({...c,status:"pending"}));
+      currentCatalog = event.catalog;
+      cases = currentCatalog.map(c => ({...c,status:"pending"}));
       applyOptions(event.options,"loading");
       for (const key of Object.keys(fields)) $(key).value = event.values[key] || "";
       $("gray").checked = Boolean(event.values.gray);

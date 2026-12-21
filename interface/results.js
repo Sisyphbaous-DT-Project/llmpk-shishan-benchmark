@@ -3,7 +3,7 @@
 const states = {pending:"待检查", running:"检查中", passed:"通过", failed:"未通过", error:"执行异常",
                 cancelled:"已停止", skipped:"未完成"};
 const levels = {简单:"easy", 中等:"medium", 困难:"hard", 压轴:"boss"};
-let cases = [], chosenLevel = "", report = null, reportName = "", active = false;
+let cases = [], currentCatalog = [], chosenLevel = "", report = null, reportName = "", active = false;
 let timer = 0, began = 0, archived = false;
 let qCount = 0, rCount = 0, rTotal = 20;
 let runTitle = "";
@@ -56,15 +56,22 @@ function progress(id, value, total) {
 
 function stats() {
   const passed = cases.filter(c => c.status === "passed");
-  const count = cases.filter(c => !["pending","running","cancelled"].includes(c.status)).length;
-  const points = passed.reduce((sum, c) => sum+c.points, 0);
   const data = report?.summary;
+  const count = data?.completed ?? cases.filter(c => !["pending","running","cancelled"].includes(c.status)).length;
+  const points = data?.points ?? passed.reduce((sum, c) => sum+c.points, 0);
+  const maximum = data?.maximum ?? 127;
+  const legacy = Boolean(report?.legacy);
   const complete = report?.complete === true;
+  $("current-meta").hidden = legacy;
+  $("legacy-meta").hidden = !legacy;
+  if (legacy) text("legacy-meta","历史报告 · " + cases.length + " 题 · " + rTotal + " 项回归 · 规则 " + report.grading_revision);
   text("passed", "通过 " + passed.length + " / " + cases.length);
+  text("maximum", " / " + maximum);
   score("points", points, v => String(Math.round(v)));
-  score("raw", data?.raw_score_100 ?? (count ? points * 100 / 127 : null), v => v.toFixed(2));
+  score("raw", data?.raw_score_100 ?? data?.score_100 ?? (count ? points * 100 / maximum : null), v => v.toFixed(2));
   score("final", complete ? data.score_100 : null, v => v.toFixed(2));
-  score("penalty", complete ? data.regression_penalty : null, v => (v ? "−" : "") + v.toFixed(2));
+  score("penalty", complete ? data.regression_penalty ?? null : null, v => (v ? "−" : "") + v.toFixed(2));
+  $("deduct").querySelector("small").textContent = legacy && !("regression_penalty" in data) ? "旧规则 · 查看明细" : "查看明细";
   $("penalty").classList.toggle("error", complete && Number(data.regression_penalty) > 0);
   $("breakdown").replaceChildren(...Object.keys(levels).map(k =>
     make("span","",k + " " + passed.filter(c => c.difficulty === k).length + "/" + cases.filter(c => c.difficulty === k).length)));
@@ -72,7 +79,7 @@ function stats() {
   progress("q-progress", count, cases.length);
   text("q-count", count + " / " + cases.length + " 题");
   progress("r-progress", rCount, rTotal);
-  text("r-count", rCount + " / " + rTotal + " 组");
+  text("r-count", rCount + " / " + rTotal + (legacy ? " 项" : " 组"));
   $("export").disabled = !report;
   updateRows();
 }
@@ -81,7 +88,7 @@ function inspectCase(c) {
   const content = make("div");
   content.append(make("span","tag " + levels[c.difficulty], c.difficulty + " · " + c.points + " 分"),
                  make("p","",c.title));
-  const status = states[c.status] + (c.duration != null ? " · " + c.duration.toFixed(2) + " 秒" : "");
+  const status = states[c.status] + (Number.isFinite(c.duration) ? " · " + c.duration.toFixed(2) + " 秒" : "");
   content.append(make("p","muted",status));
   if (c.detail) content.append(make("pre","",c.detail));
   modal("第 " + c.id + " 题",content);
@@ -91,14 +98,22 @@ function deductions() {
   if (!report) return toast("请先完成阅卷或打开历史报告");
   const regression = report.regression;
   const content = make("div"), failures = regression.tests.filter(t => t.status === "failed");
-  if (!report.complete) content.append(make("p","error","回归未完整执行，未计算正式扣分。"));
-  else content.append(make("p","","检查 " + regression.tests.length + " 项，未通过 " + failures.length +
-    " 项。失败权重 " + regression.failed_weight + " / " + regression.total_weight + "，合计扣 " + regression.penalty_100 + " 分。"));
+  const weighted = regression.total_weight > 0 && regression.failed_weight != null;
+  const summary = "检查 " + regression.tests.length + " 项，未通过 " + failures.length + " 项。";
+  if (!report.complete) content.append(make("p","error",summary + "报告未完成，未计算正式扣分。"));
+  else if (!weighted) content.append(make("p","",summary + "该旧版规则没有记录加权扣分，保留当时的成绩。"));
+  else content.append(make("p","",summary + "失败权重 " + regression.failed_weight + " / " +
+    regression.total_weight + "，合计扣 " + report.summary.regression_penalty + " 分。"));
   for (const result of failures) {
     const section = make("section");
-    section.append(make("strong","",result.title), make("small","",result.severity + " · 权重 " + result.weight +
-      (result.timeout ? " · 超时未完成" : "") + (report.complete ? " · 单项约扣 " +
-      (100 * result.weight / regression.total_weight).toFixed(4) + " 分" : "")));
+    const notes = [];
+    if (weighted && result.weight != null) {
+      notes.push(result.severity, "权重 " + result.weight);
+      if (report.complete) notes.push("单项约扣 " + (100 * result.weight / regression.total_weight).toFixed(4) + " 分");
+    }
+    if (result.timeout) notes.push("超时未完成");
+    section.append(make("strong","",result.title));
+    if (notes.length) section.append(make("small","",notes.join(" · ")));
     if (result.detail) section.append(make("pre","",result.detail));
     content.append(section);
   }
@@ -169,8 +184,15 @@ function showLegacy(record) {
   for (const item of failed) detail(item.title + (item.timeout ? " · 超时" : ""),item);
   body.append(make("h3","","逐题结果"));
   for (const c of record.cases) detail([c.id, c.difficulty, c.title, states[c.status]].join(" · "),c);
-  modal(record.model,body,"导出 CSV",()=>send("save_csv",{legacy:true}));
-  $("dialog-actions").firstElementChild.textContent = "返回";
+  let openOnHome = false;
+  modal(record.model,body,"在主页查看",() => { openOnHome = true; },() => {
+    if (openOnHome) send("show_legacy");
+  });
+  const actions = $("dialog-actions");
+  actions.firstElementChild.textContent = "返回";
+  const csv = make("button","secondary-button","导出 CSV");
+  csv.onclick = () => send("save_csv",{legacy:true});
+  actions.insertBefore(csv,actions.lastElementChild);
 }
 
 function renderHistory(records) {
@@ -211,16 +233,23 @@ function drawReport(event) {
   archived = event.history;
   cases = report.cases;
   const done = report.complete;
-  if (done) rCount = rTotal;
-  else if (archived) rCount = new Set(report.regression.tests.map(t => t.node.split("::")[0])).size;
+  if (archived) {
+    chosenLevel = $("search").value = "";
+    setResultFilter("");
+    rTotal = report.legacy ? report.regression.total_tests : 20;
+    rCount = report.legacy ? report.regression.tests.length : done ? rTotal :
+      new Set(report.regression.tests.map(t => t.node.split("::")[0])).size;
+  } else if (done) rCount = rTotal;
   clearInterval(timer);
-  $("time").hidden = false;
-  text("time", Number(report.duration || 0).toFixed(1) + " 秒");
+  $("time").hidden = !Number.isFinite(report.duration);
+  if (!$("time").hidden) text("time", report.duration.toFixed(1) + " 秒");
   runTitle = description(report);
+  if (report.legacy) runTitle += " · 规则 " + report.grading_revision + " · 保留原成绩";
   const error = !done && Object.keys(report.execution_errors || {}).length > 0;
   setStatus(error ? "执行异常" : !done ? "已停止" : archived ? "历史成绩" : "阅卷完成",
             runTitle, done ? "" : "bad");
-  text("guards", done ? (report.no_regression ? "全部通过" : "发现功能退化") : "未完成");
+  text("guards", report.regression.status === "passed" ? "全部通过" :
+    report.regression.status === "failed" ? "发现功能退化" : "未完成");
   text("jobs",done?"已完成":"未完成");
   text("transfer",archived ? when(report.created_at) : done && uploadEnabled ? "等待上传" : "仅保存在本机");
   text("log-status",done ? "已完成" : "未完成");

@@ -63,15 +63,20 @@ def detail(record):
     spec = catalog()
     actual = {row["id"]: row for row in record["cases"]}
     result["cases"] = [{**item, "status": actual.get(item["id"], {}).get("status", "cancelled"),
+                        "duration": actual.get(item["id"], {}).get("duration"),
                         "detail": str(actual.get(item["id"], {}).get("detail") or "")} for item in spec["cases"]]
     old = record["regression"]
     tests = []
     for row in old.get("tests") or []:
         known = spec["tests"].get(row["node"], {})
+        severity = known.get("severity", "")
         tests.append({"node": row["node"], "title": known.get("title", row["node"]),
-                      "severity": known.get("severity", ""), "status": row.get("status"),
+                      "severity": severity, "weight": spec["weights"].get(severity), "status": row.get("status"),
                       "timeout": bool(row.get("timeout")), "detail": str(row.get("detail") or "")})
-    result["regression"] = {"status": old.get("status", "not_run"), "tests": tests}
+    result["regression"] = {"status": old.get("status", "not_run"), "tests": tests,
+                            "total_tests": len(spec["tests"]), "failed_weight": old.get("failed_weight"),
+                            "total_weight": old.get("total_weight"), "penalty_100": old.get("penalty_100")}
+    result["no_regression"] = old.get("status") == "passed"
     return result
 
 

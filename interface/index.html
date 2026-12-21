@@ -34,7 +34,8 @@
     <section id="grade" class="page">
       <div class="page-head">
         <h1>屎山基准<span class="heading-dot">.</span></h1>
-        <span class="meta">AstrBot 4.30.5 <b>·</b> 50 题 <b>·</b> 306 项回归 <b>·</b> 规则 <span data-revision>3.0.0</span></span>
+        <span class="meta" id="current-meta">AstrBot 4.30.5 <b>·</b> 50 题 <b>·</b> 306 项回归 <b>·</b> 规则 <span data-revision>3.0.0</span></span>
+        <span class="meta" id="legacy-meta" hidden></span>
         <span class="flex"></span>
         <button class="text-button copy-prompt"><i data-lucide="copy"></i>复制作答提示词</button>
       </div>
@@ -67,7 +68,7 @@
       </div>
       <div class="scores">
         <div class="card metric final"><span>最终得分<i data-lucide="award"></i></span><strong id="final">—</strong><small> / 100</small></div>
-        <div class="card metric"><span>原始加权分<i data-lucide="layers"></i></span><strong id="points">0</strong><small> / 127</small></div>
+        <div class="card metric"><span>原始加权分<i data-lucide="layers"></i></span><strong id="points">0</strong><small id="maximum"> / 127</small></div>
         <div class="card metric"><span>原始百分制<i data-lucide="chart-no-axes-column"></i></span><strong id="raw">—</strong><small> / 100</small></div>
         <button class="card metric" id="deduct" title="查看回归明细"><span>回归扣分<i data-lucide="arrow-up-right"></i></span><strong id="penalty">—</strong><small>查看明细</small></button>
       </div>

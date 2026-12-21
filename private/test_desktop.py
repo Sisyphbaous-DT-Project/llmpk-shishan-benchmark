@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from app import saved_limits
+from app import Examiner, saved_limits
 from assessment import assess, load_suite, schedule
 from private import legacy_reports
 from manifest import load_manifest, manifest_digest, regression_catalog_digest, validate_report
@@ -109,6 +109,22 @@ class DesktopTests(unittest.TestCase):
             self.assertFalse(list(new.glob("*.json")))
             self.assertEqual(next((new / "legacy").glob("*.json")).read_bytes(), raw)
             self.assertEqual((old / "first.json").read_bytes(), raw)
+            events = []
+            ui = Examiner(lambda kind, **data: events.append((kind, data)), offline=True)
+            ui.open_report(old / "first.json")
+            self.assertIsNone(ui.active)
+            ui.handle({"type": "show_legacy"})
+            self.assertEqual(events[-1][0], "report")
+            self.assertTrue(events[-1][1]["history"])
+            self.assertEqual(len(ui.active["cases"]), 34)
+            self.assertEqual(ui.active["regression"]["total_tests"], 228)
+            other = old / "second.json"
+            other.write_text(json.dumps({**record, "model": "另一个模型"}), encoding="utf8")
+            ui.open_report(other)
+            self.assertNotEqual(ui.active["model"], ui.legacy_active["model"])
+            ui.running = True
+            with self.assertRaises(ValueError):
+                ui.handle({"type": "show_legacy"})
 
     def test_report_and_upload(self):
         questions, guards = load_suite()

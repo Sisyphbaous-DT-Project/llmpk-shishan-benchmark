@@ -294,6 +294,12 @@ class Examiner:
             self.migrate(message["folder"])
         elif kind == "open":
             self.open_report(message["path"])
+        elif kind == "show_legacy":
+            if self.running or not self.legacy_active:
+                raise ValueError("请在阅卷结束后打开旧版报告")
+            # 预览和主页分开保存，查看另一份后按返回仍能导出主页上的报告。
+            self.active = self.legacy_active
+            self.emit("report", report=self.active, name="", history=True)
         elif kind == "export":
             report = self.legacy_active if message.get("legacy") else self.active
             if not report:

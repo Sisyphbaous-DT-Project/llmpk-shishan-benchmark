@@ -67,7 +67,9 @@ def check_catalog(exam, workers):
     for folder in ("〈换成独立试卷解压目录〉", r"D:\LLMPK\卷 3", r"C:\测试\带 空格", r"E:\Test\V3"):
         prompt = build_prompt(folder)
         require(prompt.count(folder) == 1 and prompt.splitlines()[1] == folder, "交卷路径未正确代入")
-        require("不调用子代理" in prompt and "逻辑测试" in prompt, "缺少作答限制")
+        require("不叫子代理，不允许问user" in prompt and
+                prompt.endswith("不要测试，做完直接汇报。\n\n你只能通过通读文件代码上下文来定位问题，不得进行任何的逻辑测试"),
+                "缺少作答限制或末尾提示格式不正确")
         require(not any(q["title"] in prompt for q in questions.values()), "作答提示词泄露题目标题")
     require((ROOT / "作答提示词.txt").read_text("utf8").rstrip() == build_prompt("〈换成独立试卷解压目录〉"),
             "复制用提示词与文本不同")
