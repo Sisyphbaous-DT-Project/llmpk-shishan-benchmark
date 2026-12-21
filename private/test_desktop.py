@@ -1,6 +1,8 @@
 """跨页测试信息、计分调度与上传的边界。全部使用离线样本。"""
 
 import json
+import subprocess
+import sys
 import tempfile
 import threading
 import unittest
@@ -17,6 +19,38 @@ from scoring import assemble
 
 
 class DesktopTests(unittest.TestCase):
+    def test_worker_does_not_inherit_desktop_input(self):
+        # 父进程保留未关闭的命令管道，与桌面桥的工作条件一致。
+        program = """
+import sys, threading
+from pathlib import Path
+import execute
+folder = Path(sys.argv[1])
+execute.HERE = folder
+threading.Thread(target=sys.stdin.buffer.readline).start()
+try:
+    result = execute.execute(folder, folder / 'sample', 'probe', timeout=5)
+    assert result['input']['passed']
+    print('complete', flush=True)
+except Exception:
+    print('failed', flush=True)
+    raise
+"""
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            (root / "sample").mkdir()
+            (root / "worker.py").write_text(
+                'import sys, json\nfrom pathlib import Path\n'
+                'Path(sys.argv[-1]).write_text(json.dumps({"input": {"passed": sys.stdin.read() == ""}}))',
+                encoding="utf8")
+            with subprocess.Popen([sys.executable, "-I", "-B", "-X", "utf8", "-c", program, name],
+                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE) as parent:
+                try:
+                    self.assertEqual(parent.stdout.readline().strip(), b"complete")
+                finally:
+                    parent.stdin.close()
+                self.assertEqual(parent.wait(timeout=8), 0)
+
     def test_catalog_and_inputs(self):
         result = choices({
             "models": [{"name": n, "provider": "示例", "effort": v}

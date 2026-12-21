@@ -19,6 +19,7 @@ from options import choices, field_errors, get_choices, hardware, metadata, reco
 from prompt import build_prompt
 
 ROOT = Path(__file__).resolve().parent
+APP_VERSION = "3.0.1"
 STATES = {"passed": "通过", "failed": "未通过", "error": "执行异常", "cancelled": "已停止"}
 
 
@@ -104,7 +105,7 @@ class Examiner:
             ready_error = ""
         except (ValueError, TypeError, KeyError, OSError) as error:
             ready_error = str(error)
-        self.emit("init", revision=GRADING_REVISION, catalog=public_catalog(self.manifest),
+        self.emit("init", revision=GRADING_REVISION, app_version=APP_VERSION, catalog=public_catalog(self.manifest),
                   guard_count=len(self.guards), ready_error=ready_error, folder=folder, prompt=build_prompt(folder),
                   options=cache, values={k: self.settings[k] for k in ("provider", "model", "effort", "harness", "gray")
                                          if k in self.settings}, workers=self.workers, manual=self.manual,
@@ -122,7 +123,7 @@ class Examiner:
             self.emit("up_to_date", text="离线验证不访问网络。", manual=manual)
             return
         report_upload.start_update_check(
-            self.root, GRADING_REVISION, lambda data: self.emit("update", update=data),
+            self.root, APP_VERSION, lambda data: self.emit("update", update=data),
             lambda note: self.emit("up_to_date", text=note, manual=manual),
         )
 

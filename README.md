@@ -1,8 +1,10 @@
-# LLMPK 屎山基准 V3.0.0
+# LLMPK 屎山基准 V3.0.1
 
 [屎山基准](https://llmpk.shuzhipic.top/) 评测模型在真实插件中排查故障、修复代码并保留原有功能的能力。模型按用户的日常描述阅读随卷源码并修改 AstrNa。作答期间禁止调用子代理和运行逻辑测试。交卷后由独立的 Windows 阅卷器验证行为。
 
-[下载 V3.0.0 完整包](https://github.com/Sisyphbaous-DT-Project/llmpk-shishan-benchmark/releases/download/v3.0.0/shishan-testset.zip) · [V2.5.1](https://github.com/Sisyphbaous-DT-Project/llmpk-shishan-benchmark/releases/download/v2.5.1/shishan-testset.zip) · [使用说明](使用说明.md)
+[下载 V3.0.1 完整包](https://github.com/Sisyphbaous-DT-Project/llmpk-shishan-benchmark/releases/download/v3.0.1/shishan-testset.zip) · [V2.5.1](https://github.com/Sisyphbaous-DT-Project/llmpk-shishan-benchmark/releases/download/v2.5.1/shishan-testset.zip) · [使用说明](使用说明.md)
+
+V3.0.1 修复了 Windows 桌面阅卷时首批题目同时超时的问题。试卷、报告格式和评分规则仍为 3.0.0。使用 3.0.0 遇到执行异常的答卷，可直接选择原交卷目录重新阅卷。
 
 ## 跑一次完整测试
 

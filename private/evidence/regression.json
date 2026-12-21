@@ -3,7 +3,7 @@
   "phase": "regression",
   "binding": {
     "revision": "3.0.0",
-    "source": "2f5596899e194bd4858b15119ccfca3ed4c5be7435ce3ee86bf3e542ede2364a",
+    "source": "eedb7fe00ca3af8183312139f622f188c992f607ab5eac6384e8e615b3eb6f33",
     "paper": "97020cd60f7172be54aab50be4d2d1c8ea727c79d2c3510cfd2ccdae33b35cd0",
     "reference": "13ddb1b132baa807ee09b2b976784f8656a1711c5884a41a77664e2a1efbe041",
     "host": "1a45a5a61de021a9ea6abe72a5f550ea9bbd5e8db791d086befe5ef2cb2ab90b",
@@ -671,5 +671,21 @@
         "schedule"
       ]
     }
-  ]
+  ],
+  "shared_engine": {
+    "tested_binding": {
+      "revision": "3.0.0",
+      "source": "daa14e02dbf152254329f1465a7c70ab1b989e57a07a003956035ca1b8f5894c",
+      "paper": "97020cd60f7172be54aab50be4d2d1c8ea727c79d2c3510cfd2ccdae33b35cd0",
+      "reference": "13ddb1b132baa807ee09b2b976784f8656a1711c5884a41a77664e2a1efbe041",
+      "host": "1a45a5a61de021a9ea6abe72a5f550ea9bbd5e8db791d086befe5ef2cb2ab90b",
+      "dependencies": "147048efb3a9c7c5b47623f94fea441b58040630cfceb113d096e44f9e43da21",
+      "regression": "8022e324e9244e5a3d9cb2398f40853e7e8a066874ba085a921c835fe18254b9"
+    },
+    "original_evidence_sha256": "eea3656c85d747db3cb631baed2875f68d9223716399949d5f5bdb27c656a970",
+    "identical_non_prompt_files": 122,
+    "prompt_only_difference": true,
+    "rechecked_display_and_copy_paths": 4,
+    "application_version": "3.0.1"
+  }
 }

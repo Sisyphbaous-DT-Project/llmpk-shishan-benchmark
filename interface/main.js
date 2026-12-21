@@ -50,7 +50,7 @@ function showUpdate(data) {
   if ($("dialog").open) { deferredUpdate = data; return; }
   const body = make("div","release-info");
   const versions = make("div","release-versions");
-  versions.append(make("span","muted","当前版本 V" + document.querySelector("[data-revision]").textContent),
+  versions.append(make("span","muted","当前版本 V" + $("app-version").textContent),
                   make("span","arrow","→"), make("span","count-chip","V" + data.latest_version));
   body.append(versions,make("p","",data.message));
   modal("发现新版本 V" + data.latest_version, body, "前往官网下载", () => send("download"));
@@ -225,6 +225,7 @@ function receive(event) {
       $("not-ready").hidden = enabled;
       text("not-ready",event.ready_error);
       for (const el of document.querySelectorAll("[data-revision]")) el.textContent = event.revision;
+      text("app-version",event.app_version);
       $("start").disabled = !enabled;
       $("folder").value = promptFolder = event.folder;
       text("prompt-text",event.prompt);

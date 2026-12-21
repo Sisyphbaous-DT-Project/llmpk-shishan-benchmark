@@ -75,8 +75,9 @@ def execute(work, source, group, *, timeout=90, regression_labels=None, cancelle
                group, str(plugin), str(host), str(work / "deps"), str(result)]
         if cancelled and cancelled():
             raise CancelledError()
+        # Windows 上桌面桥正在同步读取控制管道。子进程若继承它，解释器初始化就可能阻塞。
         with tempfile.TemporaryFile(dir=job) as errors, subprocess.Popen(
-            cmd, env=env, cwd=job, stdout=subprocess.DEVNULL, stderr=errors,
+            cmd, env=env, cwd=job, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=errors,
             creationflags=subprocess.CREATE_NO_WINDOW,
         ) as process:
             deadline = time.monotonic() + timeout
